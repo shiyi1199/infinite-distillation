@@ -2,7 +2,7 @@
   "schema_version": 1,
   "source": "task_dag.json",
   "updated_at": "2026-12-30T14:21:33+08:00",
-  "synced_at": "2026-12-30 23:30:00",
+  "synced_at": "2026-12-31 03:00:01",
   "sync_note": "实时联动 task_dag.json · 自动同步",
   "metrics": {
     "pending_boss": 0,
