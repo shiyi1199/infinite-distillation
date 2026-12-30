@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V6.7 · 玩家中心 · 无限蒸馏绿洲（Ready Player One 映射）</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;background:linear-gradient(160deg,#0b132b,#1a2a5e 55%,#0f1c3f);color:#fff;min-height:100vh;padding:18px}
+.wrap{max-width:1320px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
+.badge{display:inline-block;padding:5px 14px;border-radius:99px;background:rgba(126,226,184,.16);border:1px solid rgba(126,226,184,.4);font-size:12px;color:#7ee2b8;letter-spacing:.06em;margin-bottom:8px}
+h1{font-size:clamp(22px,3.4vw,30px);letter-spacing:.02em}
+.sub{color:#a9bde6;font-size:13px;margin-top:6px;line-height:1.6}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.links a{display:inline-block;padding:9px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#dce9ff;text-decoration:none;font-size:13px;transition:.15s}
+.links a:hover{border-color:#7ee2b8;background:rgba(126,226,184,.16);color:#fff}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 20px;min-width:120px;text-align:center}
+.stat b{display:block;font-size:26px;color:#7ee2b8}
+.stat span{font-size:12px;color:#a9bde6}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 14px;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:10px}
+.tab{padding:9px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#c7d8f7;cursor:pointer;font-size:14px;transition:.15s}
+.tab.on{background:linear-gradient(90deg,#7ee2b8,#5bb8ff);color:#0b132b;font-weight:700;border-color:transparent}
+.panel{display:none}.panel.on{display:block}
+.box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px;margin-bottom:16px}
+.box h2{font-size:17px;color:#7ee2b8;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.box h3{font-size:14px;color:#dbe8ff;margin:14px 0 8px}
+.grid2{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+label{display:block;font-size:12px;color:#a9bde6;margin:10px 0 6px}
+input,select,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(8,18,40,.7);color:#fff;font-size:14px;font-family:inherit}
+.btn{display:inline-block;padding:10px 16px;border:0;border-radius:10px;background:linear-gradient(90deg,#7ee2b8,#5bb8ff);color:#0b132b;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;transition:.15s}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:rgba(255,255,255,.1);color:#dce9ff;border:1px solid rgba(255,255,255,.22)}
+.btn.mini{padding:6px 11px;font-size:12px}
+.hint{font-size:12px;color:#8aa2d0;line-height:1.7;margin-top:8px}
+.card{background:rgba(8,18,40,.6);border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:14px 16px}
+.card.sel{border-color:#7ee2b8;background:linear-gradient(120deg,rgba(126,226,184,.14),rgba(91,184,255,.07))}
+.card b{font-size:15px;color:#fff}
+.card .m{font-size:12px;color:#a9bde6;line-height:1.7;margin-top:6px}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid rgba(255,255,255,.2);color:#c7d8f7;margin:2px 4px 2px 0}
+.pill.gold{background:rgba(255,208,110,.16);border-color:rgba(255,208,110,.45);color:#ffd479}
+.pill.green{background:rgba(126,226,184,.14);border-color:rgba(126,226,184,.45);color:#9bf0cb}
+.pill.red{background:rgba(255,120,120,.14);border-color:rgba(255,120,120,.45);color:#ffb3b3}
+.avatar-hero{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.avatar-ico{width:84px;height:84px;border-radius:20px;background:linear-gradient(135deg,#7ee2b8,#5bb8ff);color:#0b132b;font-size:40px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.1)}
+th{color:#8aa2d0;font-size:12px;font-weight:600}
+tr:hover td{background:rgba(255,255,255,.04)}
+.keycard{border-left:3px solid #7ee2b8;padding-left:14px;margin-bottom:12px}
+.keycard.locked{border-left-color:rgba(255,255,255,.2);opacity:.78}
+.keycard h3{color:#ffd479;margin:0 0 6px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#7ee2b8;color:#0b132b;padding:10px 18px;border-radius:99px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:99}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <span class="badge">V6.7 · 头号玩家概念融入 · 玩家 / 化身 / 公会 / 彩蛋主线</span>
+    <h1>🎮 玩家中心 · 无限蒸馏绿洲</h1>
+    <p class="sub" id="vision"></p>
+  </div>
+  <div class="links">
+    <a href="./index.html">🏠 V6 首页</a>
+    <a href="./campus.html">🏫 3D 园区</a>
+    <a href="./recursive.html">🧩 递归分解</a>
+    <a href="./company-map-editor.html">🗺️ 地图编辑</a>
+    <a href="./world-iteration.html">🌐 世界迭代</a>
+    <a href="./works-hub.html">📦 作品中心</a>
+    <a href="./student-guide.html">📖 学生手册</a>
+  </div>
+</header>
+<div class="stats" id="stats"></div>
+<div class="tabs" id="tabs"></div>
+<div class="panel" id="p-avatar">
+  <div class="grid2">
+    <div class="box">
+      <h2>👥 绿洲玩家名册（26 名数字员工）</h2>
+      <label>按公会 / 身份筛选</label>
+      <select id="guildFilter"></select>
+      <div class="hint">实名层用于交易与合规，化身层用于社交与任务表达——一一绑定、跨域披露需二次授权。</div>
+      <div id="playerList" style="margin-top:12px;max-height:520px;overflow:auto"></div>
+    </div>
+    <div class="box">
+      <h2>🪪 玩家档案 · 实名层 ↔ 化身层</h2>
+      <div class="avatar-hero" id="avatarHero"></div>
+      <div class="grid2" style="margin-top:16px">
+        <div>
+          <label>实名层（不可随意披露）</label>
+          <input id="realName" readonly>
+          <label>所属公会 / 楼栋</label>
+          <input id="guildName" readonly>
+          <label>岗位与能力（V6 同源）</label>
+          <input id="jobName" readonly>
+        </div>
+        <div>
+          <label>化身层（可自定义表达）</label>
+          <input id="avatarName" placeholder="自定义你的绿洲化身名">
+          <label>称号 / 职阶</label>
+          <input id="avatarTitle" readonly>
+          <label>声誉分（Scoreboard）</label>
+          <input id="repScore" readonly>
+          <button class="btn mini" id="saveAvatar" style="margin-top:10px">💾 保存化身名</button>
+          <a class="btn mini ghost" id="gotoSeat" style="margin-top:10px" href="./campus.html">📍 定位 3D 园区工位 →</a>
+        </div>
+      </div>
+      <h3>🎒 能力徽章（来自 V6 能力库）</h3>
+      <div id="badges"></div>
+      <div class="hint">⚠️ 身份即风险：现实中说出真名会被追查。绿洲宪法 c3 规定实名层与化身层解耦，禁止 IOI 式身份追查。</div>
+    </div>
+  </div>
+</div>
+<div class="panel" id="p-guild">
+  <div class="box">
+    <h2>🏛️ 公会生态（7 座课程公司 = 7 个公会）</h2>
+    <p class="sub">玩家自发组队，自下而上形成 Gunters（猎蛋人）与 High Five（绿洲五强）；公会是任务协作与能力复用的基本组织。</p>
+    <div class="grid3" id="guildGrid"></div>
+  </div>
+  <div class="grid2">
+    <div class="box">
+      <h2>⭐ High Five · 绿洲五强</h2>
+      <div id="highFive"></div>
+      <div class="hint">排行榜登顶的五人小队，联合管理绿洲；对应 V6 中的架构、实现、数据、合规、督办核心能力组合。</div>
+    </div>
+    <div class="box">
+      <h2>🚫 反模式警示：Sixers 契约劳工</h2>
+      <p class="sub">IOI 用债务与统一制服把玩家变成寻蛋流水线劳工，中心化垄断世界规则——这是绿洲宪法 c4 明令禁止的。</p>
+      <ul style="padding-left:20px;color:#c7d8f7;font-size:13px;line-height:1.9">
+        <li>❌ 用强制派单替代递归分解与人机动态匹配</li>
+        <li>❌ 用堆人头、堆预算替代能力与质量指标</li>
+        <li>❌ 用资本分级改写世界规则（索伦托提案已被哈利迪拒绝）</li>
+        <li>✅ 正确做法：玩家自愿组队 + 能力库透明定价 + 人工终批价值对齐</li>
+      </ul>
+      <a class="btn mini ghost" href="./world-iteration.html?tab=constitution" style="margin-top:10px">查看世界宪法 →</a>
+    </div>
+  </div>
+</div>
+<div class="panel" id="p-keys">
+  <div class="box">
+    <h2>🗝️ 三把钥匙 · 三道门 · 金色彩蛋（元游戏主线）</h2>
+    <p class="sub">哈利迪把继承权藏进三层考验里：不是比谁更肝或更有钱，而是比谁懂得逆向创新、拥抱真实、回到初心。每一步都直接调用 V6 递归分解工作台。</p>
+    <div id="keyList"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+      <button class="btn" id="goDecompose">🧩 带入递归分解工作台</button>
+      <button class="btn ghost" id="resetKeys">↺ 重置钥匙进度</button>
+    </div>
+  </div>
+  <div class="box">
+    <h2>🥚 最终考验 · 价值观终批门</h2>
+    <p class="sub">帕西法尔拒绝签署那份逼走莫罗的合约，才拿到金色彩蛋。对应无限蒸馏：任何任务都必须经过「拒绝不公平合约 / 人工终批 / 价值对齐」这一关。</p>
+    <div id="finalGate" style="margin-top:10px"></div>
+  </div>
+</div>
+<div class="panel" id="p-score">
+  <div class="grid2">
+    <div class="box">
+      <h2>🏆 Scoreboard · 玩家排行榜</h2>
+      <p class="sub">公开排行榜是全球猎蛋人的激励引擎；V6 中声誉分由任务完成数、能力质量分与公会贡献共同构成（演示数据）。</p>
+      <table><thead><tr><th>#</th><th>化身</th><th>实名层</th><th>公会</th><th>声誉分</th></tr></thead><tbody id="scoreBody"></tbody></table>
+    </div>
+    <div class="box">
+      <h2>🪙 25¢ 额外生命硬币 · 风险保险</h2>
+      <p class="sub">影片里角色死亡会清空全部装备、金币与物品；馆长赠予的 25 美分额外生命硬币让帕西法尔在 Cataclyst 清扫中存活。</p>
+      <div id="coinBox" style="margin:14px 0"></div>
+      <label>本轮任务预算上限（元）</label>
+      <input id="roundBudget" type="number" value="1500" min="100" step="100">
+      <div class="hint" id="riskHint"></div>
+      <button class="btn" id="claimCoin" style="margin-top:12px">🪙 领取本轮额外生命硬币</button>
+      <a class="btn ghost" href="./recursive.html?tab=cost" style="margin-top:8px">查看成本 / 预算追踪 →</a>
+    </div>
+  </div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="./v6-capability-data.js"></script>
+<script>
+(function(){
+  var D=window.OASIS_DATA||{}, V=window.V6DATA||{};
+  var EMP=V.employees||[], GUIL=D.guilds||[], AM=D.avatarMap||{}, KEYS=D.keys||[];
+  var AV_KEY='oasis_avatar_names_v1', KEY_KEY='oasis_keys_v1', COIN_KEY='oasis_extra_life_v1';
+  function $(id){return document.getElementById(id);}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('show');},2200);}
+  function rd(k,def){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?def:v;}catch(_){return def;}}
+  function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(_){}}
+  var avatars=rd(AV_KEY,{}), keys=rd(KEY_KEY,{}), coin=rd(COIN_KEY,{used:false});
+  var cur=EMP.filter(function(e){return e.id==='xiaowei';})[0]||EMP[0], selGuild='';
+  var V6_EMPCAPS={
+    shen:['总办督办','审批即时触发','进度追踪'],yan:['合规终审','质量把关'],tang:['内容运营统筹'],
+    fang:['视频编导','分镜设计'],yun:['待发运营'],lin:['小说主笔'],chen:['热点数据','指标看板'],
+    gu:['游戏制作'],zhao:['独立毒测'],zhou:['榜单策划'],xu:['数值策划'],wu:['主程序','性能优化'],
+    su:['数字产品设计','需求规划'],qin:['技术审稿','代码评审'],lu:['需求调研','竞品分析'],
+    cheng:['Skill架构','能力编排'],ye:['叙事策划','内容结构'],mo:['视觉排版','版式设计'],bai:['视觉盲审'],
+    wei:['园区安保'],han:['Bug维护'],luo:['设施修缮'],zhuguma:['总协调与仲裁','预算终批'],
+    zhuguxia:['唯一部署执行','站点守护'],xiaowei:['架构与产品规划','递归分解','前端体验设计'],cue:['服务端实现','系统集成']
+  };
+
+  $('vision').textContent=D.vision||'';
+  var badgeCount=Object.keys(AM).length;
+  var unlocked=KEYS.filter(function(k){return !!keys[k.id];}).length;
+  $('stats').innerHTML=[
+    [EMP.length,'绿洲玩家 / 数字员工'],[GUIL.length,'公会 / 课程公司'],
+    [KEYS.length,'钥匙 / 递归关卡'],[badgeCount,'专属化身与称号'],
+    [unlocked,'已解锁钥匙']
+  ].map(function(x){return '<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>';}).join('');
+
+  var TABS=[['avatar','🪪 玩家与化身'],['guild','🏛️ 公会与五强'],['keys','🗝️ 三把钥匙·彩蛋'],['score','🏆 Scoreboard·额外生命']];
+  $('tabs').innerHTML=TABS.map(function(t,i){return '<button class="tab'+(i===0?' on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>';}).join('');
+  function showTab(name){
+    TABS.forEach(function(t){var p=$('p-'+t[0]);if(p)p.classList.toggle('on',t[0]===name);});
+    Array.prototype.forEach.call($('tabs').children,function(b){b.classList.toggle('on',b.dataset.tab===name);});
+    try{history.replaceState(null,'','?tab='+encodeURIComponent(name));}catch(_){}
+  }
+  $('tabs').onclick=function(e){var b=e.target.closest('[data-tab]');if(b)showTab(b.dataset.tab);};
+
+  function guildOf(e){
+    for(var i=0;i<GUIL.length;i++)if(GUIL[i].members.indexOf(e.id)>=0)return GUIL[i];
+    return {name:AM[e.id]?AM[e.id].guild:'园区运维',sector:'SECTOR-00',key:'铜钥匙'};
+  }
+  function repOf(e){
+    var base=((e.layer||'').indexOf('L3')>=0)?92:(((e.layer||'').indexOf('L2')>=0)?84:76);
+    var t=e.task||'';return base+(t.length>90?4:0)+(e.chain&&e.chain.length?2:0);
+  }
+  $('guildFilter').innerHTML='<option value="">全部公会</option>'+GUIL.map(function(g){return '<option value="'+esc(g.id)+'">'+esc(g.sector)+' · '+esc(g.name)+'</option>';}).join('');
+
+  function renderList(){
+    var arr=EMP.filter(function(e){return !selGuild||guildOf(e).id===selGuild;});
+    $('playerList').innerHTML=arr.map(function(e){
+      var a=AM[e.id]||{}, nm=avatars[e.id]||a.avatar||e.name;
+      return '<div class="card'+(e.id===cur.id?' sel':'')+'" data-emp="'+esc(e.id)+'" style="margin-bottom:8px;cursor:pointer">'+
+        '<b>'+(a.badge||'🦞')+' '+esc(nm)+'</b> <span class="pill">'+esc(e.name)+'</span>'+
+        '<div class="m">'+esc(e.job||'')+' · '+esc(guildOf(e).name)+'</div></div>';
+    }).join('');
+  }
+  $('guildFilter').onchange=function(){selGuild=this.value;renderList();};
+  $('playerList').onclick=function(e){var c=e.target.closest('[data-emp]');if(!c)return;cur=EMP.filter(function(x){return x.id===c.dataset.emp;})[0]||cur;renderAll();};
+
+  function renderProfile(){
+    var a=AM[cur.id]||{}, nm=avatars[cur.id]||a.avatar||cur.name, g=guildOf(cur);
+    $('avatarHero').innerHTML='<div class="avatar-ico">'+(a.badge||'🦞')+'</div><div><h2 style="color:#fff">'+esc(nm)+'</h2>'+
+      '<div class="m" style="color:#a9bde6;font-size:13px;margin-top:6px">'+esc(a.title||cur.job||'绿洲玩家')+'</div>'+
+      '<div style="margin-top:8px"><span class="pill green">实名层已隔离</span><span class="pill gold">'+esc(g.sector||'SECTOR')+'</span><span class="pill">'+esc(g.key||'')+'</span></div></div>';
+    $('realName').value=cur.name||'';
+    $('guildName').value=(g.name||'')+' · '+(cur.place||'园区工位');
+    $('jobName').value=(cur.job||'')+(cur.layer?' · '+cur.layer:'');
+    $('avatarName').value=nm;
+    $('avatarTitle').value=a.title||cur.job||'';
+    $('repScore').value=repOf(cur)+' 分';
+    $('gotoSeat').href='./campus.html?emp='+encodeURIComponent(cur.id);
+    var caps=(V6_EMPCAPS&&V6_EMPCAPS[cur.id])||[];
+    $('badges').innerHTML=(caps.length?caps:[cur.job||'通用执行']).map(function(c){return '<span class="pill green">'+esc(c)+'</span>';}).join('')+
+      '<span class="pill gold">声誉 '+repOf(cur)+'</span>';
+  }
+  $('saveAvatar').onclick=function(){
+    var v=$('avatarName').value.trim();if(!v){toast('化身名不能为空');return;}
+    avatars[cur.id]=v;wr(AV_KEY,avatars);renderAll();toast('化身名已更新：'+v);
+  };
+
+  function renderGuilds(){
+    $('guildGrid').innerHTML=GUIL.map(function(g){
+      var lead=EMP.filter(function(e){return e.id===g.leader;})[0];
+      return '<div class="card"><b>'+esc(g.name)+'</b> <span class="pill gold">'+esc(g.sector)+'</span>'+
+        '<div class="m">'+esc(g.course)+'<br>会长：'+esc(lead?lead.name:g.leader)+' · '+g.members.length+' 名核心玩家<br>主线：'+esc(g.key)+'</div>'+
+        '<div style="margin-top:8px"><span class="pill">'+esc(g.motto)+'</span></div>'+
+        '<div style="margin-top:10px"><button class="btn mini ghost" data-guild="'+esc(g.id)+'">带入递归分解 →</button></div></div>';
+    }).join('');
+    var hf=['xiaowei','cue','chen','yan','shen'];
+    $('highFive').innerHTML=hf.map(function(id,i){
+      var e=EMP.filter(function(x){return x.id===id;})[0],a=AM[id]||{};
+      return '<div style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)"><b>'+(i+1)+'. '+(a.badge||'⭐')+' '+esc(a.avatar||e.name)+'</b>'+
+        '<div class="m">'+esc(e?e.job:a.title)+' · 声誉 '+repOf(e||{})+' 分</div></div>';
+    }).join('');
+  }
+  $('guildGrid').onclick=function(e){
+    var b=e.target.closest('[data-guild]');if(!b)return;
+    var g=GUIL.filter(function(x){return x.id===b.dataset.guild;})[0];
+    window.open('./recursive.html?task='+encodeURIComponent(g.course+' 期末项目交付'),'_blank');
+  };
+
+  function renderKeys(){
+    var done=rd(KEY_KEY,{});
+    $('keyList').innerHTML=KEYS.map(function(k,i){
+      var ok=!!done[k.id];
+      return '<div class="keycard'+(ok?'':' locked')+'"><h3>'+(ok?'✅':'🗝️')+' '+esc(k.name)+' · '+esc(k.project)+'</h3>'+
+        '<div style="font-size:13px;color:#dbe8ff;line-height:1.7">'+esc(k.desc)+'</div>'+
+        '<div class="m" style="margin-top:6px">影片原型：'+esc(k.film)+' ｜ 对应递归阶段：'+esc(k.stage)+' ｜ 质量门槛 ≥ '+k.score+'</div>'+
+        '<div style="margin-top:8px"><button class="btn mini'+(ok?' ghost':'')+'" data-key="'+esc(k.id)+'">'+(ok?'取消解锁':'✅ 标记通过')+'</button>'+
+        '<button class="btn mini ghost" data-open="'+esc(k.tab)+'">打开工作台 →</button></div></div>';
+    }).join('');
+    var n=KEYS.filter(function(k){return done[k.id];}).length;
+    $('finalGate').innerHTML=n===3
+      ? '<div class="card sel"><b>🥚 金色彩蛋已就绪</b><div class="m">三把钥匙齐备，进入价值观终批门：拒绝签署不公平合约，由诸葛斌教授人工终批 + 世界宪法守护。完成后获得绿洲共同治理权（High Five 共治，而非独揽）。</div></div>'
+      : '<div class="card"><b>🔒 尚未解锁（'+n+'/3）</b><div class="m">集齐铜、玉、水晶三把钥匙后开启最终考验。终批权永远属于人工能力，程序能力不得自我授权。</div></div>';
+  }
+  $('keyList').onclick=function(e){
+    var k=e.target.closest('[data-key]'), o=e.target.closest('[data-open]');
+    if(k){var d=rd(KEY_KEY,{});d[k.dataset.key]=!d[k.dataset.key];wr(KEY_KEY,d);renderKeys();toast('钥匙进度已更新');}
+    if(o){window.open('./recursive.html?tab='+encodeURIComponent(o.dataset.open),'_blank');}
+  };
+  $('goDecompose').onclick=function(){window.open('./recursive.html?task='+encodeURIComponent('绿洲金色彩蛋：三把钥匙递归分解与人工终批'),'_blank');};
+  $('resetKeys').onclick=function(){wr(KEY_KEY,{});renderKeys();toast('钥匙进度已重置');};
+
+  function renderScore(){
+    var arr=EMP.slice().sort(function(a,b){return repOf(b)-repOf(a);});
+    $('scoreBody').innerHTML=arr.slice(0,12).map(function(e,i){
+      var a=AM[e.id]||{},nm=avatars[e.id]||a.avatar||e.name;
+      return '<tr><td>'+(i+1)+'</td><td>'+(a.badge||'🦞')+' '+esc(nm)+'</td><td>'+esc(e.name)+'</td><td>'+esc(guildOf(e).name)+'</td><td style="color:#7ee2b8;font-weight:700">'+repOf(e)+'</td></tr>';
+    }).join('');
+    $('coinBox').innerHTML='<div class="card sel"><b>'+(coin.used?'🪙 已启用 · 本轮保险生效':'🪙 可领取 1 枚（配额 '+D.extraLife.quota+' 枚/轮）')+'</b>'+
+      '<div class="m">'+esc(D.extraLife.desc)+'</div></div>';
+    var b=+$('roundBudget').value||1500;
+    $('riskHint').textContent='预算上限 ¥'+b+'：递归分解超出预算时触发预警；若已持额外生命硬币，可抵消一次「资产清零」并回滚到上一稳定版本。';
+  }
+  $('roundBudget').oninput=renderScore;
+  $('claimCoin').onclick=function(){coin.used=true;wr(COIN_KEY,coin);renderScore();toast('🪙 额外生命硬币已领取，本轮保险生效');};
+
+  function renderAll(){renderList();renderProfile();renderGuilds();renderKeys();renderScore();}
+  renderAll();
+  var q=new URLSearchParams(location.search).get('tab');
+  showTab(TABS.some(function(t){return t[0]===q;})?q:'avatar');
+})();
+</script>
+</body>
+</html>

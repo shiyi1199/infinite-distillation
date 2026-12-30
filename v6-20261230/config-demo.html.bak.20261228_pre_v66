@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>超级个体配置中心 · 无限蒸馏 V6.4 · 接入 AI 员工市场</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{min-height:100%;background:linear-gradient(135deg,#5b6ee8 0%,#7b4bb2 100%);color:#1d2540;
+ font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+ -webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain}
+button,input,select,textarea,a{touch-action:manipulation;font-family:inherit}
+button,select,input,textarea{font-size:16px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:980px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) 16px calc(48px + env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.18);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.03em}
+.back-home{padding:9px 16px;min-height:44px;border-radius:99px;background:rgba(255,255,255,.18);color:#fff;font-size:14px;font-weight:700;display:inline-flex;align-items:center}
+.card{background:#fff;border-radius:20px;padding:clamp(18px,4vw,36px);box-shadow:0 20px 60px rgba(20,20,60,.28)}
+h1{text-align:center;font-size:clamp(24px,5vw,38px);color:#1d2540;margin-bottom:8px}
+.sub{text-align:center;color:#66708c;font-size:15px;line-height:1.6;margin-bottom:26px}
+.sec{margin-bottom:24px;padding:20px;background:#f6f8fd;border-radius:15px;border-left:4px solid #667eea}
+.sec h2{font-size:19px;color:#23304f;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.fg{margin-bottom:16px}
+.fg label{display:block;font-size:14px;font-weight:700;color:#4b5572;margin-bottom:7px}
+.fg input,.fg select,.fg textarea{width:100%;min-height:48px;padding:11px 13px;border:2px solid #dfe5f2;border-radius:10px;background:#fff;color:#1d2540;outline:none}
+.fg textarea{min-height:76px;resize:vertical;line-height:1.5}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:#667eea}
+.emp{background:#fff;padding:16px;border:2px solid #e3e8f4;border-radius:12px;margin-bottom:12px}
+.emp-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.emp-title{font-size:16px;font-weight:800;color:#23304f}
+.btn{min-height:48px;padding:11px 22px;border:0;border-radius:26px;font-size:15.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:linear-gradient(135deg,#667eea,#7b4bb2);color:#fff}
+.btn-ghost{background:#edf0f9;color:#3d4866;border:1px solid #d9e0f1}
+.btn-danger{background:#fff0f0;color:#c23b3b;border:1px solid #ffd6d6}
+.btn-ok{background:#e7f8ee;color:#16784a;border:1px solid #c5ecd5}
+.btn-wide{width:100%;margin-top:6px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:22px 0 8px}
+.actions .btn{flex:1 1 170px}
+.preview{background:linear-gradient(135deg,#667eea,#7b4bb2);color:#fff;padding:24px;border-radius:15px;text-align:center;margin-top:18px}
+.preview h3{font-size:24px;margin-bottom:8px}
+.preview p{opacity:.92;font-size:15px;line-height:1.7}
+.preview .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.chip{padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.18);font-size:13px}
+.preview .btn{margin-top:16px;background:#fff;color:#5b48b8}
+/* boss cockpit */
+.view{display:none}.view.active{display:block}
+.boss-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.boss-head h1{text-align:left;font-size:clamp(21px,4vw,30px);margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.stat{background:#f6f8fd;border-radius:14px;padding:16px;text-align:center;border:1px solid #e6ebf7}
+.stat b{display:block;font-size:28px;color:#5646b4;line-height:1.2}
+.stat span{font-size:13px;color:#66708c}
+.queue-item{background:#fff;border:2px solid #e3e8f4;border-radius:14px;padding:16px;margin-bottom:12px}
+.queue-item h4{font-size:16px;color:#23304f;margin-bottom:6px}
+.queue-item p{font-size:14px;color:#66708c;line-height:1.6;margin-bottom:12px}
+.queue-btns{display:flex;gap:10px;flex-wrap:wrap}
+.queue-btns .btn{flex:1 1 130px;min-height:46px}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:800;margin-bottom:8px}
+.tag.wait{background:#fff3dc;color:#9a6206}.tag.done{background:#e7f8ee;color:#16784a}.tag.back{background:#fff0f0;color:#c23b3b}
+.task-list{list-style:none;margin-top:10px}
+.task-list li{background:#fff;border:1px solid #e3e8f4;border-radius:10px;padding:12px 14px;margin-bottom:8px;font-size:14.5px;line-height:1.5;color:#2b3552}
+.task-list li b{color:#5646b4;margin-right:6px}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.links a{flex:1 1 180px;min-height:48px;border-radius:24px;display:inline-flex;align-items:center;justify-content:center;background:#edf0f9;color:#3d4866;font-weight:800;font-size:14.5px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:99;background:rgba(24,28,52,.94);color:#fff;padding:12px 22px;border-radius:99px;font-size:14px;font-weight:700;box-shadow:0 8px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+@media(max-width:600px){.stats{grid-template-columns:1fr 1fr 1fr}.stat b{font-size:22px}.stat{padding:12px 6px}.sec{padding:15px}.card{padding:16px}.actions .btn{flex:1 1 100%}}
+
+/* AI 员工市场选择器 */
+.market-mask{position:fixed;inset:0;z-index:200;background:rgba(12,18,42,.68);display:none;align-items:center;justify-content:center;padding:16px}
+.market-mask.on{display:flex}
+.market-box{width:min(860px,100%);max-height:86vh;overflow-y:auto;background:#fff;border-radius:20px;box-shadow:0 24px 70px rgba(10,16,48,.4);padding:22px}
+.market-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.market-head h2{font-size:20px;color:#23304f}
+.market-sub{font-size:13px;color:#66708c;margin-bottom:14px;line-height:1.5}
+.market-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.market-bar input,.market-bar select{flex:1 1 160px;min-height:44px;padding:9px 12px;border:2px solid #dfe5f2;border-radius:10px;font-size:14px;color:#1d2540;background:#fff}
+.market-depts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.m-dept{padding:6px 11px;border-radius:99px;border:1px solid #d9e0f1;background:#f6f8fd;color:#4b5572;font-size:12.5px;cursor:pointer;font-weight:700}
+.m-dept.on{background:#667eea;border-color:#667eea;color:#fff}
+.m-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.m-card{border:2px solid #e3e8f4;border-radius:12px;padding:13px;background:#fbfcff;display:flex;flex-direction:column;gap:6px}
+.m-card .m-top{display:flex;align-items:center;gap:8px}
+.m-card .m-emoji{font-size:22px}
+.m-card .m-name{font-size:15px;font-weight:800;color:#23304f}
+.m-card .m-dept{font-size:11.5px;color:#5646b4;background:#eef0ff;padding:2px 8px;border-radius:6px;margin-left:auto}
+.m-card .m-desc{font-size:12.5px;color:#5b6583;line-height:1.55;min-height:40px}
+.m-card .btn{min-height:38px;padding:7px 12px;font-size:13px;width:100%}
+.m-empty{text-align:center;color:#66708c;padding:28px;font-size:14px}
+.m-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid #edf0f9;font-size:12.5px;color:#66708c}
+.emp-dept{display:inline-block;font-size:11.5px;color:#5646b4;background:#eef0ff;padding:2px 8px;border-radius:6px;margin-left:8px;font-weight:700}
+.emp-desc{font-size:12.5px;color:#66708c;line-height:1.55;margin-top:-8px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="badge">V2.0 · 小薇 UX 迭代版 · iPad / 手机纯触控</span>
+    <a class="back-home" href="./index.html">← 返回体验站</a>
+    <a class="back-home" href="./agency-hub.html" target="_blank">🛒 AI 员工市场（327 名 · 22 部门）↗</a>
+  </div>
+
+  <section class="view active" id="viewConfig">
+    <div class="card">
+      <h1>🚀 超级个体配置中心</h1>
+      <p class="sub">创建属于你的 AI 公司，成为真正的老板 · 点「＋ 添加新员工」可直接从 AI 员工市场 327 名专家 · 22 个部门中中文选用</p>
+
+      <div class="sec">
+        <h2>🏢 公司基本信息</h2>
+        <div class="fg"><label for="companyName">公司名称</label><input id="companyName" type="text" value="无限蒸馏科技有限公司" placeholder="例如：我的 AI 科技有限公司"></div>
+        <div class="fg"><label for="industry">行业领域</label><select id="industry">
+          <option value="科技创新">科技创新</option><option value="教育培训">教育培训</option>
+          <option value="金融服务">金融服务</option><option value="电子商务">电子商务</option>
+          <option value="创意设计">创意设计</option><option value="科研咨询">科研咨询</option>
+          <option value="首饰定制">首饰定制（臻饰高定样板）</option>
+        </select></div>
+        <div class="fg"><label for="slogan">公司口号</label><textarea id="slogan" rows="2" placeholder="一句话描述你的公司愿景">让每个超级个体都能成为老板</textarea></div>
+      </div>
+
+      <div class="sec">
+        <h2>👥 AI 员工配置</h2>
+        <div id="empList"></div>
+        <button class="btn btn-primary btn-wide" id="addEmp" type="button">＋ 添加新员工（从 AI 员工市场中文选用）</button>
+        <button class="btn btn-ghost btn-wide" id="addCustomEmp" type="button">✍️ 手动新增自定义员工</button>
+      </div>
+
+      <div class="sec">
+        <h2>⚙️ 业务流程配置</h2>
+        <div class="fg"><label for="approval">审批流程</label><select id="approval">
+          <option value="简单流程（1级审批）">简单流程（1 级审批）</option>
+          <option value="标准流程（2级审批）" selected>标准流程（2 级审批 · L1 执行 → L2 独立审查 → 老板终批）</option>
+          <option value="复杂流程（3级审批）">复杂流程（3 级审批）</option>
+        </select></div>
+        <div class="fg"><label for="assign">任务分配策略</label><select id="assign">
+          <option value="智能分配（AI自动分配）" selected>智能分配（AI 自动分配）</option>
+          <option value="手动分配（老板亲自分配）">手动分配（老板亲自分配）</option>
+          <option value="混合模式">混合模式</option>
+        </select></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-ghost" id="resetBtn" type="button">↺ 重置配置</button>
+        <button class="btn btn-ghost" id="exportBtn" type="button">⬇ 导出公司档案</button>
+        <button class="btn btn-ghost" id="importBtn" type="button">⬆ 导入档案</button>
+        <input id="importFile" type="file" accept="application/json,.json" style="display:none">
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" id="createBtn" type="button">💾 保存并创建我的公司（本机）→</button>
+      </div>
+
+      <div class="preview">
+        <h3 id="previewName">无限蒸馏科技有限公司</h3>
+        <p id="previewSlogan">让每个超级个体都能成为老板</p>
+        <div class="chips">
+          <span class="chip" id="chipIndustry">科技创新</span>
+          <span class="chip" id="chipEmp">2 名 AI 员工</span>
+          <span class="chip" id="chipFlow">标准流程</span>
+        </div>
+        <button class="btn" id="previewGo" type="button">进入我的老板驾驶舱 →</button>
+        <p style="margin-top:12px;font-size:12.5px;opacity:.8">当前为本机保存（localStorage + 档案导出），服务端多租户持久化待接入；状态如实标注，不假报云端成功。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="viewBoss">
+    <div class="card">
+      <div class="boss-head">
+        <h1 id="bossTitle">👑 我的老板驾驶舱</h1>
+        <button class="btn btn-ghost" id="backConfig" type="button">← 修改公司配置</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="stEmp">2</b><span>AI 员工在岗</span></div>
+        <div class="stat"><b id="stWait">2</b><span>待我终批</span></div>
+        <div class="stat"><b id="stPub">0</b><span>已通过发布</span></div>
+      </div>
+
+      <div class="sec">
+        <h2>📋 待我审批（老板只管最后通过）</h2>
+        <div id="queue"></div>
+      </div>
+
+      <div class="sec">
+        <h2>🗓 首周任务产线</h2>
+        <button class="btn btn-primary btn-wide" id="genTasks" type="button">⚡ 按当前配置生成首周任务</button>
+        <ul class="task-list" id="taskList"></ul>
+      </div>
+
+      <div class="links">
+        <a href="./多智能体公司.html">🏢 去园区审批沙盘</a>
+        <a href="./成果页面汇总.html">📊 看成果汇总墙</a>
+        <a href="./index.html">🏠 回体验站首页</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="market-mask" id="marketMask">
+  <div class="market-box">
+    <div class="market-head">
+      <h2>🛒 AI 员工市场 · 中文选用</h2>
+      <button class="btn btn-ghost" id="closeMarket" type="button">✕ 关闭</button>
+    </div>
+    <p class="market-sub">327 名专业 AI 员工 · 22 个部门 · 即插即用 —— 所有角色名称与岗位描述均为中文，点「选用」直接加入当前公司编制。</p>
+    <div class="market-bar">
+      <input id="mSearch" type="text" placeholder="搜索中文角色或技能（如：前端、SEO、数据分析...）">
+      <select id="mDept"><option value="">全部部门（22）</option></select>
+    </div>
+    <div class="market-depts" id="mDepts"></div>
+    <div class="m-list" id="mList"></div>
+    <div class="m-foot">
+      <span id="mCount">共 147 名已中文化可调用角色</span>
+      <a href="./agency-hub.html" target="_blank" style="color:#5646b4;font-weight:800">打开完整 AI 员工市场 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY='wx_super_individual_v2';
+const DEFAULT_EMP=[
+  {id:1,role:'AI 产品经理',skill:'需求分析、产品设计、用户研究',personality:'分析型'},
+  {id:2,role:'全栈开发工程师',skill:'前端开发、后端架构、数据库设计',personality:'执行型'}
+];
+const DEFAULT_QUEUE=[
+  {id:'q1',title:'短视频脚本 v2 · 终批',body:'L1 产出、L2 独立盲审 90 分，等待老板最后通过；通过前不对外发布。',status:'wait'},
+  {id:'q2',title:'Skill 平民价上架包 · 终批',body:'L2 有条件通过并修完 4 项 P1，定价 9.9 / 19.9，等待老板拍板是否上架。',status:'wait'}
+];
+const PERSONALITIES=['分析型','创意型','执行型','沟通型'];
+let state={company:'无限蒸馏科技有限公司',industry:'科技创新',slogan:'让每个超级个体都能成为老板',
+  approval:'标准流程（2级审批）',assign:'智能分配（AI自动分配）',emps:DEFAULT_EMP.slice(),queue:DEFAULT_QUEUE.map(x=>({...x})),tasks:[]};
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&typeof saved==='object')state={...state,...saved};}catch(_){}
+
+const $=id=>document.getElementById(id);
+let toastT;
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch(_){return false}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function renderEmps(){
+  const box=$('empList');box.innerHTML='';
+  state.emps.forEach((e,idx)=>{
+    const card=document.createElement('div');card.className='emp';
+    const head=document.createElement('div');head.className='emp-head';
+    const title=document.createElement('span');title.className='emp-title';title.innerHTML=esc(e.emoji||'🤖')+' 员工 '+(idx+1)+' · '+esc(e.role||'未命名角色')+(e.dept?'<span class="emp-dept">'+esc(e.dept)+'</span>':'');
+    const del=document.createElement('button');del.type='button';del.className='btn btn-danger';del.textContent='删除';
+    del.addEventListener('click',()=>{state.emps.splice(idx,1);save();renderEmps();refreshPreview();toast('已删除员工')});
+    head.append(title,del);card.append(head);
+    /* 使用字段直接绑定，避免输入时重绘丢焦点 */
+    const mkField=(label,key,ph)=>{
+      const fg=document.createElement('div');fg.className='fg';
+      const lb=document.createElement('label');lb.textContent=label;
+      const inp=document.createElement('input');inp.type='text';inp.value=e[key]||'';inp.placeholder=ph||'';
+      inp.addEventListener('input',()=>{e[key]=inp.value;title.innerHTML=esc(e.emoji||'🤖')+' 员工 '+(idx+1)+' · '+esc(e.role||'未命名角色')+(e.dept?'<span class="emp-dept">'+esc(e.dept)+'</span>':'');save();refreshPreview()});
+      fg.append(lb,inp);return fg;
+    };
+    card.append(mkField('角色名称','role','例如：AI 产品经理'),mkField('核心技能','skill','例如：需求分析、产品设计'));
+    const fg=document.createElement('div');fg.className='fg';
+    const lb=document.createElement('label');lb.textContent='性格特点';
+    const sel=document.createElement('select');
+    PERSONALITIES.forEach(p=>{const o=document.createElement('option');o.value=p;o.textContent=p;if(e.personality===p)o.selected=true;sel.append(o)});
+    sel.addEventListener('change',()=>{e.personality=sel.value;save()});
+    fg.append(lb,sel);card.append(fg);if(e.skill&&e.skill.length>18){const d=document.createElement('div');d.className='emp-desc';d.textContent='岗位描述：'+e.skill;card.append(d);}box.append(card);
+  });
+}
+function refreshPreview(){
+  $('previewName').textContent=state.company||'我的公司';
+  $('previewSlogan').textContent=state.slogan||'公司口号';
+  $('chipIndustry').textContent=state.industry;
+  $('chipEmp').textContent=state.emps.length+' 名 AI 员工';
+  $('chipFlow').textContent=(state.approval||'').split('（')[0];
+}
+function renderQueue(){
+  const box=$('queue');box.innerHTML='';
+  if(!state.queue.length){box.innerHTML='<p style="color:#66708c;font-size:14px">暂无待批事项，产线顺畅 🎉</p>';}
+  state.queue.forEach((q,idx)=>{
+    const d=document.createElement('div');d.className='queue-item';
+    const tag=document.createElement('span');tag.className='tag '+(q.status==='wait'?'wait':q.status==='done'?'done':'back');
+    tag.textContent=q.status==='wait'?'待终批':q.status==='done'?'已通过':'已打回返工';
+    const h=document.createElement('h4');h.textContent=q.title;
+    const p=document.createElement('p');p.textContent=q.body;
+    d.append(tag,h,p);
+    if(q.status==='wait'){
+      const row=document.createElement('div');row.className='queue-btns';
+      const ok=document.createElement('button');ok.type='button';ok.className='btn btn-ok';ok.textContent='✅ 通过';
+      const back=document.createElement('button');back.type='button';back.className='btn btn-danger';back.textContent='↩ 打回返工';
+      ok.addEventListener('click',()=>{q.status='done';save();renderQueue();updateStats();toast('已通过：'+q.title)});
+      back.addEventListener('click',()=>{q.status='back';save();renderQueue();updateStats();toast('已打回：'+q.title)});
+      row.append(ok,back);d.append(row);
+    }else{
+      const und=document.createElement('button');und.type='button';und.className='btn btn-ghost';und.textContent='恢复到待批';
+      und.addEventListener('click',()=>{q.status='wait';save();renderQueue();updateStats()});
+      d.append(und);
+    }
+    box.append(d);
+  });
+}
+function updateStats(){
+  $('stEmp').textContent=state.emps.length;
+  $('stWait').textContent=state.queue.filter(q=>q.status==='wait').length;
+  $('stPub').textContent=state.queue.filter(q=>q.status==='done').length;
+}
+function renderTasks(){
+  const ul=$('taskList');ul.innerHTML='';
+  (state.tasks||[]).forEach((t,i)=>{const li=document.createElement('li');const b=document.createElement('b');b.textContent=(i+1)+'.';li.append(b,document.createTextNode(t));ul.append(li)});
+}
+function showBoss(){
+  $('viewConfig').classList.remove('active');$('viewBoss').classList.add('active');
+  $('bossTitle').textContent='👑 '+ (state.company||'我的公司') +' · 老板驾驶舱';
+  renderQueue();updateStats();renderTasks();window.scrollTo(0,0);
+}
+function showConfig(){$('viewBoss').classList.remove('active');$('viewConfig').classList.add('active');window.scrollTo(0,0)}
+
+/* 绑定表单 */
+$('companyName').value=state.company;$('industry').value=state.industry;$('slogan').value=state.slogan;
+$('approval').value=state.approval;$('assign').value=state.assign;
+const FIELD_KEY={companyName:'company',industry:'industry',slogan:'slogan',approval:'approval',assign:'assign'};
+Object.keys(FIELD_KEY).forEach(id=>{
+  const el=$(id),key=FIELD_KEY[id];
+  el.addEventListener('input',()=>{state[key]=el.value;save();refreshPreview()});
+  el.addEventListener('change',()=>{state[key]=el.value;save();refreshPreview()});
+});
+const JEWELRY_TPL={company:'臻饰高定首饰工作室',industry:'首饰定制',slogan:'让每个超级个体都能开自己的高定首饰公司',
+  approval:'标准流程（2级审批）',assign:'智能分配（AI自动分配）',
+  emps:[{id:1,role:'AI 定制顾问',skill:'需求访谈、款式推荐、报价与定金',personality:'沟通型'},
+        {id:2,role:'AI 首饰设计师',skill:'戒圈/项链/手镯设计、风格匹配',personality:'创意型'},
+        {id:3,role:'AI 材质工程师',skill:'GLB 材质改色、几何保留、版本记录',personality:'分析型'},
+        {id:4,role:'AI 质检盲审官',skill:'独立盲审、交付清单核验、证据链',personality:'分析型'}]};
+$('industry').addEventListener('change',e=>{
+  if(e.target.value!=='首饰定制')return;
+  state={...state,...JEWELRY_TPL,emps:JEWELRY_TPL.emps.map(x=>({...x}))};
+  save();syncForm();renderEmps();refreshPreview();toast('已一键套用「臻饰高定」首饰公司模板');
+});
+/* addEmp 由 AI 员工市场选择器接管 */
+$('resetBtn').addEventListener('click',()=>{
+  state={company:'无限蒸馏科技有限公司',industry:'科技创新',slogan:'让每个超级个体都能成为老板',
+    approval:'标准流程（2级审批）',assign:'智能分配（AI自动分配）',emps:DEFAULT_EMP.map(x=>({...x})),
+    queue:DEFAULT_QUEUE.map(x=>({...x})),tasks:[]};
+  save();syncForm();renderEmps();refreshPreview();toast('已重置为默认配置')
+});
+function syncForm(){$('companyName').value=state.company;$('industry').value=state.industry;$('slogan').value=state.slogan;$('approval').value=state.approval;$('assign').value=state.assign}
+$('exportBtn').addEventListener('click',()=>{
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(state.company||'我的AI公司')+'_档案.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('公司档案已导出')
+});
+$('importBtn').addEventListener('click',()=>$('importFile').click());
+$('importFile').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||typeof d!=='object')throw 0;
+    state={...state,...d};if(!Array.isArray(state.emps))state.emps=DEFAULT_EMP.map(x=>({...x}));
+    if(!Array.isArray(state.queue))state.queue=DEFAULT_QUEUE.map(x=>({...x}));
+    save();syncForm();renderEmps();refreshPreview();toast('档案导入成功')}catch(_){toast('档案格式不正确')}};
+  r.readAsText(f);e.target.value='';
+});
+$('createBtn').addEventListener('click',()=>{if(!save()){toast('本机存储不可用，请先点「导出公司档案」保存');return}showBoss();toast('🎉 公司已在本机创建，请老板终批')});
+$('previewGo').addEventListener('click',()=>{save();showBoss()});
+$('backConfig').addEventListener('click',showConfig);
+$('genTasks').addEventListener('click',()=>{
+  const e1=state.emps[0]?state.emps[0].role:'AI 产品经理',e2=state.emps[1]?state.emps[1].role:'全栈开发工程师';
+  state.tasks=[
+    e1+'：拆解「'+(state.industry||'目标赛道')+'」首个需求，产出 1 页产品简报',
+    e2+'：搭好公司展示页与审批台最小可用版本',
+    e1+'：提交首条产线 SOP，交由 L2 独立审查',
+    '老板：在驾驶舱完成首轮终批（通过 / 打回留痕）',
+    '全编制：产出 1 件可公开成果，附上证据链与发布状态'
+  ];
+  save();renderTasks();toast('已按当前编制生成 5 条首周任务')
+});
+renderEmps();refreshPreview();renderTasks();
+</script>
+
+<script src="./agency_agents_zh.js"></script>
+<script>
+(function(){
+  const MARKET_AGENTS=window.AGENCY_AGENTS_ZH||[];
+  const MARKET_DEPTS=window.AGENCY_DEPTS_ZH||[];
+  const deptMap={}; MARKET_DEPTS.forEach(d=>deptMap[d.id]=d);
+  const mask=$('marketMask');
+  let mDept='', mFiltered=MARKET_AGENTS.slice();
+  function guessPersonality(desc){
+    if(/沟通|访谈|客户|销售|培训|协调|社群|关系/.test(desc))return '沟通型';
+    if(/创意|设计|视觉|内容|叙事|brand|品牌|策划/.test(desc))return '创意型';
+    if(/分析|研究|审计|统计|数据|评估|核验|风险/.test(desc))return '分析型';
+    return '执行型';
+  }
+  function renderMDepts(){
+    const box=$('mDepts'), sel=$('mDept');
+    let h='', o='<option value="">全部部门（22）</option>';
+    MARKET_DEPTS.forEach(d=>{
+      const n=MARKET_AGENTS.filter(a=>a.dept===d.id).length;
+      if(!n)return;
+      h+='<button type="button" class="m-dept" data-d="'+d.id+'">'+d.emoji+' '+d.name+' <span>'+n+'</span></button>';
+      o+='<option value="'+d.id+'">'+d.emoji+' '+d.name+' ('+n+')</option>';
+    });
+    box.innerHTML=h; sel.innerHTML=o;
+    box.querySelectorAll('.m-dept').forEach(b=>b.addEventListener('click',()=>{
+      mDept=b.dataset.d; sel.value=mDept; applyMFilter();
+      box.querySelectorAll('.m-dept').forEach(x=>x.classList.toggle('on',x===b));
+    }));
+  }
+  function applyMFilter(){
+    const q=($('mSearch').value||'').trim().toLowerCase();
+    mFiltered=MARKET_AGENTS.filter(a=>{
+      const dn=(deptMap[a.dept]||{}).name||a.dept;
+      return (!mDept||a.dept===mDept)&&(!q||a.name.toLowerCase().includes(q)||a.desc.toLowerCase().includes(q)||dn.toLowerCase().includes(q));
+    });
+    renderMList();
+  }
+  function renderMList(){
+    const box=$('mList');
+    if(!mFiltered.length){box.innerHTML='<p class="m-empty">未找到匹配的中文 AI 员工，换个关键词试试</p>';$('mCount').textContent='0 名匹配';return;}
+    box.innerHTML=mFiltered.map((a,i)=>{
+      const d=deptMap[a.dept]||{name:a.dept,emoji:'📌'};
+      return '<div class="m-card"><div class="m-top"><span class="m-emoji">'+a.emoji+'</span><span class="m-name">'+esc(a.name)+'</span><span class="m-dept">'+d.emoji+' '+d.name+'</span></div>'+
+        '<div class="m-desc">'+esc(a.desc)+'</div>'+
+        '<button type="button" class="btn btn-primary" data-pick="'+i+'">＋ 选用此员工</button></div>';
+    }).join('');
+    $('mCount').textContent='显示 '+mFiltered.length+' 名 / 共 '+MARKET_AGENTS.length+' 名已中文化可调用角色（专家库 327 名 · 22 部门）';
+    box.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>pickAgent(mFiltered[+b.dataset.pick])));
+  }
+  function pickAgent(a){
+    if(state.emps.length>=12){toast('最多配置 12 名 AI 员工，请先删除一名再选用');return;}
+    const d=deptMap[a.dept]||{name:a.dept,emoji:'📌'};
+    state.emps.push({id:Date.now(),role:a.name,skill:a.desc,personality:guessPersonality(a.desc),
+      dept:d.name,deptId:a.dept,emoji:a.emoji});
+    save();renderEmps();refreshPreview();mask.classList.remove('on');
+    toast('已从 AI 员工市场选用「'+a.name+'」· '+d.name+'，编制 +1');
+  }
+  function openMarket(){
+    mDept=''; $('mSearch').value=''; $('mDept').value='';
+    document.querySelectorAll('#mDepts .m-dept').forEach(x=>x.classList.remove('on'));
+    applyMFilter(); mask.classList.add('on');
+  }
+  $('addEmp').addEventListener('click',openMarket);
+  $('closeMarket').addEventListener('click',()=>mask.classList.remove('on'));
+  mask.addEventListener('click',e=>{if(e.target===mask)mask.classList.remove('on')});
+  $('mSearch').addEventListener('input',applyMFilter);
+  $('mDept').addEventListener('change',function(){
+    mDept=this.value;
+    document.querySelectorAll('#mDepts .m-dept').forEach(x=>x.classList.toggle('on',x.dataset.d===mDept));
+    applyMFilter();
+  });
+  $('addCustomEmp').addEventListener('click',()=>{
+    if(state.emps.length>=12){toast('最多配置 12 名 AI 员工');return}
+    state.emps.push({id:Date.now(),role:'新 AI 员工',skill:'待配置',personality:'执行型'});
+    save();renderEmps();refreshPreview();toast('已添加自定义员工，编制 +1');
+  });
+  // URL 直达：从员工市场点「选用到我的公司」带 ?pick=dept::name
+  try{
+    const pick=new URLSearchParams(location.search).get('pick');
+    if(pick){
+      const parts=pick.split('::'), d=parts[0], n=parts[1];
+      const a=MARKET_AGENTS.find(x=>x.dept===d&&x.name===n);
+      if(a){setTimeout(()=>pickAgent(a),120)}
+    }
+  }catch(_){}
+  renderMDepts();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V6.7 · 学生操作手册 · 创建公司到期末作品展示</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;background:linear-gradient(160deg,#0b132b,#1a2a5e 55%,#0f1c3f);color:#fff;min-height:100vh;padding:18px}
+.wrap{max-width:1080px;margin:0 auto}
+header{margin-bottom:18px}
+.badge{display:inline-block;padding:5px 14px;border-radius:99px;background:rgba(126,226,184,.16);border:1px solid rgba(126,226,184,.4);font-size:12px;color:#7ee2b8;margin-bottom:8px}
+h1{font-size:clamp(22px,3.4vw,30px)}
+.sub{color:#a9bde6;font-size:13px;margin-top:6px;line-height:1.7}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.links a{display:inline-block;padding:9px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#dce9ff;text-decoration:none;font-size:13px}
+.links a:hover{border-color:#7ee2b8;background:rgba(126,226,184,.16)}
+.flow{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.step-chip{flex:1;min-width:150px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:12px;padding:12px;text-align:center;font-size:13px}
+.step-chip b{display:block;color:#7ee2b8;font-size:12px;margin-bottom:4px}
+.box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px;margin-bottom:16px}
+.box h2{font-size:18px;color:#7ee2b8;margin-bottom:10px}
+.box h3{font-size:14px;color:#dbe8ff;margin:12px 0 6px}
+p,li{font-size:13.5px;color:#c7d8f7;line-height:1.85}
+ol,ul{padding-left:22px}
+li{margin:5px 0}
+.btn{display:inline-block;padding:10px 16px;border:0;border-radius:10px;background:linear-gradient(90deg,#7ee2b8,#5bb8ff);color:#0b132b;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;margin:8px 8px 0 0}
+.btn.ghost{background:rgba(255,255,255,.1);color:#dce9ff;border:1px solid rgba(255,255,255,.22)}
+.code{background:rgba(8,18,40,.7);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:8px 12px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#9bf0cb;display:inline-block;margin:4px 0;word-break:break-all}
+.note{background:rgba(255,208,110,.10);border:1px solid rgba(255,208,110,.35);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:12.5px;color:#ffd479;line-height:1.7}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.1);color:#c7d8f7}
+th{color:#8aa2d0;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="badge">V6.7 · 无限蒸馏绿洲 · 同学操作手册</span>
+  <h1>📖 如何创建公司、放入期末作品并在系统中展示</h1>
+  <p class="sub">全程 5 步，约 5 分钟。浏览器打开 HTTPS 链接时若提示「不安全」，点「高级 → 继续访问」即可（校内测试自签证书）。</p>
+  <div class="links">
+    <a href="./index.html">🏠 V6.7 首页</a>
+    <a href="./config-demo.html">🏢 创建公司</a>
+    <a href="./company-map-editor.html">🗺️ 地图编辑</a>
+    <a href="./works-hub.html">📦 作品中心</a>
+    <a href="./campus.html">🏫 3D 园区</a>
+  </div>
+</header>
+
+<div class="flow">
+  <div class="step-chip"><b>STEP 1</b>🏢 创建公司</div>
+  <div class="step-chip"><b>STEP 2</b>🗺️ 编排园区地图</div>
+  <div class="step-chip"><b>STEP 3</b>👥 配置员工与规则</div>
+  <div class="step-chip"><b>STEP 4</b>📦 登记期末作品</div>
+  <div class="step-chip"><b>STEP 5</b>🖼️ 导出汇总展示</div>
+</div>
+
+<div class="box">
+  <h2>STEP 1 · 创建你的公司</h2>
+  <ol>
+    <li>打开 <span class="code">https://60.205.139.51/distillation/v6/config-demo.html</span>（也可从 V6.7 首页点「配置演示 / 创建公司」进入）。</li>
+    <li>在「🏢 公司基本信息」填写：公司名称（如「XX 智能体工作室」）、所属行业、公司口号。</li>
+    <li>往下可选用 AI 员工（AI 员工市场 · 中文选用）、设置审批与任务分配策略。</li>
+    <li>点底部「💾 保存并创建我的公司（本机）→」，进入「我的老板驾驶舱」，能看到公司名片与统计。</li>
+  </ol>
+  <a class="btn" href="./config-demo.html">打开创建公司 →</a>
+  <div class="note">公司信息当前保存在浏览器 localStorage（本机），并支持「⬇ 导出公司档案」保存 JSON，换电脑时用「⬆ 导入档案」恢复。服务端多租户持久化尚未接入，请勿把它当云端账号。</div>
+</div>
+
+<div class="box">
+  <h2>STEP 2 · 在地图编辑里给公司编排园区楼栋</h2>
+  <ol>
+    <li>在「🗺️ 园区地图编辑」区点「打开地图编辑器 →」，或直接打开 <span class="code">https://60.205.139.51/distillation/v6/company-map-editor.html</span>。</li>
+    <li>想快速起步：点「📥 载入 V6 现有 7 公司底图」，把课程公司楼栋作为底图参考；想自建：点「＋ 新增楼栋」。</li>
+    <li>在地图上<strong>按住楼栋拖动</strong>调整位置；点选楼栋，在右侧填写公司/楼栋名称、招牌简称、楼层数、主题色、班级/业务线、楼层业务（每行一层）、KPI（每行一条）、关联数字员工 ID（逗号分隔，如 <code>cheng,su,wu</code>）。</li>
+    <li>展开「🧊 绿洲扇区规则（V6.7）」：设置 AI 自主度、人工终批策略、对抗评审（PvP）、扇区预算上限。规则会同步到「世界迭代」的 27 扇区规则引擎。</li>
+    <li>点「💾 保存并返回创建公司」，地图会写入公司配置并在「地图编辑」区回显「已编排 N 栋楼 · M 层」；也可「📤 导出地图 JSON」留档。</li>
+  </ol>
+  <a class="btn" href="./company-map-editor.html">打开地图编辑器 →</a>
+</div>
+
+<div class="box">
+  <h2>STEP 3 · 配置员工、任务与玩家身份（可选但推荐）</h2>
+  <ol>
+    <li>回到创建公司页，确认「👥 AI 员工配置」「⚙️ 业务流程配置」「🗓 首周任务产线」符合你的团队分工，再点一次「💾 保存并创建我的公司」。</li>
+    <li>到「🎮 玩家中心」给自己的数字员工取个化身名，认领公会与三把钥匙主线：<a href="./player-hub.html">player-hub.html</a>。</li>
+    <li>到「🏫 3D 园区」的「📋 布置新任务」可发布任务；点「🧩 递归分解匹配能力」会把任务自动拆成 L1 阶段并匹配 26 名数字员工能力，一键批量派单。<a href="./campus.html">campus.html</a></li>
+  </ol>
+  <div class="note">3D 园区的 7 座课程公司楼栋与沙盘景观目前为 V6 固定底图；新编排的楼栋先保存在地图配置与档案 JSON 中，3D 实时重建列入下一迭代。</div>
+</div>
+
+<div class="box">
+  <h2>STEP 4 · 把期末作品放进公司并立即展示</h2>
+  <ol>
+    <li>打开作品中心 <span class="code">https://60.205.139.51/distillation/v6/works-hub.html</span>。</li>
+    <li>「所属公司」下拉框会自动读取你在 STEP 1 / STEP 2 保存的公司与楼栋；选中自己的公司（选不到可点「＋ 手动输入公司名」）。</li>
+    <li>选择「所属课程 / 公会」，填写：作品名称（必填）、团队成员、作品链接（网页 / Gitee / GitHub / 钉钉文档）、封面图链接（可选）、作品简介与亮点、关联能力标签（如 Skill架构,主程序,视觉排版,独立毒测）。</li>
+    <li>点「💾 登记并展示」——作品立即出现在右侧「🖼️ 绿洲作品展示墙」，可按公司筛选或按关键词搜索；点作品上的「🔗 打开作品」直达成果，「📤 派单到园区」可进入任务流。</li>
+  </ol>
+  <a class="btn" href="./works-hub.html">打开作品中心登记 →</a>
+</div>
+
+<div class="box">
+  <h2>STEP 5 · 全班汇总展示（班委 / 助教操作）</h2>
+  <ol>
+    <li>每位同学在自己的作品中心点「⬇ 导出作品档案」，把 <code>V6.7_班级期末作品档案.json</code> 交给班委或助教。</li>
+    <li>班委 / 助教在作品中心点「⬆ 导入班级档案」，按提示依次导入全部 JSON；系统按作品 ID 自动去重合并，不会重复登记。</li>
+    <li>合并后的展示墙即为全班期末作品展，可按公司/课程筛选，也可点「⬇ 导出作品档案」形成最终班级汇总包归档。</li>
+    <li>另有课程层面的成果入口：<a href="../v5/%E6%88%90%E6%9E%9C%E9%A1%B5%E9%9D%A2%E6%B1%87%E6%80%BB.html">成果页面汇总</a> 与 <a href="./index.html">V6.7 首页</a>。</li>
+  </ol>
+</div>
+
+<div class="box">
+  <h2>❓ 常见问题</h2>
+  <table>
+    <thead><tr><th>问题</th><th>处理方式</th></tr></thead>
+    <tbody>
+      <tr><td>换了浏览器/电脑，公司或作品不见了？</td><td>数据存在本机 localStorage。创建公司页点「⬇ 导出公司档案」，作品中心点「⬇ 导出作品档案」，新设备用「⬆ 导入」恢复。</td></tr>
+      <tr><td>为什么没有云端保存？</td><td>V6.7 阶段先本地快速验证，服务端多租户持久化待接入 5010 总线；页面如实标注，不假报云端成功。班级展示通过导出/导入档案汇总。</td></tr>
+      <tr><td>作品链接填什么？</td><td>任何可在浏览器打开的成果地址：网页演示、Gitee/GitHub 仓库、钉钉文档分享链接、视频链接均可，留空也可先登记信息。</td></tr>
+      <tr><td>地图编辑后 3D 园区楼栋没变化？</td><td>新楼栋规则与布局已保存并可用于递归分解与作品归属；3D 沙盘实时重建为下一迭代功能。</td></tr>
+      <tr><td>手机打开提示证书不安全？</td><td>点「继续访问」即可；如使用微信内置浏览器受限，建议在系统浏览器打开。</td></tr>
+      <tr><td>怎么和「玩家 / 世界迭代」联动？</td><td>在玩家中心领化身与三把钥匙，在世界迭代配置 27 扇区规则与宪法，再到园区用递归分解匹配能力派单，形成「建公司 → 派任务 → 交作品 → 展示」闭环。</td></tr>
+    </tbody>
+  </table>
+</div>
+</div>
+</body>
+</html>

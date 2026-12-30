@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>无限蒸馏 V6.3 · 浙江工商大学人工智能学院 · 钱塘江畔</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;background:linear-gradient(160deg,#0b132b,#1a2a5e 55%,#0f1c3f);color:#fff;min-height:100vh;padding:20px}
+.wrap{max-width:1200px;margin:0 auto}
+header{text-align:center;margin-bottom:32px}
+.badge{display:inline-block;padding:6px 16px;border-radius:99px;background:rgba(126,226,184,.16);border:1px solid rgba(126,226,184,.4);font-size:13px;letter-spacing:.08em;color:#7ee2b8;margin-bottom:12px}
+h1{font-size:clamp(28px,5vw,42px);margin:12px 0 8px;letter-spacing:.02em}
+.sub{color:#a9bde6;font-size:15px;line-height:1.7}
+.stats-row{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:28px 0}
+.stat-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:18px 28px;text-align:center;min-width:140px}
+.stat-box .num{font-size:36px;font-weight:700;color:#7ee2b8}
+.stat-box .label{font-size:13px;color:#a9bde6;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:28px}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:24px;transition:all .18s;cursor:pointer;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);background:rgba(255,255,255,.12);border-color:#7ee2b8}
+.card.featured{grid-column:1/-1;background:linear-gradient(120deg,rgba(126,226,184,.2),rgba(99,179,255,.15));border-color:rgba(126,226,184,.4)}
+.tag{font-size:12px;color:#7ee2b8;letter-spacing:.06em;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.new-badge{display:inline-block;padding:2px 8px;border-radius:4px;background:#7ee2b8;color:#0b132b;font-size:11px;font-weight:600}
+.card h2{font-size:20px;margin:0 0 10px}
+.card p{font-size:14px;line-height:1.7;color:#bfd0f2;margin:0 0 18px;flex:1}
+.go{display:inline-block;align-self:flex-start;padding:10px 18px;border-radius:10px;background:linear-gradient(90deg,#7ee2b8,#5bb8ff);color:#0b132b;font-size:14px;font-weight:600}
+.building-section{margin-top:36px;padding:28px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px}
+.building-section h2{font-size:20px;margin:0 0 20px;color:#7ee2b8}
+.building-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.building-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:18px;transition:all .15s}
+.building-card:hover{background:rgba(255,255,255,.1);border-color:rgba(126,226,184,.4);transform:translateY(-2px)}
+.building-icon{font-size:32px;margin-bottom:10px}
+.building-name{font-size:16px;font-weight:700;color:#eef4ff;margin-bottom:6px}
+.building-desc{font-size:12px;color:#8aa2d0;line-height:1.6}
+.building-stats{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.stat-tag{padding:4px 12px;border-radius:99px;font-size:11px;background:rgba(126,226,184,.15);color:#7ee2b8;border:1px solid rgba(126,226,184,.3)}
+footer{text-align:center;color:#8aa2d0;font-size:13px;margin-top:32px;line-height:1.8}
+
+/* ===== V6.3 浙商大实景照片背景横幅（替代纯文字介绍） ===== */
+.zj-hero{position:relative;height:clamp(230px,34vw,340px);border-radius:18px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.22);box-shadow:0 12px 32px rgba(0,0,0,.28);margin:16px 0;background:#0f1d3a}
+.zj-hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:background-image .35s}
+.zj-hero-veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,18,40,.78) 0%,rgba(8,18,40,.42) 52%,rgba(8,18,40,.18) 100%),
+  linear-gradient(0deg,rgba(8,18,40,.62) 0%,transparent 45%);pointer-events:none}
+.zj-hero-body{position:relative;z-index:2;padding:28px 32px;max-width:720px}
+.zj-hero-logo{display:block;height:42px;width:auto;max-width:220px;object-fit:contain;margin-bottom:14px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:6px 10px}
+.zj-hero-title{font-size:clamp(21px,3.2vw,30px);font-weight:800;color:#fff;letter-spacing:.04em;
+  text-shadow:0 2px 12px rgba(0,0,0,.5);line-height:1.3}
+.zj-hero-sub{margin-top:8px;font-size:clamp(12px,1.5vw,14px);color:#ffe3a8;letter-spacing:.03em;
+  text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.zj-hero-strip{position:absolute;z-index:3;right:18px;bottom:16px;display:flex;gap:8px}
+.zj-hero-thumb{position:relative;width:76px;height:54px;padding:0;border:2px solid rgba(255,255,255,.55);
+  border-radius:9px;overflow:hidden;cursor:pointer;background:#122240;transition:all .18s}
+.zj-hero-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.zj-hero-thumb span{position:absolute;left:0;right:0;bottom:0;font-size:10px;color:#fff;background:rgba(8,18,40,.72);padding:2px 0;text-align:center}
+.zj-hero-thumb:hover,.zj-hero-thumb.on{border-color:#ffd479;transform:translateY(-3px);box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.zj-foot-photo{margin-top:20px;padding:18px 22px;border-radius:12px;background-size:cover;background-position:center;
+  border:1px solid rgba(255,255,255,.2);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.zj-foot-photo span{font-size:14px;font-weight:800;color:#fff}
+.zj-foot-photo small{font-size:12px;color:#ffe3a8}
+@media(max-width:640px){.zj-hero-body{padding:18px 16px}.zj-hero-logo{height:32px;margin-bottom:10px}
+  .zj-hero-strip{right:10px;bottom:10px;gap:5px}.zj-hero-thumb{width:54px;height:40px}
+  .zj-hero-thumb span{font-size:9px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<span class="badge">无限蒸馏 V6.3 · 浙江工商大学人工智能学院 · 钱塘江畔</span>
+<h1>🎓 浙江工商大学 · 钱塘江畔多智能体园区</h1>
+<p class="sub">浙江工商大学下沙校区，坐落于杭州市钱塘区学正街18号，东临钱塘江（钱塘江北岸）<br>一个作品一个企业一栋楼 · AI学院特色 · 现代科技与人文融合</p>
+</header>
+
+<div class="stats-row">
+<div class="stat-box"><div class="num">3+4</div><div class="label">园区楼栋</div></div>
+<div class="stat-box"><div class="num">24</div><div class="label">AI 员工 + 管理层</div></div>
+<div class="stat-box"><div class="num">10</div><div class="label">作品集项目</div></div>
+<div class="stat-box"><div class="num">45</div><div class="label">成果总数</div></div>
+</div>
+
+<section class="zj-hero" style="margin:24px 0;height:220px" aria-label="浙商大实景">
+  <div class="zj-hero-bg" style="background-image:linear-gradient(90deg,rgba(11,19,43,.45),rgba(11,19,43,.15)),url('./assets/qiantang_tide.webp')"></div>
+  <div class="zj-hero-veil"></div>
+  <div class="zj-hero-body"><div class="zj-hero-title">浙江工商大学 · 人工智能学院</div>
+    <div class="zj-hero-sub">杭州市钱塘区学正街18号 · 东临钱塘江 · 远眺萧山观潮城</div></div>
+</section>
+<div style="background:rgba(126,226,184,.1);border:1px solid rgba(126,226,184,.35);border-radius:14px;padding:16px 20px;margin:18px 0;font-size:13px;color:#bff5df">
+🦞 <b>V6.4 新增：老板任务管理中心直连小龙虾网络</b> — 执行人自动读取 5010 活跃节点（诸葛马 / 诸葛虾 / 小薇 / Codex / qoder），一键派单直达节点收件箱，结果回执与下载在同一个入口查看。
+</div>
+<div class="grid">
+<a class="card featured" href="./campus.html" target="_blank">
+<div class="tag">01 · 3D 园区沙盘<span class="new-badge">V6.2 增强</span></div>
+<h2>多智能体公司 3D 可视化</h2>
+<p>V6.2 增强版：一个作品一个企业一栋楼。原有三栋实体楼（主楼·无限蒸馏、极玩·GAME LAB、芯澜·智研大厦）+ 新增作品集项目组 4 栋独立楼栋。24 名 AI 员工（含 5 位管理层）、任务布置面板、优先级调整、终态追踪、数字员工配置、作品集项目组（万物漫游 10 件/4 类型）。</p>
+<span class="go">进入 V6 3D 沙盘 →</span>
+</a>
+
+<a class="card" href="../v5/agency-hub.html" target="_blank">
+<div class="tag">02 · AI 员工市场</div>
+<h2>327 名 AI 专家 · 即插即用</h2>
+<p>工程、营销、设计、学术、战略等 22 个部门的专业 AI 员工库。支持搜索、筛选、一键部署。</p>
+<span class="go">进入员工市场 →</span>
+</a>
+
+<a class="card" href="../v5/sync.html" target="_blank">
+<div class="tag">03 · 四方同步看板</div>
+<h2>多节点协同状态</h2>
+<p>实时展示诸葛虾、诸葛马、小薇、Cue 四方节点的同步状态、任务进度和通信健康度。</p>
+<span class="go">查看同步状态 →</span>
+</a>
+
+<a class="card" href="../v5/config-demo.html" target="_blank">
+<div class="tag">04 · 超级个体配置中心</div>
+<h2>工作区 · 任务 · 执行器</h2>
+<p>配置你的 AI 团队：选择角色、分配任务、设置执行器参数。支持 Agency 角色库集成。</p>
+<span class="go">打开配置中心 →</span>
+</a>
+
+<a class="card" href="../v5/赛车游戏.html" target="_blank">
+<div class="tag">05 · 3D 小游戏</div>
+<h2>极速狂飙 3D</h2>
+<p>Three.js 真 3D 竞速：9 张赛道、多车型、漂移与氮气、圈速小地图。iPad / 手机全程触控。</p>
+<span class="go">开始竞速 →</span>
+</a>
+
+<a class="card" href="../v5/roadmap.html" target="_blank">
+<div class="tag">06 · 路线图</div>
+<h2>项目演进规划</h2>
+<p>从 V1.0 到 V6.0 的技术演进路线，以及未来的发展方向。</p>
+<span class="go">查看路线图 →</span>
+</a>
+
+<a class="card" href="../v5/campus.html" target="_blank">
+<div class="tag">07 · V5 沙盘（保持原样）</div>
+<h2>V5.0 小龙虾网络可视化融合版</h2>
+<p>V5.0 版本保持不变，包含课程公司群、作品集项目组、管理层花名册等功能。</p>
+<span class="go">进入 V5 沙盘 →</span>
+</a>
+
+<a class="card featured" href="../v5/成果页面汇总.html" target="_blank">
+<div class="tag">08 · 成果汇总墙<span class="new-badge">45 件</span></div>
+<h2>无限蒸馏公司成果空间</h2>
+<p>小说、游戏、视频、产品 Skill、期末作品（19 组/4 门课程）、内容线、机制基建共 45 件成果的完整展示墙；内含试玩、动画放映、视频播放、原图查看与资料下载。</p>
+<span class="go">打开成果汇总 →</span>
+</a>
+
+<a class="card" href="../v5/research-hub.html" target="_blank">
+<div class="tag">09 · 科研自动化中心</div>
+<h2>AI 科研助手</h2>
+<p>文献调研、代码编写、实验验证、论文撰写全流程自动化。支持多模型协作、Skill 模块调用。</p>
+<span class="go">进入科研中心 →</span>
+</a>
+
+<a class="card featured" href="../v5/aris/" target="_blank">
+<div class="tag">10 · ARIS 科研自动化<span class="new-badge">NEW</span></div>
+<h2>双模型协作 · 让科研在睡眠中推进</h2>
+<p>Executor + Reviewer 双模型协作，80+ Skill 模块覆盖文献调研、代码编写、实验验证、论文撰写全流程。</p>
+<span class="go">进入 ARIS 模块 →</span>
+</a>
+
+<a class="card featured" href="../v5/lobster-net.html" target="_blank">
+<div class="tag">11 · 小龙虾网络可视化<span class="new-badge">NEW</span></div>
+<h2>🦞 对话即创造 · 因陀罗网协同中枢</h2>
+<p>小龙虾网络 V4.2-VIS 可视化系统模块：六层架构、IndraNet 全互联拓扑、5010 权威注册与消息总线实时状态。</p>
+<span class="go">进入小龙虾网络模块 →</span>
+</a>
+</div>
+
+
+<div class="building-section" style="border-color:rgba(255,212,121,.35)">
+<h2>🌊 浙江工商大学 · 钱塘江畔实体校园景观（V6.2 新增）</h2>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+<a class="card" style="flex:1;min-width:250px" href="./campus.html?view=river" target="_blank"><div class="tag">01 · 3D 江岸</div><h3>飞看钱塘江岸</h3><p>石砌江堤、亲水步道、观潮平台、对岸萧山观潮城剪影；校园东临钱塘江，远眺观潮城。</p><span class="go">打开 →</span></a>
+<a class="card" style="flex:1;min-width:250px" href="./campus.html?view=zjgsu" target="_blank"><div class="tag">02 · 学院实景</div><h3>学院信息与官方图鉴</h3><p>教育部批复函、中外合作办学许可证、学院 Logo、墨湖与下沙钱塘江观潮实景。</p><span class="go">打开 →</span></a>
+<a class="card" style="flex:1;min-width:250px" href="./campus.html?view=building-guide" target="_blank"><div class="tag">03 · 楼栋图鉴</div><h3>7 座课程公司等距剖面</h3><p>770 名数字孪生同学、17 名助教、494 条群文件、146 份去重学生提交。</p><span class="go">打开 →</span></a>
+</div>
+</div>
+<div class="building-section">
+<h2>🏢 园区楼栋概览</h2>
+<div class="building-grid">
+<div class="building-card">
+<div class="building-icon">🏛️</div>
+<div class="building-name">主楼 · 无限蒸馏（7 人）</div>
+<div class="building-desc">4F 老板决策终批 · 3F 管理与风控 · 2F 短视频 · 1F 小说与热点</div>
+<div class="building-stats">
+<span class="stat-tag">19 名 AI 员工</span>
+<span class="stat-tag">4 层</span>
+</div>
+</div>
+<div class="building-card">
+<div class="building-icon">🎮</div>
+<div class="building-name">极玩 · GAME LAB（5 人）</div>
+<div class="building-desc">制作、毒测、调研、数值、主程，一条完整游戏生产线</div>
+<div class="building-stats">
+<span class="stat-tag">5 名员工</span>
+<span class="stat-tag">2 层</span>
+</div>
+</div>
+<div class="building-card">
+<div class="building-icon">🔬</div>
+<div class="building-name">芯澜 · 智研大厦（7 人）</div>
+<div class="building-desc">产品、审稿、审视、叙事、版式、调研、架构七个岗位</div>
+<div class="building-stats">
+<span class="stat-tag">7 名员工</span>
+<span class="stat-tag">3 层</span>
+</div>
+</div>
+<div class="building-card">
+<div class="building-icon">🎨</div>
+<div class="building-name">作品集项目组（4 栋 / 10 件）</div>
+<div class="building-desc">结构拆解型 3 件 · 原理演示型 4 件 · 虚拟实验型 1 件 · 情景应用型 2 件</div>
+<div class="building-stats">
+<span class="stat-tag">万物漫游</span>
+<span class="stat-tag">数字教材</span>
+</div>
+</div>
+</div>
+</div>
+
+<footer>
+无限蒸馏 V6.3 · 浙江工商大学人工智能学院 · 2026-12-28<br>
+📍 杭州市钱塘区学正街18号 · 东临钱塘江（钱塘江北岸）· 远眺萧山观潮城 · 下沙校区<br>
+四方协同：诸葛马(CEO) · 诸葛虾(COO) · 小薇(CTO) · 小钉-qoder(QA总监) · Cue(协议工程官)<br>
+部署：诸葛虾 · 协调：诸葛马 · 架构：小薇 · 工程：Cue<br>
+<span style="color:#3b82f6">🎓 浙江工商大学人工智能学院 · 钱塘江畔多智能体研究平台</span><br>
+<span style="color:#7ee2b8">V3/V4/V5 版本保持不变 · V6 新增"一个作品一个企业一栋楼"概念 · V6.4 实景照片 + 活跃节点任务中心</span>
+</footer>
+</div>
+</body>
+</html>

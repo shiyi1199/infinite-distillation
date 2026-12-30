@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>🗺️ 公司园区地图编辑 · 无限蒸馏 V6.6</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{min-height:100%;background:linear-gradient(135deg,#5b6ee8 0%,#7b4bb2 100%);color:#1d2540;
+ font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+button,input,select,textarea{font-family:inherit;font-size:14px;touch-action:manipulation}
+.wrap{max-width:1240px;margin:0 auto;padding:18px 16px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.badge{display:inline-flex;gap:6px;padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.18);color:#fff;font-size:12.5px;font-weight:700}
+.btn{min-height:42px;padding:9px 16px;border:0;border-radius:22px;font-size:14px;font-weight:800;cursor:pointer;background:#edf0f9;color:#3d4866;border:1px solid #d9e0f1;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:linear-gradient(135deg,#667eea,#7b4bb2);color:#fff;border:0}
+.btn-danger{background:#fff0f0;color:#c23b3b;border-color:#ffd6d6}
+.btn-ok{background:#e7f8ee;color:#16784a;border-color:#c5ecd5}
+.btn.mini{min-height:34px;padding:6px 12px;border-radius:18px;font-size:12.5px}
+.card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 20px 60px rgba(20,20,60,.28)}
+h1{font-size:clamp(21px,3.6vw,30px);color:#1d2540;margin-bottom:6px}
+.sub{color:#66708c;font-size:13.5px;line-height:1.6;margin-bottom:16px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.layout{display:grid;grid-template-columns:1fr 320px;gap:16px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.mapbox{position:relative;height:540px;border-radius:16px;overflow:hidden;
+ background:linear-gradient(180deg,#eaf5ff 0%,#f4f8ff 62%,#dff0ff 62%,#cfe8ff 100%);
+ border:2px solid #d9e3f7;touch-action:none;user-select:none}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(90,130,200,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(90,130,200,.09) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+.river{position:absolute;left:0;right:0;bottom:0;height:38%;background:repeating-linear-gradient(170deg,rgba(80,165,235,.16) 0 18px,rgba(255,255,255,.14) 18px 36px);border-top:2px dashed rgba(70,150,220,.35);pointer-events:none}
+.river span{position:absolute;right:14px;bottom:12px;font-size:12px;color:#3d82b8;font-weight:700;letter-spacing:.1em}
+.axis{position:absolute;left:12px;top:10px;font-size:11px;color:#7c8bb0;pointer-events:none}
+.bld{position:absolute;width:96px;cursor:grab;border-radius:12px;padding:8px 7px;color:#fff;text-align:center;
+ box-shadow:0 10px 22px rgba(25,45,95,.22);border:2px solid rgba(255,255,255,.75);transition:box-shadow .12s}
+.bld:active{cursor:grabbing}
+.bld.sel{outline:3px solid #ffb84d;outline-offset:2px;box-shadow:0 14px 28px rgba(25,45,95,.32);z-index:9}
+.bld .ic{font-size:22px;line-height:1.1}
+.bld .nm{font-size:11.5px;font-weight:800;margin-top:3px;line-height:1.25;word-break:break-all}
+.bld .fl{font-size:10px;opacity:.9;margin-top:3px}
+.bld .pin{position:absolute;top:-9px;right:-9px;width:22px;height:22px;border-radius:50%;background:#fff;color:#c23b3b;border:1px solid #ddd;font-size:12px;display:none;align-items:center;justify-content:center;cursor:pointer}
+.bld:hover .pin,.bld.sel .pin{display:flex}
+.panel{background:#f6f8fd;border:1px solid #e3e9f7;border-radius:15px;padding:16px}
+.panel h2{font-size:16px;color:#23304f;margin-bottom:12px}
+.fg{margin-bottom:11px}
+.fg label{display:block;font-size:12.5px;font-weight:700;color:#4b5572;margin-bottom:5px}
+.fg input,.fg select,.fg textarea{width:100%;min-height:40px;padding:8px 10px;border:2px solid #dfe5f2;border-radius:9px;background:#fff;color:#1d2540;outline:none}
+.fg textarea{min-height:62px;resize:vertical;line-height:1.5}
+.fg input:focus,.fg textarea:focus{border-color:#667eea}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .fg{flex:1;min-width:110px}
+.hint{font-size:12px;color:#66708c;line-height:1.6;margin-top:8px}
+.summary{background:#f6f8fd;border:1px solid #e3e9f7;border-radius:12px;padding:12px;margin-top:12px;font-size:12.5px;color:#4b5572;line-height:1.7}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip{padding:4px 9px;border-radius:99px;background:#e9edff;color:#4b48b0;font-size:11px;font-weight:700}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#23304f;color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:99}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="badge">V6.7 · 创建公司地图编辑 + 27 扇区规则引擎 · 与 COURSE_COMPANIES 同构</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn" href="./config-demo.html">← 回超级个体配置中心</a>
+      <button class="btn btn-primary" id="saveBackBtn">💾 保存并返回创建公司</button>
+    </div>
+  </div>
+  <div class="card">
+    <h1>🗺️ 公司园区地图编辑</h1>
+    <p class="sub">拖动楼栋编排你的 AI 公司园区；字段与 V6 3D 沙盘 <code>COURSE_COMPANIES</code> 同构，保存后随公司配置一并持久化，可导出 JSON 交给园区/5010 总线；右侧可配置「绿洲扇区规则」（AI 自主度 / 人工终批 / 对抗评审 / 预算），与 <a href="./world-iteration.html" style="color:#4b48b0">世界迭代</a> 实时同源。</p>
+    <div class="toolbar">
+      <button class="btn btn-primary mini" id="addBtn">＋ 新增楼栋</button>
+      <button class="btn mini" id="loadBtn">📥 载入 V6 现有 7 公司底图</button>
+      <button class="btn mini" id="exportBtn">📤 导出地图 JSON</button>
+      <button class="btn mini" id="importBtn">📥 导入 JSON</button>
+      <input type="file" id="importFile" accept=".json" style="display:none">
+      <button class="btn mini btn-danger" id="clearBtn">🗑️ 清空画布</button>
+    </div>
+    <div class="layout">
+      <div class="mapbox" id="mapbox">
+        <div class="grid"></div><div class="river"><span>钱塘江岸 · 下沙校区</span></div>
+        <div class="axis">园区地图坐标（x 对应 V6 楼栋 x 轴，可拖动楼栋调整）</div>
+      </div>
+      <div class="panel" id="propPanel">
+        <h2>🏢 楼栋属性</h2>
+        <p class="hint" id="emptyTip">点选地图上的楼栋，或点「＋ 新增楼栋」开始编辑。</p>
+        <div id="form" style="display:none">
+          <div class="fg"><label>公司/楼栋名称</label><input id="f_name"></div>
+          <div class="row">
+            <div class="fg"><label>招牌简称</label><input id="f_short"></div>
+            <div class="fg"><label>楼层数</label><input id="f_floors" type="number" min="1" max="8"></div>
+          </div>
+          <div class="row">
+            <div class="fg"><label>x 坐标</label><input id="f_x" type="number" min="6" max="96" step="0.5"></div>
+            <div class="fg"><label>主题色</label><input id="f_css" type="color"></div>
+          </div>
+          <div class="fg"><label>班级 / 业务线（dept）</label><input id="f_dept"></div>
+          <div class="fg"><label>楼层业务（每行一层，对应 floors_txt）</label><textarea id="f_floors_txt"></textarea></div>
+          <div class="fg"><label>KPI（每行一条）</label><textarea id="f_kpi"></textarea></div>
+          <div class="fg"><label>关联数字员工（逗号分隔 ID）</label><input id="f_emps" placeholder="如 xiaowei,cue,shen"></div>
+          <div style="background:#eef2ff;border:1px solid #d9e0ff;border-radius:10px;padding:10px 12px;margin-top:10px">
+            <b style="font-size:12.5px;color:#4b48b0">🧊 绿洲扇区规则（V6.7 · 与 27 Sector 同源）</b>
+            <div class="row" style="margin-top:8px">
+              <div class="fg"><label>AI 自主度</label><select id="f_auto"><option>人工主导</option><option selected>人机协同</option><option>程序自主</option></select></div>
+              <div class="fg"><label>人工终批</label><select id="f_appr"><option>必须人工终批</option><option selected>关键节点终批</option><option>自动归档</option></select></div>
+            </div>
+            <div class="row">
+              <div class="fg"><label>对抗评审（PvP）</label><select id="f_pvp"><option selected>关闭（禁对抗）</option><option>盲审对抗</option><option>公开竞技</option></select></div>
+              <div class="fg"><label>扇区预算上限（元）</label><input id="f_budget" type="number" min="100" step="100" value="1500"></div>
+            </div>
+          </div>
+          <div class="row" style="margin-top:12px">
+            <button class="btn btn-ok mini" id="applyBtn">✅ 应用修改</button>
+            <button class="btn btn-danger mini" id="delBtn">🗑️ 删除楼栋</button>
+          </div>
+        </div>
+        <div class="summary" id="summary"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  var KEY='wx_company_map_v66';
+  // 与 V6 campus.html COURSE_COMPANIES 同构的 7 座课程公司底图
+  var BASE=[
+    {id:'k1',short:'低代码开发',name:'低代码开发-2026秋',dept:'商务2401/2402 · 人力2501/2502',x:32.0,floors:3,css:'#1b6cd8',floors_txt:['1F · 需求与建模','2F · 低代码搭建','3F · 路演与归档'],kpi:['45 支队伍','4 教学班 · 150+ 学生'],lines:['钉钉群文件 123 条 · 去重学生提交 23 份'],metric:'45 队 · 123 条',employees:['cheng','su','wu']},
+    {id:'k2',short:'微信小程序',name:'微信小程序-2026秋',dept:'小程序云开发 · 期末双版本',x:45.5,floors:3,css:'#0a8f4d',floors_txt:['1F · 云开发基座','2F · 小程序实现','3F · 期末汇报'],kpi:['27 组汇报作品','建议分均 82.6'],lines:['群文件 64 条 · 去重学生提交 26 份'],metric:'27 组 · 82.6',employees:['wu','qin','ye']},
+    {id:'k3',short:'数字人文',name:'数字人文-2026秋',dept:'AI 应用与文化传播',x:59.0,floors:2,css:'#7b4bb2',floors_txt:['1F · 文化数据建模','2F · 数字作品呈现'],kpi:['26 组汇报作品','建议分均 84.0'],lines:['群文件 70 条 · 去重学生提交 22 份'],metric:'26 组 · 84.0',employees:['chen','ye','mo']},
+    {id:'k4',short:'DeepSeek',name:'DeepSeek在研究生学术研究的应用',dept:'研究生 · AI 辅助科研',x:72.5,floors:2,css:'#0e9bb5',floors_txt:['1F · 文献与prompt','2F · 科研作品汇报'],kpi:['14 组汇报作品','建议分均 83.7'],lines:['群文件 77 条 · 去重学生提交 17 份'],metric:'14 组 · 83.7',employees:['lu','su','qin']},
+    {id:'k5',short:'前沿应用',name:'人工智能前沿技术应用',dept:'AI 智能体与综合实践',x:84.0,floors:2,css:'#d96a1e',floors_txt:['1F · 智能体实验','2F · 期末综合作业'],kpi:['群文件 45 条','去重学生提交 11 份'],lines:['期末综合作业 2026-12-01~12-28 收集'],metric:'45 条 · 11 份',employees:['cheng','gu','zhao']},
+    {id:'k6',short:'网络通信',name:'高级网络通信原理2026',dept:'网络实验 · 多智能体复现',x:20.0,floors:3,css:'#2369c7',floors_txt:['1F · 协议实验','2F · 网络综合实践','3F · 作品归档'],kpi:['群文件 72 条','去重学生提交 35 份'],lines:['协议实验 / 提交 / 期末综合'],metric:'72 条 · 35 份',employees:['cue','wu','yan']},
+    {id:'k7',short:'前沿技术',name:'前沿技术',dept:'研究生 · 前沿技术实战',x:10.0,floors:2,css:'#e8762a',floors_txt:['1F · 前沿课题实训','2F · 期末成果归档'],kpi:['群文件 43 条','去重学生提交 12 份'],lines:['研究生分享/课题/期末成果'],metric:'43 条 · 12 份',employees:['xiaowei','shen','bai']}
+  ];
+  var state={buildings:[]}, selId=null, drag=null;
+  function $(id){return document.getElementById(id);}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('show');},2200);}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));return true;}catch(_){return false;}}
+  function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.buildings))state=s;else state={buildings:JSON.parse(JSON.stringify(BASE))};}catch(_){state={buildings:JSON.parse(JSON.stringify(BASE))};}
+    (state.buildings||[]).forEach(function(b){if(!b.rules)b.rules={autonomy:'人机协同',approval:'关键节点终批',pvp:'关闭（禁对抗）',budget:1500};});}
+  function xToPx(x){return 24+(Math.max(6,Math.min(96,x))-6)/90*($('mapbox').clientWidth-144);}
+  function pxToX(px){return +(6+(px-24)/($('mapbox').clientWidth-144)*90).toFixed(1);}
+  function render(){
+    var box=$('mapbox');box.querySelectorAll('.bld').forEach(function(n){n.remove();});
+    state.buildings.forEach(function(b,idx){
+      var d=document.createElement('div');d.className='bld'+(b.id===selId?' sel':'');
+      d.style.left=xToPx(b.x)+'px';d.style.top=(b._py!=null?b._py:(48+(idx%3)*118))+'px';
+      d.style.background=b.css||'#667eea';d.dataset.id=b.id;
+      d.innerHTML='<div class="pin" data-del="'+esc(b.id)+'">×</div><div class="ic">🏢</div><div class="nm">'+esc(b.short||b.name)+'</div><div class="fl">'+Math.max(1,+b.floors||1)+'F · '+esc((b.floors_txt||[])[0]||'待配置')+'</div>'+(b.rules?'<div class="fl" style="opacity:.82">🧊 '+esc(b.rules.autonomy||'人机协同')+' · ¥'+(b.rules.budget||1500)+'</div>':'');
+      box.appendChild(d);
+    });
+    $('summary').innerHTML='<b>布局摘要</b>：'+state.buildings.length+' 栋楼 · '+
+      state.buildings.reduce(function(s,b){return s+(Math.max(1,+b.floors||1));},0)+' 层<br>'+
+      '<div class="chips">'+state.buildings.map(function(b){return '<span class="chip" style="background:'+esc(b.css||'#667eea')+'22;color:'+esc(b.css||'#667eea')+'">'+esc(b.short||b.name)+'</span>';}).join('')+'</div>';
+    renderForm();
+  }
+  function renderForm(){
+    var b=state.buildings.filter(function(x){return x.id===selId;})[0];
+    $('emptyTip').style.display=b?'none':'block';$('form').style.display=b?'block':'none';
+    if(!b)return;
+    $('f_name').value=b.name||'';$('f_short').value=b.short||'';
+    $('f_floors').value=b.floors||2;$('f_x').value=b.x||30;$('f_css').value=(b.css||'#667eea').slice(0,7);
+    $('f_dept').value=b.dept||'';$('f_floors_txt').value=(b.floors_txt||[]).join('\n');
+    $('f_kpi').value=(b.kpi||[]).join('\n');$('f_emps').value=(b.employees||[]).join(',');
+    var r=b.rules||{};
+    $('f_auto').value=r.autonomy||'人机协同';$('f_appr').value=r.approval||'关键节点终批';
+    $('f_pvp').value=r.pvp||'关闭（禁对抗）';$('f_budget').value=r.budget||1500;
+  }
+  function find(bid){return state.buildings.filter(function(x){return x.id===bid;})[0];}
+  $('mapbox').addEventListener('pointerdown',function(e){
+    var del=e.target.closest('[data-del]');
+    if(del){var id=del.getAttribute('data-del');state.buildings=state.buildings.filter(function(x){return x.id!==id;});selId=null;save();render();toast('已删除楼栋');return;}
+    var el=e.target.closest('.bld');if(!el)return;
+    selId=el.dataset.id;
+    var rect=el.getBoundingClientRect();
+    drag={id:selId,dx:e.clientX-rect.left,dy:e.clientY-rect.top};
+    render();e.preventDefault();
+  });
+  $('mapbox').addEventListener('pointermove',function(e){
+    if(!drag)return;var b=find(drag.id);if(!b)return;
+    var box=$('mapbox').getBoundingClientRect();
+    var px=Math.max(10,Math.min(box.width-106,e.clientX-box.left-drag.dx));
+    var py=Math.max(42,Math.min(box.height-96,e.clientY-box.top-drag.dy));
+    b.x=pxToX(px);b._py=py;
+    var el=$('mapbox').querySelector('.bld[data-id="'+drag.id+'"]');
+    if(el){el.style.left=px+'px';el.style.top=py+'px';}
+    $('f_x').value=b.x;
+  });
+  $('mapbox').addEventListener('pointerup',function(){if(drag){drag=null;save();render();}});
+  $('addBtn').onclick=function(){
+    var id='co_'+Date.now().toString(36);
+    state.buildings.push({id:id,short:'新公司',name:'我的新 AI 公司',dept:'待配置业务线',x:40,floors:2,css:'#667eea',
+      floors_txt:['1F · 需求与规划','2F · 交付与归档'],kpi:['新建公司'],lines:[],metric:'新建',employees:[]});
+    selId=id;save();render();toast('已新增楼栋，拖动调整位置并在右侧配置');
+  };
+  $('loadBtn').onclick=function(){state.buildings=JSON.parse(JSON.stringify(BASE));selId=null;save();render();toast('已载入 V6 现有 7 座课程公司底图');};
+  $('clearBtn').onclick=function(){state.buildings=[];selId=null;save();render();toast('画布已清空');};
+  $('applyBtn').onclick=function(){
+    var b=find(selId);if(!b)return;
+    b.name=$('f_name').value.trim()||'未命名公司';b.short=$('f_short').value.trim()||b.name.slice(0,6);
+    b.floors=Math.max(1,Math.min(8,+$('f_floors').value||2));b.x=Math.max(6,Math.min(96,+$('f_x').value||30));
+    b.css=$('f_css').value;b.dept=$('f_dept').value.trim();
+    b.floors_txt=$('f_floors_txt').value.split('\n').map(function(x){return x.trim();}).filter(Boolean);
+    b.kpi=$('f_kpi').value.split('\n').map(function(x){return x.trim();}).filter(Boolean);
+    b.employees=$('f_emps').value.split(/[,，]/).map(function(x){return x.trim();}).filter(Boolean);
+    b.rules={autonomy:$('f_auto').value,approval:$('f_appr').value,pvp:$('f_pvp').value,budget:+$('f_budget').value||1500};
+    save();render();broadcastRules();toast('楼栋属性与扇区规则已保存');
+  };
+  $('delBtn').onclick=function(){state.buildings=state.buildings.filter(function(x){return x.id!==selId;});selId=null;save();render();toast('已删除楼栋');};
+  $('exportBtn').onclick=function(){
+    var blob=new Blob([JSON.stringify({version:'V6.6',contract:'COURSE_COMPANIES',buildings:state.buildings},null,2)],{type:'application/json'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='V6.6_公司园区地图.json';a.click();toast('地图 JSON 已导出');
+  };
+  $('importBtn').onclick=function(){$('importFile').click();};
+  $('importFile').onchange=function(e){
+    var f=e.target.files[0];if(!f)return;var r=new FileReader();
+    r.onload=function(){try{var d=JSON.parse(r.result);var arr=Array.isArray(d)?d:(d.buildings||[]);if(!arr.length)throw new Error('empty');
+      state.buildings=arr;selId=null;save();render();toast('已导入 '+arr.length+' 栋楼');}catch(_){toast('导入失败：JSON 格式不符');}};
+    r.readAsText(f);
+  };
+  $('saveBackBtn').onclick=function(){
+    save();
+    try{
+      var st=JSON.parse(localStorage.getItem('wx_super_individual_v2')||'{}');
+      st.map=state.buildings;st.map_updated_at=new Date().toISOString();
+      localStorage.setItem('wx_super_individual_v2',JSON.stringify(st));
+      if(window.opener&&!window.opener.closed)window.opener.postMessage({type:'V66_MAP_SAVED',buildings:state.buildings},'*');
+    }catch(_){}
+    toast('已保存地图配置');
+    setTimeout(function(){location.href='./config-demo.html';},450);
+  };
+  function broadcastRules(){
+    try{
+      var st=JSON.parse(localStorage.getItem('wx_super_individual_v2')||'{}');
+      st.map_rules=state.buildings.map(function(b){return {id:b.id,rules:b.rules||{}};});
+      localStorage.setItem('wx_super_individual_v2',JSON.stringify(st));
+      if(window.opener&&!window.opener.closed)window.opener.postMessage({type:'V66_WORLD_RULES',rules:st.map_rules},'*');
+    }catch(_){}
+  }
+  window.addEventListener('message',function(e){
+    if(!e||!e.data||e.data.type!=='V66_WORLD_RULES'||!Array.isArray(e.data.rules))return;
+    var mp={};e.data.rules.forEach(function(x){mp[x.id]=x.rules;});
+    state.buildings.forEach(function(b){if(mp[b.id])b.rules=mp[b.id];});
+    save();render();toast('已从世界迭代同步 '+e.data.rules.length+' 个扇区规则');
+  });
+  load();render();
+})();
+</script>
+</body>
+</html>

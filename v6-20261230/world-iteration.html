@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V6.7 · 世界迭代 · 无限蒸馏绿洲（27 扇区规则与宪法）</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;background:linear-gradient(160deg,#0b132b,#1a2a5e 55%,#0f1c3f);color:#fff;min-height:100vh;padding:18px}
+.wrap{max-width:1320px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
+.badge{display:inline-block;padding:5px 14px;border-radius:99px;background:rgba(126,226,184,.16);border:1px solid rgba(126,226,184,.4);font-size:12px;color:#7ee2b8;letter-spacing:.06em;margin-bottom:8px}
+h1{font-size:clamp(22px,3.4vw,30px);letter-spacing:.02em}
+.sub{color:#a9bde6;font-size:13px;margin-top:6px;line-height:1.6}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.links a{display:inline-block;padding:9px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#dce9ff;text-decoration:none;font-size:13px;transition:.15s}
+.links a:hover{border-color:#7ee2b8;background:rgba(126,226,184,.16);color:#fff}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 20px;min-width:120px;text-align:center}
+.stat b{display:block;font-size:26px;color:#7ee2b8}
+.stat span{font-size:12px;color:#a9bde6}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 14px;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:10px}
+.tab{padding:9px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#c7d8f7;cursor:pointer;font-size:14px}
+.tab.on{background:linear-gradient(90deg,#7ee2b8,#5bb8ff);color:#0b132b;font-weight:700;border-color:transparent}
+.panel{display:none}.panel.on{display:block}
+.box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px;margin-bottom:16px}
+.box h2{font-size:17px;color:#7ee2b8;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.grid2{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:16px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+label{display:block;font-size:12px;color:#a9bde6;margin:10px 0 6px}
+input,select,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(8,18,40,.7);color:#fff;font-size:14px;font-family:inherit}
+option{background:#122044}
+.btn{display:inline-block;padding:10px 16px;border:0;border-radius:10px;background:linear-gradient(90deg,#7ee2b8,#5bb8ff);color:#0b132b;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:rgba(255,255,255,.1);color:#dce9ff;border:1px solid rgba(255,255,255,.22)}
+.btn.mini{padding:6px 11px;font-size:12px}
+.hint{font-size:12px;color:#8aa2d0;line-height:1.7;margin-top:8px}
+.card{background:rgba(8,18,40,.6);border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.card.sel{border-color:#7ee2b8;background:linear-gradient(120deg,rgba(126,226,184,.14),rgba(91,184,255,.07))}
+.card b{font-size:15px;color:#fff}
+.card .m{font-size:12.5px;color:#a9bde6;line-height:1.7;margin-top:6px}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid rgba(255,255,255,.2);color:#c7d8f7;margin:2px 4px 2px 0}
+.pill.gold{background:rgba(255,208,110,.16);border-color:rgba(255,208,110,.45);color:#ffd479}
+.pill.green{background:rgba(126,226,184,.14);border-color:rgba(126,226,184,.45);color:#9bf0cb}
+.tl{border-left:2px solid rgba(126,226,184,.35);margin-left:8px;padding-left:18px}
+.tl-item{position:relative;padding:0 0 18px 4px}
+.tl-item:before{content:"";position:absolute;left:-25px;top:5px;width:12px;height:12px;border-radius:50%;background:#4b648e;border:2px solid #0b132b}
+.tl-item.done:before{background:#7ee2b8}
+.tl-item.current:before{background:#ffd479;box-shadow:0 0 0 5px rgba(255,208,110,.2)}
+.tl-item.next:before{background:#5bb8ff}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid rgba(255,255,255,.1)}
+th{color:#8aa2d0;font-weight:600}
+tr:hover td{background:rgba(255,255,255,.04)}
+.cube{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;max-width:520px}
+.cube div{aspect-ratio:1;border-radius:9px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:10px;color:#8aa2d0;cursor:pointer;transition:.15s}
+.cube div.on{background:rgba(126,226,184,.25);border-color:#7ee2b8;color:#fff;font-weight:700}
+.cube div.has{color:#7ee2b8;border-color:rgba(126,226,184,.45)}
+.cube div:hover{transform:translateY(-2px)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#7ee2b8;color:#0b132b;padding:10px 18px;border-radius:99px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:99}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <span class="badge">V6.7 · 头号玩家概念融入 · 27 扇区 / 世界宪法 / 版本迭代</span>
+    <h1>🌐 世界迭代 · 无限蒸馏绿洲</h1>
+    <p class="sub">绿洲从 MMORPG 演化为全民虚拟世界：27 个扇区各自可配置规则，但底层宪法不可篡改；世界由玩家共建、持续自我生长，并以「回归现实」完成反迭代校正。</p>
+  </div>
+  <div class="links">
+    <a href="./index.html">🏠 V6 首页</a>
+    <a href="./campus.html">🏫 3D 园区</a>
+    <a href="./player-hub.html">🎮 玩家中心</a>
+    <a href="./company-map-editor.html">🗺️ 地图编辑</a>
+    <a href="./recursive.html">🧩 递归分解</a>
+    <a href="./works-hub.html">📦 作品中心</a>
+    <a href="./student-guide.html">📖 学生手册</a>
+  </div>
+</header>
+<div class="stats" id="stats"></div>
+<div class="tabs" id="tabs"></div>
+<div class="panel" id="p-roadmap">
+  <div class="box">
+    <h2>🕰️ 版本迭代时间轴（V6.0 → OASIS-1.0）</h2>
+    <p class="sub">每一次版本升级都在前一层底座上叠加，不推倒重来：园区 → 公司 → 任务 → 递归能力 → 地图编辑 → 玩家与世界迭代。</p>
+    <div class="tl" id="timeline"></div>
+  </div>
+  <div class="grid2">
+    <div class="box">
+      <h2>📅 反迭代校正 · 绿洲离线日</h2>
+      <p class="sub">影片结尾 High Five 决定每周二、周四关闭绿洲，强制玩家回到现实。对应教学场景：固定两天离线，回到真实课堂、真实作业与真实提交。</p>
+      <div id="offlineBox" style="margin-top:12px"></div>
+      <label><input type="checkbox" id="offlineToggle" style="width:auto"> 启用「每周二 / 周四回归现实」提醒</label>
+      <div class="hint">这项规则本身也是世界迭代的一部分：虚拟世界服务于现实，不替代现实。</div>
+    </div>
+    <div class="box">
+      <h2>🧭 治理双轨 · 愿景 vs 运营</h2>
+      <div class="card"><b>愿景定义者 · Anorak（诸葛斌）</b><div class="m">「我不想制定什么规则，我是梦想家，我创造世界」——定义世界愿景、价值对齐与人工终批权。</div></div>
+      <div class="card"><b>运营与档案馆 · Curator（诸葛虾）</b><div class="m">负责部署、站点守护、日志档案与规则落地；愿景与运营分置，避免既当裁判又当球员。</div></div>
+      <div class="card"><b>换届机制 · 彩蛋竞赛</b><div class="m">不靠资本收购或任命，而靠三把钥匙与价值观终批门筛选共同治理者（High Five 共治，而非独揽）。</div></div>
+    </div>
+  </div>
+</div>
+<div class="panel" id="p-sectors">
+  <div class="grid2">
+    <div class="box">
+      <h2>🧊 27 扇区魔方示意（OASIS 3×3×3）</h2>
+      <p class="sub">影片中绿洲宇宙分为 27 个 sector，像魔方排列；每个扇区可自定义规则（是否允许魔法、PvP、传送、通讯等）。点击扇区查看/配置对应园区楼栋规则。</p>
+      <div class="cube" id="cube"></div>
+      <div class="hint">下方 7~N 个园区楼栋即已落地的扇区，规则写入地图编辑器 localStorage（wx_company_map_v66.rules），并同步回创建公司配置。</div>
+      <div style="margin-top:12px"><button class="btn mini ghost" id="resetRules">↺ 恢复扇区默认规则</button></div>
+    </div>
+    <div class="box">
+      <h2>⚙️ 扇区规则引擎</h2>
+      <div id="ruleEditor"></div>
+    </div>
+  </div>
+  <div class="box">
+    <h2>📋 全扇区规则总表（与地图编辑器实时同源）</h2>
+    <table><thead><tr><th>扇区</th><th>楼栋 / 公会</th><th>AI 自主度</th><th>人工终批</th><th>对抗评审(PvP)</th><th>预算上限</th></tr></thead><tbody id="ruleTable"></tbody></table>
+  </div>
+</div>
+<div class="panel" id="p-constitution">
+  <div class="box">
+    <h2>📜 世界宪法 · 不可篡改的底层条款</h2>
+    <p class="sub">哈利迪的遗嘱与律师团构成「铁板一块」的保护条款，使绿洲免遭收购与规则滥用。无限蒸馏的宪法锁定数据同源、人工终批、身份隐私、反 Sixers 与回归现实五条底线。</p>
+    <div id="constitutionList"></div>
+  </div>
+  <div class="grid2">
+    <div class="box">
+      <h2>💰 低门槛进入 + 分层计量</h2>
+      <p class="sub">绿洲入门仅需 25 美分，世界内服务与旅行按次付费；对应无限蒸馏：零门槛进入园区与能力库，按递归分解的能力成本/速度/质量精准计量。</p>
+      <div class="card"><b>入口：25¢ ≈ 0 元</b><div class="m">园区、能力库、地图编辑器、递归工作台全部开放</div></div>
+      <div class="card"><b>世界内计量：能力单价 × 工时</b><div class="m">程序能力 ¥120~¥320/h，人工终批单独标注，预算超支预警</div></div>
+    </div>
+    <div class="box">
+      <h2>🛡️ 风险与保险并存</h2>
+      <p class="sub">死亡清空装备与资产制造沉浸感，25¢ 额外生命硬币提供可获得的稀有豁免。</p>
+      <div class="card"><b>清零风险</b><div class="m">预算失控 / 质量不达标 → 任务回滚，数字员工状态重置</div></div>
+      <div class="card"><b>额外生命券</b><div class="m">每轮 1 枚，抵消一次清零并回滚上一稳定版本（见玩家中心）</div></div>
+    </div>
+  </div>
+</div>
+<div class="panel" id="p-growth">
+  <div class="grid2">
+    <div class="box">
+      <h2>🌱 玩家共建 · 世界自我生长</h2>
+      <p class="sub">原著设定绿洲从每台接入的计算机获取算力：「参与的玩家越多，世界自我成长、无限扩展」。对应无限蒸馏：学生/教师/数字员工产出的能力、工作流与扇区地图回流共享能力库。</p>
+      <div id="growthStats"></div>
+      <label>提交一条新能力 / 工作流（UGC 回流）</label>
+      <input id="ugcName" placeholder="如：课程作品自动盲审与评分对照">
+      <label>归属公会 / 扇区</label>
+      <select id="ugcGuild"></select>
+      <label>能力说明</label>
+      <textarea id="ugcDesc" placeholder="描述输入、输出、成本/速度/质量指标"></textarea>
+      <button class="btn mini" id="submitUgc" style="margin-top:10px">➕ 提交到世界共建池</button>
+    </div>
+    <div class="box">
+      <h2>📈 共建池（本机记录）</h2>
+      <div id="ugcList"></div>
+      <div class="hint">社区共识：玩家贡献的能力进入递归分解候选池，经盲审与人工终批后并入能力库，形成 UGC 经济自循环。</div>
+    </div>
+  </div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="./v6-capability-data.js"></script>
+<script>
+(function(){
+  var D=window.OASIS_DATA||{}, V=window.V6DATA||{};
+  var MAP_KEY='wx_company_map_v66', UGC_KEY='oasis_ugc_pool_v1', OFF_KEY='oasis_offline_days_v1';
+  function $(id){return document.getElementById(id);}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('show');},2200);}
+  function rd(k,def){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?def:v;}catch(_){return def;}}
+  function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(_){return false;}}
+  function buildings(){
+    var m=rd(MAP_KEY,null);
+    var arr=(m&&Array.isArray(m.buildings)&&m.buildings.length)?m.buildings:(V.companies||[]);
+    return arr.map(function(b,i){
+      var r=b.rules||{};
+      return {id:b.id,short:b.short||b.name||('扇区'+(i+1)),name:b.name||'',dept:b.dept||'',
+        rules:{autonomy:r.autonomy||D.sectorRules.autonomy[1],approval:r.approval||D.sectorRules.approval[1],
+               pvp:r.pvp||D.sectorRules.pvp[0],budget:+r.budget||D.sectorRules.budget}};
+    });
+  }
+  function saveBuildings(arr){
+    var m=rd(MAP_KEY,{version:'V6.6',contract:'COURSE_COMPANIES',buildings:[]});
+    m.rules_version='V6.7';
+    m.rules=arr.map(function(b){return {id:b.id,rules:b.rules};});
+    wr(MAP_KEY,m);
+    try{var st=rd('wx_super_individual_v2',{});st.map_rules=m.rules;wr('wx_super_individual_v2',st);}catch(_){}
+    try{if(window.opener&&!window.opener.closed)window.opener.postMessage({type:'V66_WORLD_RULES',rules:m.rules},'*');}catch(_){}
+  }
+  var bs=buildings(), sel=bs[0]?bs[0].id:null, cubeLayer=0;
+  var ITER=D.iterations||[], CON=D.constitution||[];
+
+  $('stats').innerHTML=[
+    [27,'OASIS 扇区总数'],[bs.length,'已落地园区扇区'],[ITER.length,'版本迭代节点'],
+    [CON.length,'宪法不可篡改条款'],[(V.employees||[]).length,'共建玩家']
+  ].map(function(x){return '<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>';}).join('');
+
+  var TABS=[['roadmap','🕰️ 迭代路线'],['sectors','🧊 27 扇区规则'],['constitution','📜 世界宪法'],['growth','🌱 玩家共建']];
+  $('tabs').innerHTML=TABS.map(function(t,i){return '<button class="tab'+(i===0?' on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>';}).join('');
+  function showTab(n){
+    TABS.forEach(function(t){var p=$('p-'+t[0]);if(p)p.classList.toggle('on',t[0]===n);});
+    Array.prototype.forEach.call($('tabs').children,function(b){b.classList.toggle('on',b.dataset.tab===n);});
+    try{history.replaceState(null,'','?tab='+encodeURIComponent(n));}catch(_){}
+  }
+  $('tabs').onclick=function(e){var b=e.target.closest('[data-tab]');if(b)showTab(b.dataset.tab);};
+
+  $('timeline').innerHTML=ITER.map(function(it){
+    return '<div class="tl-item '+esc(it.state)+'"><b>'+esc(it.ver)+' · '+esc(it.phase)+'</b>'+
+      '<span class="pill '+(it.state==='current'?'gold':(it.state==='done'?'green':''))+'">'+
+      (it.state==='done'?'已上线':(it.state==='current'?'当前版本':'下一迭代'))+'</span>'+
+      '<div class="m">'+esc(it.desc)+'</div></div>';
+  }).join('');
+  var off=rd(OFF_KEY,{enabled:true});
+  $('offlineBox').innerHTML='<div class="card sel"><b>每周二 · 周四 · 绿洲离线</b><div class="m">'+
+    (off.enabled?'✅ 已启用提醒：这两天请回到真实课堂、真实项目提交与真实生活。':'⚪ 提醒已关闭（仍建议保留离线日）')+'</div></div>';
+  $('offlineToggle').checked=!!off.enabled;
+  $('offlineToggle').onchange=function(){off.enabled=this.checked;wr(OFF_KEY,off);renderOffline();toast('离线日设置已保存');};
+  function renderOffline(){
+    $('offlineBox').innerHTML='<div class="card sel"><b>每周二 · 周四 · 绿洲离线</b><div class="m">'+
+      (off.enabled?'✅ 已启用提醒：这两天请回到真实课堂、真实项目提交与真实生活。':'⚪ 提醒已关闭（仍建议保留离线日）')+'</div></div>';
+  }
+
+  function renderCube(){
+    var html='';
+    for(var i=0;i<27;i++){
+      var layer=Math.floor(i/9);
+      var mapped=layer===cubeLayer && i%9<bs.length;
+      html+='<div class="'+(mapped?'has':'')+(i===cubeLayer*9?' on':'')+'" data-i="'+i+'" title="SECTOR-'+String(i+1).padStart(2,'0')+'">'+
+        (mapped?esc(bs[i%9].short.slice(0,4)):'S'+String(i+1).padStart(2,'0'))+'</div>';
+    }
+    $('cube').innerHTML=html;
+  }
+  $('cube').onclick=function(e){
+    var d=e.target.closest('[data-i]');if(!d)return;
+    var i=+d.dataset.i, layer=Math.floor(i/9);
+    cubeLayer=layer;
+    if(i%9<bs.length){sel=bs[i%9].id;renderSectors();toast('切换至 '+bs[i%9].short+' 扇区规则');}
+    else {renderCube();toast('SECTOR-'+String(i+1).padStart(2,'0')+' 尚未落地：可在地图编辑器新增楼栋激活');}
+  };
+  function curB(){return bs.filter(function(x){return x.id===sel;})[0]||bs[0];}
+  function renderSectors(){
+    bs=buildings(); if(!bs.some(function(x){return x.id===sel;})) sel=bs[0]?bs[0].id:null;
+    renderCube();
+    var b=curB();
+    if(b){
+      $('ruleEditor').innerHTML='<div class="card sel"><b>🧊 SECTOR · '+esc(b.short)+'</b><div class="m">'+esc(b.name||b.dept||'园区楼栋')+'</div></div>'+
+        '<label>AI 自主度（程序能力可自主执行的范围）</label><select id="r_auto">'+
+          D.sectorRules.autonomy.map(function(x){return '<option'+(x===b.rules.autonomy?' selected':'')+'>'+esc(x)+'</option>';}).join('')+'</select>'+
+        '<label>人工终批策略</label><select id="r_appr">'+
+          D.sectorRules.approval.map(function(x){return '<option'+(x===b.rules.approval?' selected':'')+'>'+esc(x)+'</option>';}).join('')+'</select>'+
+        '<label>对抗评审（PvP / 盲审）</label><select id="r_pvp">'+
+          D.sectorRules.pvp.map(function(x){return '<option'+(x===b.rules.pvp?' selected':'')+'>'+esc(x)+'</option>';}).join('')+'</select>'+
+        '<label>扇区预算上限（元）</label><input id="r_budget" type="number" min="100" step="100" value="'+b.rules.budget+'">'+
+        '<button class="btn mini" id="applyRule" style="margin-top:12px">💾 保存扇区规则并同步地图</button>'+
+        '<div class="hint">规则随地图配置写入 wx_company_map_v66，地图编辑器与创建公司流程读取同一份数据。</div>';
+      $('applyRule').onclick=function(){
+        b.rules.autonomy=$('r_auto').value;b.rules.approval=$('r_appr').value;
+        b.rules.pvp=$('r_pvp').value;b.rules.budget=+$('r_budget').value||1500;
+        saveBuildings(bs);renderSectors();toast('✅ '+b.short+' 扇区规则已同步');
+      };
+    } else $('ruleEditor').innerHTML='<div class="card">暂无扇区，请先在地图编辑器创建楼栋。</div>';
+    $('ruleTable').innerHTML=bs.map(function(x,i){
+      return '<tr data-rid="'+esc(x.id)+'" style="cursor:pointer'+(x.id===sel?';background:rgba(126,226,184,.1)':'')+'">'+
+        '<td>SECTOR-'+String(i+1).padStart(2,'0')+'</td><td><b>'+esc(x.short)+'</b></td>'+
+        '<td>'+esc(x.rules.autonomy)+'</td><td>'+esc(x.rules.approval)+'</td><td>'+esc(x.rules.pvp)+'</td><td>¥'+x.rules.budget+'</td></tr>';
+    }).join('');
+  }
+  $('ruleTable').onclick=function(e){var tr=e.target.closest('[data-rid]');if(tr){sel=tr.dataset.rid;renderSectors();}};
+  $('resetRules').onclick=function(){
+    bs.forEach(function(b){b.rules={autonomy:D.sectorRules.autonomy[1],approval:D.sectorRules.approval[1],pvp:D.sectorRules.pvp[0],budget:D.sectorRules.budget};});
+    saveBuildings(bs);renderSectors();toast('扇区规则已恢复默认');
+  };
+
+  $('constitutionList').innerHTML=CON.map(function(c,i){
+    return '<div class="card"><b>第 '+(i+1)+' 条 · '+esc(c.title)+'</b><div class="m">'+esc(c.text)+'</div></div>';
+  }).join('');
+
+  $('ugcGuild').innerHTML='<option value="通用能力池">通用能力池</option>'+(D.guilds||[]).map(function(g){return '<option value="'+esc(g.name)+'">'+esc(g.sector)+' · '+esc(g.name)+'</option>';}).join('');
+  var ugc=rd(UGC_KEY,[]);
+  function renderUgc(){
+    $('growthStats').innerHTML='<div class="card"><b>能力库现状（V6 同源）</b><div class="m">'+
+      (V.employees||[]).length+' 名数字员工 · '+(V.companies||[]).length+' 座课程公司 · 58 条程序能力 + 4 条人工能力 · 共建池 '+ugc.length+' 条提案</div></div>';
+    $('ugcList').innerHTML=ugc.length?ugc.slice().reverse().map(function(u,i){
+      return '<div class="card"><b>'+esc(u.name)+'</b> <span class="pill green">'+esc(u.guild)+'</span>'+
+        '<div class="m">'+esc(u.desc||'待补充指标')+'</div><div class="m" style="color:#8aa2d0">'+esc(u.at)+' · 待盲审与人工终批</div></div>';
+    }).join(''):'<div class="card"><b>共建池为空</b><div class="m">提交第一条玩家共创能力，让它进入递归分解候选池。</div></div>';
+  }
+  $('submitUgc').onclick=function(){
+    var n=$('ugcName').value.trim();if(!n){toast('请填写能力名称');return;}
+    ugc.push({name:n,guild:$('ugcGuild').value,desc:$('ugcDesc').value.trim(),at:new Date().toLocaleString('zh-CN')});
+    wr(UGC_KEY,ugc);$('ugcName').value='';$('ugcDesc').value='';renderUgc();toast('🌱 已提交到世界共建池');
+  };
+  renderSectors();renderUgc();
+  var q=new URLSearchParams(location.search).get('tab');
+  showTab(TABS.some(function(t){return t[0]===q;})?q:'roadmap');
+})();
+</script>
+</body>
+</html>

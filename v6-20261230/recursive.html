@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V6.5 · 递归自主式分解模块 · 无限蒸馏公司</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;background:linear-gradient(160deg,#0b132b,#1a2a5e 55%,#0f1c3f);color:#fff;min-height:100vh;padding:18px}
+.wrap{max-width:1320px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
+.badge{display:inline-block;padding:5px 14px;border-radius:99px;background:rgba(126,226,184,.16);border:1px solid rgba(126,226,184,.4);font-size:12px;color:#7ee2b8;letter-spacing:.06em;margin-bottom:8px}
+h1{font-size:clamp(22px,3.4vw,30px);letter-spacing:.02em}
+.sub{color:#a9bde6;font-size:13px;margin-top:6px;line-height:1.6}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.links a{display:inline-block;padding:9px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#dce9ff;text-decoration:none;font-size:13px;transition:.15s}
+.links a:hover{border-color:#7ee2b8;background:rgba(126,226,184,.16);color:#fff}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 20px;min-width:120px;text-align:center}
+.stat b{display:block;font-size:26px;color:#7ee2b8}
+.stat span{font-size:12px;color:#a9bde6}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 14px;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:10px}
+.tab{padding:9px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#c7d8f7;cursor:pointer;font-size:14px;transition:.15s}
+.tab.on{background:linear-gradient(90deg,#7ee2b8,#5bb8ff);color:#0b132b;font-weight:700;border-color:transparent}
+.panel{display:none}
+.panel.on{display:block}
+.box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px;margin-bottom:16px}
+.box h2{font-size:17px;color:#7ee2b8;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.box h3{font-size:14px;color:#dbe8ff;margin:14px 0 8px}
+.grid2{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:16px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+label{display:block;font-size:12px;color:#a9bde6;margin:10px 0 6px}
+input,select,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(8,18,40,.7);color:#fff;font-size:14px;font-family:inherit}
+textarea{min-height:88px;resize:vertical;line-height:1.6}
+option{background:#122044}
+.btn{display:inline-block;width:100%;margin-top:14px;padding:12px 16px;border:0;border-radius:10px;background:linear-gradient(90deg,#7ee2b8,#5bb8ff);color:#0b132b;font-size:14px;font-weight:700;cursor:pointer;transition:.15s}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn.mini{width:auto;margin:0;padding:7px 12px;font-size:12px}
+.btn.ghost{background:rgba(255,255,255,.1);color:#dce9ff;border:1px solid rgba(255,255,255,.22)}
+.hint{font-size:12px;color:#8aa2d0;line-height:1.6;margin-top:8px}
+.kpis{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.kpi{background:rgba(8,18,40,.55);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px 14px;min-width:112px}
+.kpi b{display:block;font-size:20px;color:#7ee2b8}
+.kpi span{font-size:11px;color:#a9bde6}
+.tree{border-left:2px solid rgba(126,226,184,.35);margin-left:8px;padding-left:16px}
+.node{background:rgba(8,18,40,.6);border:1px solid rgba(255,255,255,.13);border-radius:12px;padding:12px 14px;margin:10px 0}
+.node.l0{border-color:rgba(126,226,184,.55);background:linear-gradient(120deg,rgba(126,226,184,.14),rgba(91,184,255,.08))}
+.node.l1{margin-left:12px}
+.node.l2{margin-left:24px;background:rgba(8,18,40,.42)}
+.node-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.lv{font-size:11px;padding:2px 8px;border-radius:6px;background:rgba(126,226,184,.18);color:#7ee2b8;font-weight:700}
+.node-title{font-weight:700;font-size:14px}
+.pill{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid rgba(255,255,255,.2);color:#c7d8f7}
+.pill.human{background:rgba(255,196,120,.16);border-color:rgba(255,196,120,.45);color:#ffd7a0}
+.pill.prog{background:rgba(126,226,184,.14);border-color:rgba(126,226,184,.4);color:#9bf0cb}
+.pill.cost{margin-left:auto;color:#ffd479;font-weight:700}
+.node-meta{font-size:12px;color:#a9bde6;margin-top:7px;line-height:1.7}
+.emp-link{color:#7ee2b8;text-decoration:none;border-bottom:1px dashed rgba(126,226,184,.5)}
+.emp-link:hover{color:#fff}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid rgba(255,255,255,.1)}
+th{color:#7ee2b8;font-weight:600;background:rgba(8,18,40,.45)}
+td{color:#dce9ff}
+tr:hover td{background:rgba(255,255,255,.04)}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.cap{background:rgba(8,18,40,.55);border:1px solid rgba(255,255,255,.13);border-radius:12px;padding:14px;transition:.15s}
+.cap:hover{border-color:rgba(126,226,184,.5);transform:translateY(-2px)}
+.cap h4{font-size:15px;margin-bottom:6px;color:#fff}
+.cap .who{font-size:12px;color:#a9bde6;margin-bottom:8px}
+.metrics{display:flex;gap:6px;flex-wrap:wrap}
+.m{font-size:11px;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.08);color:#dce9ff}
+.m b{color:#7ee2b8}
+.bar{height:9px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7ee2b8,#5bb8ff)}
+filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+filters input,filters select{width:auto;min-width:150px;flex:1}
+footer{text-align:center;color:#8aa2d0;font-size:12px;margin-top:24px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <div class="badge">V6.5 新增模块 · 与 V6 数字员工 / 公司工作流 / 能力库同源对接</div>
+    <h1>🧩 递归自主式分解 · 人机动态匹配工作台</h1>
+    <p class="sub">递归自主式分解只是 V6 的一个模块：以 V6 园区真实 26 名数字员工、7 座课程公司工作流为底座，把工作能力库无缝接入，通过递归拆解复杂任务，在人工能力与程序能力之间动态选择最优组合。</p>
+  </div>
+  <div class="links">
+    <a href="./campus.html">🏫 回 V6 3D 园区</a>
+    <a href="./index.html">🏠 V6 主页</a>
+    <a href="./player-hub.html">🎮 玩家中心</a>
+    <a href="./world-iteration.html">🌐 世界迭代</a>
+    <a href="./works-hub.html">📦 作品中心</a>
+    <a href="./student-guide.html">📖 学生手册</a>
+    <a href="./agency-hub.html">🤖 AI 员工市场</a>
+  </div>
+</header>
+
+<div class="stats" id="stats"></div>
+
+<div class="tabs">
+  <button class="tab on" data-tab="decompose">① 递归分解工作台</button>
+  <button class="tab" data-tab="caps">② 能力库无缝对接</button>
+  <button class="tab" data-tab="flows">③ 公司工作流融合</button>
+  <button class="tab" data-tab="cost">④ 成本 / 预算 / 追踪</button>
+</div>
+
+<!-- ① 递归分解 -->
+<div class="panel on" id="p-decompose">
+  <div class="grid2">
+    <div class="box">
+      <h2>🎯 任务输入与匹配策略</h2>
+      <label>选择 V6 公司 / 业务场景</label>
+      <select id="scene"></select>
+      <label>复杂任务描述（可改写）</label>
+      <textarea id="taskText"></textarea>
+      <label>动态匹配策略</label>
+      <select id="strategy">
+        <option value="balanced">推荐 · 成本/速度/质量均衡</option>
+        <option value="quality">高质量 · 增加人工终审与盲审</option>
+        <option value="fast">快速 · 程序并行优先</option>
+        <option value="cheap">低成本 · 程序能力优先</option>
+      </select>
+      <label>预算上限（元）</label>
+      <input id="budget" type="number" value="2500" min="100" step="100">
+      <button class="btn" id="runBtn">执行递归自主式分解 →</button>
+      <p class="hint">分解深度 3 层：L0 目标 → L1 工作流阶段（取自 V6 课程公司楼层 / 员工 chain）→ L2 能力节点（取自 V6 数字员工能力库 + 人工能力）。点击员工名可直接跳转 V6 3D 园区定位该数字员工。</p>
+    </div>
+    <div class="box">
+      <h2>🌳 递归分解树与人机匹配结果</h2>
+      <div class="kpis" id="kpis"></div>
+      <div class="tree" id="tree"></div>
+      <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn mini ghost" id="exportBtn">导出方案 JSON</button>
+        <button class="btn mini ghost" id="cmpBtn">刷新三方案对比</button>
+      </div>
+      <h3>三方案对比（同一任务）</h3>
+      <table id="cmpTable"></table>
+    </div>
+  </div>
+</div>
+
+<!-- ② 能力库 -->
+<div class="panel" id="p-caps">
+  <div class="box">
+    <h2>📚 工作能力库 · 源自 V6 数字员工</h2>
+    <filters>
+      <input id="capSearch" placeholder="搜索能力 / 员工 / 部门 / 职责…">
+      <select id="capCat"><option value="">全部类别</option></select>
+      <select id="capType"><option value="">全部属性</option><option value="prog">程序能力（数字员工）</option><option value="human">人工能力（人侧）</option></select>
+    </filters>
+    <p class="hint">每个能力都绑定 V6 园区真实员工 ID、部门、楼栋与 chain 工作流，并标注成本（元/小时）、速度（1-100）、质量（1-5）三维指标；人工能力用于终批、学术把关与独立验收。</p>
+    <div class="card-grid" id="capGrid"></div>
+  </div>
+</div>
+
+<!-- ③ 工作流融合 -->
+<div class="panel" id="p-flows">
+  <div class="box">
+    <h2>🏢 7 座课程公司工作流 · 与数字员工能力映射</h2>
+    <p class="hint">直接读取 V6 campus.html 的 COURSE_COMPANIES（楼层阶段、KPI、班级）与 PEOPLE.chain（员工工作流链），点击「用此工作流分解」即带入上方工作台。</p>
+    <div class="card-grid" id="flowGrid"></div>
+    <h3>数字员工 chain 工作流链（节选 · 全量 26 人可在能力库查看）</h3>
+    <table id="chainTable"></table>
+  </div>
+</div>
+
+<!-- ④ 成本与预算 -->
+<div class="panel" id="p-cost">
+  <div class="box">
+    <h2>💰 成本结构 · 预算追踪 · 能力单价</h2>
+    <div class="kpis" id="costKpis"></div>
+    <div id="budgetBox"></div>
+    <h3>当前方案费用明细</h3>
+    <table id="costTable"></table>
+    <h3>V6 数字员工能力单价表（按层级与职责派生）</h3>
+    <table id="rateTable"></table>
+  </div>
+</div>
+
+<footer>无限蒸馏公司 · V6.5 递归自主式分解模块 · 数据源：/distillation/v6/campus.html（ALL_PEOPLE / COURSE_COMPANIES / LEADERS_ROSTER / CAMPUS_LAYOUT）<br>人机协同原则：程序能力负责高频执行与编排，人工能力负责终批、价值判断与独立验收</footer>
+</div>
+
+<script src="./v6-capability-data.js"></script>
+<script>
+(function(){
+  var D=window.V6DATA;
+  if(!D){document.body.innerHTML='<div style="padding:40px">数据文件 v6-capability-data.js 未加载</div>';return;}
+  var EMP=D.employees||[], COMP=D.companies||[], LEAD=D.leaders||[];
+
+  /* ===== 1. 能力库：从 V6 员工 job / dept / role / chain 显式派生，保证一一对应 ===== */
+  var CAP_MAP={
+    shen:['总办督办','审批即时触发','进度追踪'],
+    yan:['合规终审','风险盲审','质量把关'],
+    tang:['星潮经营','内容运营统筹'],
+    fang:['视频编导','分镜设计'],
+    yun:['待发运营','渠道分发'],
+    lin:['小说主笔','长篇内容创作'],
+    chen:['热点数据','指标看板'],
+    gu:['游戏制作','玩法统筹'],
+    zhao:['独立毒测','体验测评'],
+    zhou:['榜单策划','市场分析'],
+    xu:['数值策划','平衡性设计'],
+    wu:['主程序','性能优化'],
+    su:['数字产品设计','需求规划'],
+    qin:['技术审稿','代码评审'],
+    lu:['需求调研','竞品分析'],
+    cheng:['Skill架构','能力编排'],
+    ye:['叙事策划','内容结构'],
+    mo:['视觉排版','版式设计'],
+    bai:['视觉盲审','质量把关'],
+    wei:['园区安保','秩序巡检'],
+    han:['Bug维护','故障补位'],
+    luo:['设施修缮','现场运维'],
+    zhuguma:['总协调与仲裁','预算终批','节点注册'],
+    zhuguxia:['唯一部署执行','站点守护','部署校验'],
+    xiaowei:['架构与产品规划','前端体验设计','递归分解'],
+    cue:['服务端实现','系统集成','REST API']
+  };
+  function priceOf(e){
+    var base=180;
+    if((e.layer||'').indexOf('L3')>=0) base=340;
+    else if((e.layer||'').indexOf('L2')>=0) base=280;
+    else if((e.layer||'').indexOf('L1')>=0) base=200;
+    else base=170;
+    if(/CEO|CTO|CPO|工程总监/.test(e.job||'')) base+=40;
+    if(/审稿|风控|盲审|架构|仲裁/.test(e.job||'')) base+=20;
+    if(/修缮|安保|补位/.test(e.job||'')) base-=20;
+    return base;
+  }
+  function speedOf(e){
+    var s=72;
+    if(/部署|督办|数据|API|主程序/.test(e.job||'')) s+=14;
+    if(/审稿|盲审|合规|终审/.test(e.job||'')) s-=10;
+    if((e.layer||'').indexOf('L3')>=0) s-=6;
+    return Math.max(50,Math.min(96,s));
+  }
+  function qualOf(e){
+    var q=4.5;
+    if(/盲审|审稿|合规|仲裁|架构|总监|CTO|CEO/.test(e.job||'')) q+=0.4;
+    if(/修缮|安保|补位/.test(e.job||'')) q-=0.2;
+    return Math.min(5.0,q).toFixed(1)*1;
+  }
+  function catOf(name,e){
+    if(/审|风控|合规|毒测|质量/.test(name)) return '质量与风控';
+    if(/架构|程序|部署|API|集成|运维|修缮|维护|安保/.test(name)) return '工程与运维';
+    if(/数据|榜单|市场|运营|督办|进度|仲裁|协调|预算|经营/.test(name)) return '运营与决策';
+    if(/叙事|排版|小说|视频|分镜|内容|设计|产品|调研/.test(name)) return '内容与产品';
+    if(/游戏|玩法|数值/.test(name)) return '游戏研发';
+    return '通用能力';
+  }
+  var CAPS=[];
+  EMP.forEach(function(e,i){
+    (CAP_MAP[e.id]||[e.job]).forEach(function(n){
+      CAPS.push({id:e.id+':'+n,cat:catOf(n,e),name:n,type:'prog',empId:e.id,
+        empName:e.name,dept:e.dept,job:e.job,layer:e.layer,building:e.building,floor:e.floor,
+        rate:priceOf(e),speed:speedOf(e),quality:qualOf(e),chain:e.chain||[],place:e.place||''});
+    });
+  });
+  var HUMANS=[
+    {id:'human:prof',cat:'人工能力',name:'诸葛斌教授 · 学术与方向终批',type:'human',empId:'',empName:'诸葛斌教授',dept:'董事会/学术委员会',job:'最终决策与学术把关',layer:'L3 人工',rate:600,speed:55,quality:5.0},
+    {id:'human:teacher',cat:'人工能力',name:'课程教师 · 教学设计与评分',type:'human',empId:'',empName:'课程教师',dept:'人工智能学院',job:'教学标准与作品评分',layer:'L2 人工',rate:320,speed:65,quality:4.9},
+    {id:'human:student',cat:'人工能力',name:'学生团队 · 课程作品执行',type:'human',empId:'',empName:'学生团队',dept:'各教学班',job:'需求实现与作品创作',layer:'L1 人工',rate:80,speed:60,quality:4.2},
+    {id:'human:reviewer',cat:'人工能力',name:'外部专家 · 独立验收盲审',type:'human',empId:'',empName:'外部专家',dept:'独立评审',job:'独立验收与合规背书',layer:'L3 人工',rate:480,speed:50,quality:5.0}
+  ];
+  var ALLCAPS=CAPS.concat(HUMANS);
+  var CATS=[];ALLCAPS.forEach(function(c){if(CATS.indexOf(c.cat)<0)CATS.push(c.cat);});
+
+  /* ===== 2. 场景：7 座课程公司 + V6 运营场景 ===== */
+  var SCENES=COMP.map(function(c){
+    return {id:'co:'+c.id,name:c.name,short:c.short,dept:c.dept,
+      stages:(c.floors_txt||[]).map(function(x){return x.replace(/^\dF\s*·?\s*/,'');}),
+      kpi:c.kpi||[],lines:c.lines||[],metric:c.metric||'',
+      task:'完成「'+c.name+'」课程全流程：'+ (c.floors_txt||[]).join(' → ') +'，交付成果归档与评分。'};
+  });
+  var OPS=[
+    {id:'op:video',name:'V6 星潮短视频产线',dept:'星潮 · 视频/运营/审核',stages:['选题与热点数据','叙事与分镜','视频制作与排版','视觉盲审与合规终审','待发运营'],task:'完成一条 AI 主题短视频从热点选题、叙事策划、视频制作到盲审合规与运营发布的全流程。'},
+    {id:'op:textbook',name:'V6 教材申报材料闭环',dept:'总办 / Skill / 风控',stages:['需求调研与框架','申报书撰写与对照','技术审稿与合规终审','总办督办归档'],task:'完成十五五重点教材申报书的框架设计、逐栏撰写、技术审稿、合规终审与归档闭环。'},
+    {id:'op:daily',name:'V6 四方协同日报闭环',dept:'CEO / CTO / CPO / 工程',stages:['节点状态采集','技能并集互教学','日报汇总','终批签发与投递'],task:'完成诸葛马/诸葛虾/小薇/Cue 四方节点状态采集、每日学习与技能并集、日报汇总与老板终批投递。'}
+  ];
+  SCENES=SCENES.concat(OPS);
+
+  /* ===== 3. 关键词 → 能力匹配 ===== */
+  var KW=[
+    [/部署|上线|站点|nginx|守护/,['唯一部署执行','站点守护','部署校验','服务端实现']],
+    [/审|合规|盲审|风控|评审|评分/,['合规终审','视觉盲审','技术审稿','代码评审','独立验收盲审']],
+    [/视频|分镜|短视频/,['视频编导','分镜设计','叙事策划','视觉排版']],
+    [/小说|长篇|文案|内容/,['小说主笔','长篇内容创作','叙事策划']],
+    [/数据|热点|看板|统计/,['热点数据','指标看板','需求调研']],
+    [/游戏|玩法|数值|榜单|毒测/,['游戏制作','玩法统筹','数值策划','独立毒测','榜单策划']],
+    [/PPT|排版|视觉|版式/,['视觉排版','版式设计','视觉盲审']],
+    [/架构|Skill|能力库|编排/,['Skill架构','能力编排','架构与产品规划','前端体验设计']],
+    [/需求|调研|产品|设计/,['需求调研','数字产品设计','需求规划']],
+    [/督办|派单|进度|归档/,['总办督办','进度追踪','总办督办']],
+    [/终批|仲裁|协调|预算|决策/,['总协调与仲裁','预算终批','学术与方向终批']]
+  ];
+  function matchCap(key,stage,strategy){
+    var wanted=[], i;
+    for(i=0;i<KW.length;i++) if(KW[i][0].test(key)) wanted= wanted.concat(KW[i][1]);
+    // 阶段词补充
+    if(/归档|汇报|路演/.test(stage)) wanted=wanted.concat(['总办督办','进度追踪','叙事策划','视觉排版']);
+    if(/建模|基座|需求/.test(stage)) wanted=wanted.concat(['需求调研','Skill架构','数字产品设计']);
+    if(/实现|搭建|实验/.test(stage)) wanted=wanted.concat(['主程序','服务端实现','Skill架构','能力编排']);
+    if(/终审|验收|评分/.test(stage)) wanted=wanted.concat(['合规终审','独立验收盲审','教学设计与评分']);
+    var pool=ALLCAPS.filter(function(c){return wanted.indexOf(c.name)>=0;});
+    if(!pool.length) pool=CAPS.slice();
+    // 策略排序：按四维指标得分降序
+    function score(c){
+      if(strategy==='quality') return c.quality*100 + c.speed - c.rate/12;
+      if(strategy==='fast')    return c.speed*1.5 + c.quality*5 - c.rate/20;
+      if(strategy==='cheap')   return -c.rate;
+      return c.quality*22 + c.speed*0.7 - c.rate/9;
+    }
+    pool.sort(function(a,b){return score(b)-score(a);});
+    return pool[0];
+  }
+  function humanFor(stage,strategy){
+    if(/终批|签发|决策|验收/.test(stage)) return HUMANS[0];
+    if(/评分|路演|归档|教学/.test(stage)) return HUMANS[1];
+    if(/实现|搭建|实验|创作/.test(stage)&&strategy==='balanced') return HUMANS[2];
+    if(/终审|合规|盲审/.test(stage)) return HUMANS[3];
+    if(strategy==='quality') return HUMANS[3];
+    return null;
+  }
+  function decompose(scene,strategy){
+    var stages=scene.stages&&scene.stages.length?scene.stages:['需求拆解','执行实现','质量审查','归档交付'];
+    var key=(scene.task||'')+' '+(scene.name||'');
+    var roots=[], total=0, hours=0, humanCost=0, progCost=0, qsum=0, qn=0;
+    stages.forEach(function(st,i){
+      var primary=matchCap(key+' '+st,st,strategy);
+      var h=humanFor(st,strategy);
+      var h1=2.0+(i%2)*0.5, h2=h?0.6:0;
+      var line=[{cap:primary,hours:h1},{cap:h,hours:h2}].filter(function(x){return x.cap;});
+      var stCost=0, stHours=0;
+      line.forEach(function(x){stCost+=x.cap.rate*x.hours;stHours+=x.hours;
+        if(x.cap.type==='human')humanCost+=x.cap.rate*x.hours;else progCost+=x.cap.rate*x.hours;});
+      total+=stCost;hours+=stHours;qsum+=primary.quality;qn++;
+      roots.push({level:'L1',title:(i+1)+'. '+st,hours:stHours,cost:stCost,children:line.map(function(x){
+        return {level:'L2',cap:x.cap,hours:x.hours,cost:x.cap.rate*x.hours};})});
+    });
+    // L3 终批（人工）仅在高质量/均衡策略下追加
+    if(strategy==='quality'||strategy==='balanced'){
+      var fin=HUMANS[0], fh=0.5, fc=fin.rate*fh;
+      total+=fc;hours+=fh;humanCost+=fc;
+      roots.push({level:'L1',title:(roots.length+1)+'. 终批签发',hours:fh,cost:fc,
+        children:[{level:'L2',cap:fin,hours:fh,cost:fc}]});
+    }
+    return {scene:scene,strategy:strategy,roots:roots,total:Math.round(total),hours:+hours.toFixed(1),
+      humanCost:Math.round(humanCost),progCost:Math.round(progCost),
+      quality:+(qsum/(qn||1)).toFixed(2),humanRatio:total?Math.round(humanCost/total*100):0};
+  }
+  var last=null;
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function empLink(c){
+    if(c.type==='human') return esc(c.empName);
+    return '<a class="emp-link" target="_blank" href="./campus.html?emp='+encodeURIComponent(c.empId)+'" title="跳转 V6 3D 园区定位该数字员工">'+esc(c.empName)+' · '+esc(c.dept)+'</a>';
+  }
+  function renderResult(){
+    var r=last;
+    document.getElementById('kpis').innerHTML=[
+      ['方案总成本','¥'+r.total],['预计总工时',r.hours+' h'],['平均质量',r.quality+' / 5'],
+      ['人工占比',r.humanRatio+'%'],['程序成本','¥'+r.progCost],['人工成本','¥'+r.humanCost]
+    ].map(function(x){return '<div class="kpi"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>';}).join('');
+    var budget=+document.getElementById('budget').value||2500;
+    var barPct=Math.min(100,Math.round(r.total/budget*100));
+    var html='<div class="node l0"><div class="node-head"><span class="lv">L0</span><span class="node-title">'+esc(r.scene.name)+'</span>'+
+      '<span class="pill">'+esc(r.scene.dept||'V6 运营')+'</span><span class="pill cost">¥'+r.total+'</span></div>'+
+      '<div class="node-meta">'+esc(r.scene.task)+'<br><div class="bar"><i style="width:'+barPct+'%;'+(r.total>budget?'background:linear-gradient(90deg,#ff7b7b,#ffb36b)':'')+'"></i></div>'+
+      '预算 ¥'+budget+' · 占用 '+barPct+'%'+(r.total>budget?' <b style="color:#ffb36b">⚠ 超预算 ¥'+(r.total-budget)+'</b>':' ✓ 预算内')+'</div></div>';
+    r.roots.forEach(function(st){
+      html+='<div class="node l1"><div class="node-head"><span class="lv">'+st.level+'</span><span class="node-title">'+esc(st.title)+'</span><span class="pill cost">¥'+st.cost+' · '+st.hours+'h</span></div>';
+      st.children.forEach(function(ch){
+        var c=ch.cap;
+        html+='<div class="node l2"><div class="node-head"><span class="lv">L2</span><span class="node-title">'+esc(c.name)+'</span>'+
+          '<span class="pill '+(c.type==='human'?'human':'prog')+'">'+(c.type==='human'?'人工能力':'程序能力')+'</span>'+
+          '<span class="pill cost">¥'+ch.cost+'</span></div>'+
+          '<div class="node-meta">匹配主体：'+empLink(c)+' · '+esc(c.job||'')+'<br>'+
+          '费率 ¥'+c.rate+'/h · 工时 '+ch.hours+'h · 速度 '+c.speed+'/100 · 质量 '+c.quality+'/5 · 类别 '+esc(c.cat)+'</div></div>';
+      });
+      html+='</div>';
+    });
+    document.getElementById('tree').innerHTML=html;
+    var order=['balanced','quality','fast','cheap'], names={balanced:'推荐',quality:'高质量',fast:'快速',cheap:'低成本'};
+    var rows='<tr><th>策略</th><th>成本</th><th>工时</th><th>质量</th><th>人工占比</th><th>人工协作</th></tr>';
+    order.forEach(function(s){
+      var d=decompose(r.scene,s);
+      rows+='<tr><td>'+names[s]+(s===r.strategy?' ✓':'')+'</td><td>¥'+d.total+'</td><td>'+d.hours+'h</td><td>'+d.quality+'</td><td>'+d.humanRatio+'%</td><td>'+(d.humanRatio>=35?'教授/专家终批':'轻量人工')+'</td></tr>';
+    });
+    document.getElementById('cmpTable').innerHTML=rows;
+    renderCost(r);
+  }
+  function renderCost(r){
+    document.getElementById('costKpis').innerHTML=[
+      ['方案总成本','¥'+r.total],['程序能力支出','¥'+r.progCost],['人工能力支出','¥'+r.humanCost],
+      ['人力介入比例',r.humanRatio+'%']
+    ].map(function(x){return '<div class="kpi"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>';}).join('');
+    var budget=+document.getElementById('budget').value||2500;
+    var pct=Math.min(100,Math.round(r.total/budget*100));
+    document.getElementById('budgetBox').innerHTML='<h3>预算执行追踪（上限 ¥'+budget+'）</h3><div class="bar"><i style="width:'+pct+'%;'+(r.total>budget?'background:linear-gradient(90deg,#ff7b7b,#ffb36b)':'')+'"></i></div><p class="hint">已规划 ¥'+r.total+' / 上限 ¥'+budget+'（'+pct+'%）</p>';
+    var rows='<tr><th>层级</th><th>能力</th><th>属性</th><th>匹配主体</th><th>工时</th><th>费率</th><th>小计</th></tr>';
+    r.roots.forEach(function(st){st.children.forEach(function(ch){var c=ch.cap;
+      rows+='<tr><td>'+st.level+'→L2</td><td>'+esc(c.name)+'</td><td>'+(c.type==='human'?'人工':'程序')+'</td><td>'+empLink(c)+'</td><td>'+ch.hours+'h</td><td>¥'+c.rate+'/h</td><td>¥'+ch.cost+'</td></tr>';
+    });});
+    document.getElementById('costTable').innerHTML=rows;
+    var rr='<tr><th>V6 员工</th><th>部门</th><th>职位</th><th>层级</th><th>派生费率</th><th>速度</th><th>质量</th><th>能力</th></tr>';
+    EMP.forEach(function(e){
+      var c=CAPS.filter(function(x){return x.empId===e.id;})[0]||{rate:priceOf(e),speed:speedOf(e),quality:qualOf(e),name:e.job};
+      rr+='<tr><td><a class="emp-link" target="_blank" href="./campus.html?emp='+encodeURIComponent(e.id)+'">'+esc(e.name)+'</a></td><td>'+esc(e.dept)+'</td><td>'+esc(e.job)+'</td><td>'+esc(e.layer)+'</td><td>¥'+c.rate+'/h</td><td>'+c.speed+'</td><td>'+c.quality+'</td><td>'+esc((CAP_MAP[e.id]||[]).join('、'))+'</td></tr>';
+    });
+    document.getElementById('rateTable').innerHTML=rr;
+  }
+  function renderCaps(){
+    var q=(document.getElementById('capSearch').value||'').trim().toLowerCase();
+    var cat=document.getElementById('capCat').value, typ=document.getElementById('capType').value;
+    var list=ALLCAPS.filter(function(c){
+      if(cat&&c.cat!==cat)return false;
+      if(typ&&c.type!==typ)return false;
+      if(q&&!((c.name+' '+c.empName+' '+c.dept+' '+c.job+' '+c.cat).toLowerCase().indexOf(q)>=0))return false;
+      return true;
+    });
+    document.getElementById('capGrid').innerHTML=list.map(function(c){
+      return '<div class="cap"><h4>'+esc(c.name)+' <span class="pill '+(c.type==='human'?'human':'prog')+'">'+(c.type==='human'?'人工':'程序')+'</span></h4>'+
+        '<div class="who">'+empLink(c)+' · '+esc(c.cat)+'</div>'+
+        '<div class="metrics"><span class="m">成本 <b>¥'+c.rate+'/h</b></span><span class="m">速度 <b>'+c.speed+'</b></span><span class="m">质量 <b>'+c.quality+'</b></span></div>'+
+        (c.chain&&c.chain.length?'<p class="hint">chain：'+c.chain.map(function(x){return esc(x[0]);}).join(' → ')+'</p>':'')+
+        (c.place?'<p class="hint">'+esc(c.place)+'</p>':'')+'</div>';
+    }).join('')||'<p class="hint">未匹配到能力，请调整筛选条件。</p>';
+  }
+  function renderFlows(){
+    document.getElementById('flowGrid').innerHTML=COMP.map(function(c){
+      var sc=SCENES.filter(function(x){return x.id==='co:'+c.id;})[0];
+      return '<div class="cap"><h4>🏢 '+esc(c.name)+'</h4><div class="who">'+esc(c.dept)+'</div>'+
+        '<div class="metrics">'+(c.kpi||[]).map(function(k){return '<span class="m">'+esc(k)+'</span>';}).join('')+'</div>'+
+        '<p class="hint">'+(c.floors_txt||[]).map(function(f){return esc(f);}).join(' → ')+'<br>'+(c.lines||[]).map(esc).join('<br>')+'</p>'+
+        '<button class="btn mini" data-scene="'+esc(sc.id)+'">用此工作流分解 →</button></div>';
+    }).join('');
+    var rows='<tr><th>员工</th><th>部门</th><th>chain 工作流链</th><th>跳转 V6</th></tr>';
+    EMP.filter(function(e){return e.chain&&e.chain.length;}).forEach(function(e){
+      rows+='<tr><td>'+esc(e.name)+'</td><td>'+esc(e.dept)+'</td><td>'+e.chain.map(function(x){return esc(x[0]);}).join(' → ')+'</td><td><a class="emp-link" target="_blank" href="./campus.html?emp='+encodeURIComponent(e.id)+'">定位员工</a></td></tr>';
+    });
+    document.getElementById('chainTable').innerHTML=rows;
+  }
+
+  /* ===== 4. 初始化与事件 ===== */
+  document.getElementById('stats').innerHTML=[
+    [EMP.length,'V6 数字员工'],[COMP.length,'课程公司工作流'],[CAPS.length,'程序能力条目'],
+    [HUMANS.length,'人工能力'],[SCENES.length,'可分解场景']
+  ].map(function(x){return '<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>';}).join('');
+  var sel=document.getElementById('scene');
+  SCENES.forEach(function(s){var o=document.createElement('option');o.value=s.id;o.textContent=s.name;sel.add(o);});
+  document.getElementById('capCat').innerHTML='<option value="">全部类别</option>'+CATS.map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+'</option>';}).join('');
+  function syncScene(){
+    var s=SCENES.filter(function(x){return x.id===sel.value;})[0]||SCENES[0];
+    document.getElementById('taskText').value=s.task;
+  }
+  sel.addEventListener('change',syncScene);syncScene();
+  try{var _qt=new URLSearchParams(location.search).get('task');if(_qt)document.getElementById('taskText').value=_qt;}catch(_){}
+  function run(){var s=SCENES.filter(function(x){return x.id===sel.value;})[0]||SCENES[0];
+    s.task=document.getElementById('taskText').value||s.task;
+    last=decompose(s,document.getElementById('strategy').value);renderResult();}
+  document.getElementById('runBtn').addEventListener('click',run);
+  document.getElementById('cmpBtn').addEventListener('click',run);
+  document.getElementById('budget').addEventListener('change',function(){if(last)renderResult();});
+  document.getElementById('strategy').addEventListener('change',run);
+  document.getElementById('exportBtn').addEventListener('click',function(){
+    if(!last)return;
+    var blob=new Blob([JSON.stringify(last,null,2)],{type:'application/json'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='V6.5_递归分解_'+last.scene.id.replace(/[:]/g,'_')+'.json';a.click();
+  });
+  document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');});
+    document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('on');});
+    t.classList.add('on');document.getElementById('p-'+t.dataset.tab).classList.add('on');
+  });});
+  ['capSearch','capCat','capType'].forEach(function(id){document.getElementById(id).addEventListener('input',renderCaps);document.getElementById(id).addEventListener('change',renderCaps);});
+  document.addEventListener('click',function(ev){var b=ev.target.closest('[data-scene]');if(!b)return;
+    sel.value=b.getAttribute('data-scene');syncScene();document.querySelector('.tab[data-tab="decompose"]').click();run();window.scrollTo({top:0,behavior:'smooth'});});
+  renderCaps();renderFlows();run();
+  try{var _t=new URLSearchParams(location.search).get('tab');if(_t&&document.querySelector('.tab[data-tab="'+_t+'"]'))document.querySelector('.tab[data-tab="'+_t+'"]').click();}catch(_){}
+})();
+</script>
+</body>
+</html>
