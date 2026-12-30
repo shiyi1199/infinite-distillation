@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 员工市场 · 无限蒸馏 V3.0 · 327 名专家即插即用</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;background:linear-gradient(160deg,#0b132b,#1a2a5e 55%,#0f1c3f);color:#fff;min-height:100vh}
+.wrap{max-width:1200px;margin:0 auto;padding:28px 20px 56px}
+header{text-align:center;margin-bottom:24px}
+.badge{display:inline-block;padding:5px 14px;border-radius:99px;background:rgba(99,179,255,.16);border:1px solid rgba(99,179,255,.4);font-size:12px;letter-spacing:.08em;color:#8fd3ff}
+h1{font-size:clamp(24px,5vw,36px);margin:12px 0 8px;letter-spacing:.02em}
+.sub{color:#a9bde6;font-size:14px;line-height:1.7;margin:0 0 20px}
+.stats{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:24px}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px 20px;text-align:center;min-width:120px}
+.stat .num{font-size:28px;font-weight:700;color:#7ee2b8}
+.stat .label{font-size:12px;color:#a9bde6;margin-top:4px}
+.search-bar{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.search-bar input{flex:1;min-width:200px;padding:12px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-size:14px}
+.search-bar input::placeholder{color:#8aa2d0}
+.search-bar select{padding:12px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-size:14px}
+.dept-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:24px}
+.dept-chip{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);cursor:pointer;transition:all .15s;font-size:13px}
+.dept-chip:hover{background:rgba(99,179,255,.15);border-color:#63b3ff}
+.dept-chip.active{background:rgba(99,179,255,.2);border-color:#63b3ff;color:#8fd3ff}
+.dept-chip .count{margin-left:auto;font-size:11px;color:#8aa2d0;background:rgba(0,0,0,.2);padding:2px 6px;border-radius:6px}
+.agents-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.agent-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:18px;transition:all .18s;cursor:pointer}
+.agent-card:hover{transform:translateY(-2px);background:rgba(255,255,255,.1);border-color:rgba(99,179,255,.4)}
+.agent-card .emoji{font-size:28px;margin-bottom:8px}
+.agent-card .name{font-size:15px;font-weight:600;color:#eef4ff;margin-bottom:6px}
+.agent-card .dept{font-size:11px;color:#8fd3ff;background:rgba(99,179,255,.15);padding:2px 8px;border-radius:6px;display:inline-block;margin-bottom:8px}
+.agent-card .desc{font-size:12.5px;color:#bfd0f2;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.agent-card .actions{margin-top:12px;display:flex;gap:8px}
+.agent-card .btn{padding:6px 12px;border-radius:8px;font-size:12px;cursor:pointer;border:none}
+.btn-primary{background:linear-gradient(90deg,#2b8cff,#5bb8ff);color:#fff}
+.btn-secondary{background:rgba(255,255,255,.1);color:#cfe0ff;border:1px solid rgba(255,255,255,.15)!important}
+.arch-section{margin-top:32px;padding:24px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px}
+.arch-section h2{font-size:18px;margin:0 0 16px;color:#8fd3ff}
+.arch-flow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
+.arch-step{background:rgba(99,179,255,.1);border:1px solid rgba(99,179,255,.3);border-radius:12px;padding:14px 18px;text-align:center;min-width:140px}
+.arch-step .step-name{font-size:13px;color:#8fd3ff;margin-bottom:4px}
+.arch-step .step-desc{font-size:12px;color:#bfd0f2}
+.arch-arrow{font-size:20px;color:#63b3ff}
+footer{text-align:center;color:#8aa2d0;font-size:12px;margin-top:28px;line-height:1.8}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<span class="badge">无限蒸馏 V3.0 · Agency 融合版</span>
+<h1>AI 员工市场</h1>
+<p class="sub">327 名专业 AI 员工 · 22 个部门 · 即插即用 · 全中文描述<br>与 LobsterHub/LobsterGuard/LobsterRun 三层架构深度融合</p>
+</header>
+
+<div class="stats">
+<div class="stat"><div class="num">327</div><div class="label">AI 员工</div></div>
+<div class="stat"><div class="num">22</div><div class="label">部门</div></div>
+<div class="stat"><div class="num">147</div><div class="label">已中文化可调用</div></div>
+<div class="stat"><div class="num">14</div><div class="label">工程研发</div></div>
+<div class="stat"><div class="num">14</div><div class="label">市场营销</div></div>
+</div>
+
+<div class="search-bar">
+<input type="text" id="searchInput" placeholder="搜索中文 AI 员工（如：前端、SEO、产品经理...）">
+<select id="deptFilter">
+<option value="">全部部门</option>
+</select>
+</div>
+
+<div class="dept-grid" id="deptGrid"></div>
+
+<div class="agents-grid" id="agentsGrid"></div>
+
+<div class="arch-section">
+<h2>三层架构融合 · 从角色到执行</h2>
+<div class="arch-flow">
+<div class="arch-step">
+<div class="step-name">LobsterHub 交互层</div>
+<div class="step-desc">用户意图解析<br>角色选择界面</div>
+</div>
+<div class="arch-arrow">→</div>
+<div class="arch-step">
+<div class="step-name">LobsterGuard 治理层</div>
+<div class="step-desc">权限校验<br>任务路由分发</div>
+</div>
+<div class="arch-arrow">→</div>
+<div class="arch-step">
+<div class="step-name">Agency 角色库</div>
+<div class="step-desc">327 名专家<br>Prompt 注入</div>
+</div>
+<div class="arch-arrow">→</div>
+<div class="arch-step">
+<div class="step-name">LobsterRun 执行层</div>
+<div class="step-desc">任务拆解执行<br>结果回传</div>
+</div>
+</div>
+</div>
+
+<footer>
+无限蒸馏 V3.0 · Agency 融合版 · 2026-12-27<br>
+数据源：github.com/msitarzewski/agency-agents (178K Stars)<br>
+部署：诸葛虾 · 协调：诸葛马 · 架构：小薇
+</footer>
+</div>
+
+<script src="./agency_agents_zh.js"></script>
+<script>
+const agents = (window.AGENCY_AGENTS_ZH || []).map((a,i)=>({...a,idx:i}));
+const deptDefs = window.AGENCY_DEPTS_ZH || [];
+const allDepts = {};
+deptDefs.forEach(d=>{allDepts[d.id]=d});
+const deptStats = {};
+agents.forEach(a=>{deptStats[a.dept]=(deptStats[a.dept]||0)+1});
+const deptOrder = deptDefs.map(d=>d.id).filter(k=>deptStats[k]>0);
+
+function renderDepts(){
+  const grid=document.getElementById('deptGrid'), select=document.getElementById('deptFilter');
+  let html='', options='<option value="">全部部门（22）</option>';
+  deptOrder.forEach(key=>{
+    const d=allDepts[key], n=deptStats[key]||0;
+    html+=`<div class="dept-chip" data-dept="${key}">${d.emoji} ${d.name}<span class="count">${n}</span></div>`;
+    options+=`<option value="${key}">${d.emoji} ${d.name} (${n})</option>`;
+  });
+  grid.innerHTML=html; select.innerHTML=options;
+  grid.querySelectorAll('.dept-chip').forEach(chip=>chip.addEventListener('click',()=>{
+    const dept=chip.dataset.dept; select.value=dept; filterAgents();
+    grid.querySelectorAll('.dept-chip').forEach(c=>c.classList.remove('active'));
+    chip.classList.add('active');
+  }));
+}
+function renderAgents(filtered){
+  const grid=document.getElementById('agentsGrid');
+  let html='';
+  filtered.forEach(a=>{
+    const d=allDepts[a.dept]||{name:a.dept,emoji:'📌'};
+    html+=`<div class="agent-card">
+      <div class="emoji">${a.emoji}</div>
+      <div class="dept">${d.emoji} ${d.name}</div>
+      <div class="name">${a.name}</div>
+      <div class="desc">${a.desc}</div>
+      <div class="actions">
+        <button class="btn btn-primary" onclick="selectAgent(${a.idx})">选用到我的公司</button>
+        <button class="btn btn-secondary" onclick="viewPrompt(${a.idx})">查看角色说明</button>
+      </div>
+    </div>`;
+  });
+  grid.innerHTML=html||'<p style="text-align:center;color:#8aa2d0;padding:40px">未找到匹配的中文 AI 员工</p>';
+}
+function filterAgents(){
+  const search=(document.getElementById('searchInput').value||'').trim().toLowerCase();
+  const dept=document.getElementById('deptFilter').value;
+  const filtered=agents.filter(a=>{
+    const d=allDepts[a.dept]||{name:a.dept};
+    const hit=!search||a.name.toLowerCase().includes(search)||a.desc.toLowerCase().includes(search)||d.name.toLowerCase().includes(search);
+    return hit&&(!dept||a.dept===dept);
+  });
+  renderAgents(filtered);
+}
+function selectAgent(idx){
+  const a=agents[idx]; if(!a)return;
+  try{
+    localStorage.setItem('wx_agency_pick', JSON.stringify({dept:a.dept,name:a.name,desc:a.desc,emoji:a.emoji}));
+  }catch(_){}
+  window.open('./config-demo.html?pick='+encodeURIComponent(a.dept)+'::'+encodeURIComponent(a.name),'_blank');
+}
+function viewPrompt(idx){
+  const a=agents[idx]; if(!a)return;
+  const d=allDepts[a.dept]||{name:a.dept};
+  alert('【'+a.name+'】· '+d.name+'\n\n岗位描述：'+a.desc+'\n\n角色定位：作为「'+a.name+'」，按上述职责承接任务，输出可核验成果。\n数据来源：agency-agents 角色库（全中文描述版）');
+}
+renderDepts(); renderAgents(agents);
+document.getElementById('searchInput').addEventListener('input',filterAgents);
+document.getElementById('deptFilter').addEventListener('change',function(){
+  document.querySelectorAll('.dept-chip').forEach(c=>c.classList.toggle('active',c.dataset.dept===this.value));
+  filterAgents();
+});
+</script>
+</body>
+</html>

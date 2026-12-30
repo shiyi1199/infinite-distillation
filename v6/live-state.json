@@ -1,0 +1,526 @@
+{
+  "schema_version": 1,
+  "source": "task_dag.json",
+  "updated_at": "2026-12-30T11:29:42+08:00",
+  "synced_at": "2026-12-30 13:22:48",
+  "sync_note": "实时联动 task_dag.json · 自动同步",
+  "metrics": {
+    "pending_boss": 0,
+    "running": 2,
+    "blocked": 0,
+    "published": 2,
+    "listed": 1,
+    "revenue": 0.0
+  },
+  "running_workers": [
+    "shen",
+    "yan",
+    "lin"
+  ],
+  "active_flows": [
+    {
+      "from": "shen",
+      "to": "yan",
+      "kind": "delivering",
+      "color": "#12b5cf",
+      "title": "L1 执行中 · 沈秘书 → 严安检",
+      "body": "[HQ-01] 重大决策与最终通过队列督办",
+      "taskId": "HQ-01"
+    },
+    {
+      "from": "yan",
+      "to": "tang",
+      "kind": "delivering",
+      "color": "#12b5cf",
+      "title": "L1 执行中 · 严安检 → 唐晓雯",
+      "body": "[HQ-03] 星潮内容合规审查与合规标准",
+      "taskId": "HQ-03"
+    },
+    {
+      "from": "lin",
+      "to": "yan",
+      "kind": "delivering",
+      "color": "#12b5cf",
+      "title": "L1 执行中 · 林小说 → 严安检",
+      "body": "《离职当天老板哭着求我别走！》第 12 章存稿 2215 字 · 盲审 86",
+      "taskId": "XC-11"
+    }
+  ],
+  "people": {
+    "shen": {
+      "id": "shen",
+      "name": "沈秘书",
+      "state": "delivering",
+      "status": "督办 HQ-01",
+      "task": "重大决策与最终通过队列督办",
+      "blocker": "无",
+      "color": "#0e9bb5",
+      "activeTask": "重大决策与最终通过队列督办",
+      "runningCount": 1,
+      "chain": [
+        [
+          "L1 执行",
+          "沈秘书 · 交付执行 · HQ-01"
+        ],
+        [
+          "L2 独立审查",
+          "严安检合规终审"
+        ],
+        [
+          "L3 老板终批",
+          "待拍板 0 件"
+        ]
+      ]
+    },
+    "yan": {
+      "id": "yan",
+      "name": "严安检",
+      "state": "delivering",
+      "status": "合规终审 HQ-03",
+      "task": "星潮内容合规审查与合规标准",
+      "blocker": "无",
+      "color": "#d9930d",
+      "activeTask": "星潮内容合规审查与合规标准",
+      "runningCount": 1,
+      "chain": [
+        [
+          "L1 执行",
+          "严安检 · 交付执行 · HQ-03"
+        ],
+        [
+          "L2 独立审查",
+          "合规终审"
+        ],
+        [
+          "L3 老板终批",
+          "待拍板 0 件"
+        ]
+      ]
+    },
+    "tang": {
+      "id": "tang",
+      "name": "唐晓雯",
+      "state": "standby_rd",
+      "status": "在岗备战",
+      "task": "星潮总经理",
+      "blocker": "无",
+      "color": "#6a7a92",
+      "activeTask": "星潮总经理",
+      "runningCount": 0,
+      "chain": [
+        [
+          "L1 执行",
+          "唐晓雯 · 在岗备战"
+        ],
+        [
+          "L2 独立审查",
+          "严安检合规终审"
+        ],
+        [
+          "L3 老板终批",
+          "待拍板 0 件"
+        ]
+      ]
+    },
+    "fang": {
+      "id": "fang",
+      "name": "方视频",
+      "state": "standby_rd",
+      "status": "XC-04 已完成",
+      "task": "抖音点赞 AI 视频分析 — 已完成",
+      "blocker": "无",
+      "color": "#1f9d63",
+      "activeTask": "抖音点赞 AI 视频分析 — 已完成",
+      "runningCount": 0,
+      "chain": [
+        [
+          "L1 执行",
+          "方视频 · XC-04 已完成"
+        ],
+        [
+          "L2 独立审查",
+          "严安检盲审 90"
+        ],
+        [
+          "L3 老板终批",
+          "已通过"
+        ]
+      ]
+    },
+    "yun": {
+      "id": "yun",
+      "name": "运负责人",
+      "state": "standby_rd",
+      "status": "在岗备战",
+      "task": "运营待发包",
+      "blocker": "无",
+      "color": "#6a7a92",
+      "activeTask": "运营待发包",
+      "runningCount": 0,
+      "chain": [
+        [
+          "L1 执行",
+          "运负责人 · 在岗备战"
+        ],
+        [
+          "L2 独立审查",
+          "严安检合规终审"
+        ],
+        [
+          "L3 老板终批",
+          "待拍板 0 件"
+        ]
+      ]
+    },
+    "lin": {
+      "id": "lin",
+      "name": "林小说",
+      "state": "delivering",
+      "status": "书写计划进行中",
+      "task": "《离职当天老板哭着求我别走！》第 12 章存稿 2215 字 · 盲审 86",
+      "blocker": "未签约、收入 0",
+      "color": "#0e9bb5",
+      "activeTask": "《离职当天老板哭着求我别走！》第 12 章存稿 2215 字 · 盲审 86",
+      "runningCount": 1,
+      "chain": [
+        [
+          "L1 执行",
+          "林小说 · 第 12 章存稿 2215 字"
+        ],
+        [
+          "L2 独立审查",
+          "盲审 86"
+        ],
+        [
+          "L3 老板终批",
+          "未签约收入 0"
+        ]
+      ]
+    },
+    "chen": {
+      "id": "chen",
+      "name": "陈数仓",
+      "state": "standby_rd",
+      "status": "在岗备战",
+      "task": "热点数据雷达",
+      "blocker": "无",
+      "color": "#6a7a92",
+      "activeTask": "热点数据雷达",
+      "runningCount": 0,
+      "chain": [
+        [
+          "L1 执行",
+          "陈数仓 · 在岗备战"
+        ],
+        [
+          "L2 独立审查",
+          "严安检合规终审"
+        ],
+        [
+          "L3 老板终批",
+          "待拍板 0 件"
+        ]
+      ]
+    },
+    "gu": {
+      "id": "gu",
+      "name": "顾制作",
+      "state": "standby_rd",
+      "status": "在岗备战",
+      "task": "游戏制作人",
+      "blocker": "无",
+      "color": "#6a7a92",
+      "activeTask": "游戏制作人",
+      "runningCount": 0,
+      "chain": [
+        [
+          "L1 执行",
+          "顾制作 · 在岗备战"
+        ],
+        [
+          "L2 独立审查",
+          "严安检合规终审"
+        ],
+        [
+          "L3 老板终批",
+          "待拍板 0 件"
+        ]
+      ]
+    },
+    "zhao": {
+      "id": "zhao",
+      "name": "赵毒测",
+      "state": "micro_break",
+      "status": "微休轮换",
+      "task": "独立毒测",
+      "blocker": "无",
+      "color": "#d98a4b",
+      "activeTask": "独立毒测",
+      "runningCount": 0,
+      "chain": [
+        [
+          "L1 执行",
+          "赵毒测 · 微休轮换"
+        ],
+        [
+          "L2 独立审查",
+          "严安检合规终审"
+        ],
+        [
+          "L3 老板终批",
+          "待拍板 0 件"
+        ]
+      ]
+    },
+    "zhou": {
+      "id": "zhou",
+      "name": "周游研",
+      "state": "standby_rd",
+      "status": "在岗备战",
+      "task": "榜单策划",
+      "blocker": "无",
+      "color": "#6a7a92",
+      "activeTask": "榜单策划",
+      "runningCount": 0,
+      "chain": [
+        [
+          "L1 执行",
+          "周游研 · 在岗备战"
+        ],
+        [
+          "L2 独立审查",
+          "严安检合规终审"
+        ],
+        [
+          "L3 老板终批",
+          "待拍板 0 件"
+        ]
+      ]
+    },
+    "xu": {
+      "id": "xu",
+      "name": "徐数值",
+      "state": "standby_rd",
+      "status": "在岗备战",
+      "task": "数值爽感",
+      "blocker": "无",
+      "color": "#6a7a92",
+      "activeTask": "数值爽感",
+      "runningCount": 0,
+      "chain": [
+        [
+          "L1 执行",
+          "徐数值 · 在岗备战"
+        ],
+        [
+          "L2 独立审查",
+          "严安检合规终审"
+        ],
+        [
+          "L3 老板终批",
+          "待拍板 0 件"
+        ]
+      ]
+    },
+    "wu": {
+      "id": "wu",
+      "name": "吴主程",
+      "state": "standby_rd",
+      "status": "在岗备战",
+      "task": "主程序",
+      "blocker": "无",
+      "color": "#6a7a92",
+      "activeTask": "主程序",
+      "runningCount": 0,
+      "chain": [
+        [
+          "L1 执行",
+          "吴主程 · 在岗备战"
+        ],
+        [
+          "L2 独立审查",
+          "严安检合规终审"
+        ],
+        [
+          "L3 老板终批",
+          "待拍板 0 件"
+        ]
+      ]
+    },
+    "su": {
+      "id": "su",
+      "name": "苏产品",
+      "state": "standby_rd",
+      "status": "在岗备战",
+      "task": "数字产品总监（Skill & PPT 商业变现）",
+      "blocker": "无",
+      "color": "#6a7a92",
+      "activeTask": "数字产品总监（Skill & PPT 商业变现）",
+      "runningCount": 0,
+      "chain": [
+        [
+          "L1 执行",
+          "苏产品 · 在岗备战"
+        ],
+        [
+          "L2 独立审查",
+          "严安检合规终审"
+        ],
+        [
+          "L3 老板终批",
+          "待拍板 0 件"
+        ]
+      ]
+    },
+    "qin": {
+      "id": "qin",
+      "name": "秦审稿",
+      "state": "micro_break",
+      "status": "微休轮换",
+      "task": "技术审稿",
+      "blocker": "无",
+      "color": "#d98a4b",
+      "activeTask": "技术审稿",
+      "runningCount": 0,
+      "chain": [
+        [
+          "L1 执行",
+          "秦审稿 · 微休轮换"
+        ],
+        [
+          "L2 独立审查",
+          "严安检合规终审"
+        ],
+        [
+          "L3 老板终批",
+          "待拍板 0 件"
+        ]
+      ]
+    },
+    "lu": {
+      "id": "lu",
+      "name": "陆调研",
+      "state": "standby_rd",
+      "status": "XL-08 已完成",
+      "task": "Skill 阶段 5 上架包交付 — 已完成",
+      "blocker": "无",
+      "color": "#1f9d63",
+      "activeTask": "Skill 阶段 5 上架包交付 — 已完成",
+      "runningCount": 0,
+      "chain": [
+        [
+          "L1 执行",
+          "陆调研 · XL-08 已完成"
+        ],
+        [
+          "L2 独立审查",
+          "秦审稿 86 通过"
+        ],
+        [
+          "L3 老板终批",
+          "id54 待终批"
+        ]
+      ]
+    },
+    "cheng": {
+      "id": "cheng",
+      "name": "程架构",
+      "state": "standby_rd",
+      "status": "在岗备战",
+      "task": "Skill 架构",
+      "blocker": "无",
+      "color": "#6a7a92",
+      "activeTask": "Skill 架构",
+      "runningCount": 0,
+      "chain": [
+        [
+          "L1 执行",
+          "程架构 · 在岗备战"
+        ],
+        [
+          "L2 独立审查",
+          "严安检合规终审"
+        ],
+        [
+          "L3 老板终批",
+          "待拍板 0 件"
+        ]
+      ]
+    },
+    "ye": {
+      "id": "ye",
+      "name": "叶叙事",
+      "state": "standby_rd",
+      "status": "在岗备战",
+      "task": "咨询逻辑与大纲策划",
+      "blocker": "无",
+      "color": "#6a7a92",
+      "activeTask": "咨询逻辑与大纲策划",
+      "runningCount": 0,
+      "chain": [
+        [
+          "L1 执行",
+          "叶叙事 · 在岗备战"
+        ],
+        [
+          "L2 独立审查",
+          "严安检合规终审"
+        ],
+        [
+          "L3 老板终批",
+          "待拍板 0 件"
+        ]
+      ]
+    },
+    "mo": {
+      "id": "mo",
+      "name": "莫版式",
+      "state": "standby_rd",
+      "status": "在岗备战",
+      "task": "视觉排版与 HTML/PPTX 双端工程师",
+      "blocker": "无",
+      "color": "#6a7a92",
+      "activeTask": "视觉排版与 HTML/PPTX 双端工程师",
+      "runningCount": 0,
+      "chain": [
+        [
+          "L1 执行",
+          "莫版式 · 在岗备战"
+        ],
+        [
+          "L2 独立审查",
+          "严安检合规终审"
+        ],
+        [
+          "L3 老板终批",
+          "待拍板 0 件"
+        ]
+      ]
+    },
+    "bai": {
+      "id": "bai",
+      "name": "白审视",
+      "state": "standby_rd",
+      "status": "在岗备战",
+      "task": "PPT 独立视觉盲审官",
+      "blocker": "无",
+      "color": "#6a7a92",
+      "activeTask": "PPT 独立视觉盲审官",
+      "runningCount": 0,
+      "chain": [
+        [
+          "L1 执行",
+          "白审视 · 在岗备战"
+        ],
+        [
+          "L2 独立审查",
+          "严安检合规终审"
+        ],
+        [
+          "L3 老板终批",
+          "待拍板 0 件"
+        ]
+      ]
+    }
+  }
+}
