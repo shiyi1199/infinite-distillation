@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V8 · 7 课程期末作品总览 · 无限蒸馏</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;background:linear-gradient(160deg,#0b132b,#1a2a5e 55%,#0f1c3f);color:#fff;min-height:100vh;padding:16px}
+.wrap{max-width:1200px;margin:0 auto}
+.top-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.top-nav a{display:inline-flex;align-items:center;gap:4px;padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#dce9ff;text-decoration:none;font-size:13px;transition:all .15s}
+.top-nav a:hover,.top-nav a.on{border-color:#7ee2b8;background:rgba(126,226,184,.15);color:#fff}
+header{text-align:center;margin-bottom:20px}
+.badge{display:inline-block;padding:5px 14px;border-radius:99px;background:rgba(126,226,184,.16);border:1px solid rgba(126,226,184,.4);font-size:12px;color:#7ee2b8;letter-spacing:.06em;margin-bottom:10px}
+h1{font-size:clamp(22px,4vw,32px);margin:8px 0;letter-spacing:.02em}
+.sub{color:#a9bde6;font-size:14px;line-height:1.6}
+.stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 18px;text-align:center;min-width:100px}
+.stat b{display:block;font-size:28px;color:#7ee2b8;font-weight:800}
+.stat span{font-size:11px;color:#a9bde6}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;justify-content:center}
+.tab{padding:8px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#bfd0f2;font-size:13px;cursor:pointer;transition:all .15s;white-space:nowrap}
+.tab:hover{border-color:rgba(126,226,184,.5);background:rgba(126,226,184,.1)}
+.tab.on{background:rgba(126,226,184,.2);border-color:#7ee2b8;color:#fff;font-weight:700}
+.tab .cnt{font-size:11px;color:#7ee2b8;margin-left:3px}
+.pane{display:none;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px;margin-bottom:16px}
+.pane.on{display:block}
+.pane h2{font-size:20px;color:#fff;margin-bottom:6px}
+.pane .meta{font-size:13px;color:#a9bde6;margin-bottom:12px}
+.pane .sum{font-size:14px;color:#bfd0f2;line-height:1.7;margin-bottom:16px;padding:12px 16px;background:rgba(126,226,184,.08);border-left:3px solid #7ee2b8;border-radius:0 10px 10px 0}
+.tingji-box{background:rgba(255,208,110,.08);border:1px solid rgba(255,208,110,.3);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.tingji-box h3{font-size:14px;color:#ffd479;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.tingji-item{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.08);font-size:13px}
+.tingji-item:last-child{border-bottom:none}
+.tingji-item .t-date{color:#ffd479;font-weight:700;min-width:80px}
+.tingji-item .t-title{color:#fff;flex:1;min-width:160px}
+.tingji-item .t-dur{color:#a9bde6;font-size:12px}
+.tingji-item a{color:#7ee2b8;text-decoration:none;font-size:12px;border-bottom:1px dashed rgba(126,226,184,.5)}
+.tingji-item a:hover{color:#fff}
+.sub-title{font-size:15px;font-weight:700;color:#7ee2b8;margin:14px 0 8px;padding-bottom:6px;border-bottom:1px solid rgba(126,226,184,.2)}
+.tw{overflow-x:auto;margin-bottom:14px}
+table.wt{width:100%;border-collapse:collapse;font-size:13px}
+table.wt th{text-align:left;padding:8px 10px;background:rgba(255,255,255,.06);color:#a9bde6;font-weight:600;border-bottom:1px solid rgba(255,255,255,.1);white-space:nowrap}
+table.wt td{padding:7px 10px;border-bottom:1px solid rgba(255,255,255,.06);color:#dce9ff;vertical-align:top}
+table.wt tr:hover td{background:rgba(126,226,184,.05)}
+table.wt .n{color:#7ee2b8;font-weight:700;white-space:nowrap}
+table.wt .tag{color:#a9bde6;font-size:12px;white-space:nowrap}
+table.wt b{color:#fff}
+.badge-lv{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600}
+.badge-lv.excellent{background:rgba(126,226,184,.2);border:1px solid rgba(126,226,184,.5);color:#7ee2b8}
+.badge-lv.good{background:rgba(99,179,255,.15);border:1px solid rgba(99,179,255,.4);color:#63b3ff}
+.badge-lv.mid{background:rgba(255,208,110,.12);border:1px solid rgba(255,208,110,.4);color:#ffd479}
+.badge-lv.pass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#bfd0f2}
+.badge-lv.fail{background:rgba(255,120,120,.12);border:1px solid rgba(255,120,120,.4);color:#ffb3b3}
+.status-pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px}
+.status-pill.done{background:rgba(126,226,184,.15);border:1px solid rgba(126,226,184,.4);color:#7ee2b8}
+.status-pill.none{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);color:#8aa2d0}
+.note{font-size:12px;color:#8aa2d0;line-height:1.6;margin-top:8px;padding:8px 12px;background:rgba(255,255,255,.04);border-radius:8px}
+footer{text-align:center;color:#8aa2d0;font-size:12px;margin-top:24px;padding:16px;line-height:1.8}
+@media(max-width:640px){.stats{gap:6px}.stat{padding:8px 12px;min-width:80px}.stat b{font-size:22px}.pane{padding:14px}table.wt{font-size:12px}table.wt th,table.wt td{padding:5px 6px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top-nav">
+<a href="./index.html">🏠 V6首页</a>
+<a href="./course-hub.html" class="on">📚 课程总览</a>
+<a href="./works-hub.html">📦 作品登记</a>
+<a href="./student-guide.html">📖 操作手册</a>
+<a href="./campus.html">🏫 3D园区</a>
+<a href="../v5/成果页面汇总.html">📋 成果汇总</a>
+</nav>
+
+<header>
+<span class="badge">V8 · 课程期末作品 · 钉钉群文件梳理</span>
+<h1>📚 7 课程期末作品总览</h1>
+<p class="sub">8门课程 · 67组汇报作品 + 低代码45队 + 课程设计33人 + 169份去重学生提交文件<br>听记点评映射 · 以听记为准，有内容就关联</p>
+</header>
+
+<div class="stats">
+<div class="stat"><b>8</b><span>门课程</span></div>
+<div class="stat"><b>145</b><span>支队伍</span></div>
+<div class="stat"><b>517</b><span>条群文件</span></div>
+<div class="stat"><b>169</b><span>份去重提交</span></div>
+<div class="stat"><b>91</b><span>条听记</span></div>
+</div>
+
+<div class="tabs" id="tabs">
+<div class="tab on" data-k="k1">低代码开发<span class="cnt">(123)</span></div>
+<div class="tab" data-k="k2">微信小程序<span class="cnt">(64)</span></div>
+<div class="tab" data-k="k3">数字人文<span class="cnt">(70)</span></div>
+<div class="tab" data-k="k4">DeepSeek科研<span class="cnt">(77)</span></div>
+<div class="tab" data-k="k5">AI前沿技术<span class="cnt">(45)</span></div>
+<div class="tab" data-k="k6">高级网络通信<span class="cnt">(72)</span></div>
+<div class="tab" data-k="k7">研究生前沿技术<span class="cnt">(43)</span></div>
+<div class="tab" data-k="k8">低代码课程设计<span class="cnt">(33)</span></div>
+</div>
+
+<!-- ====== K1 低代码开发 ====== -->
+<div class="pane on" id="k1">
+<h2>低代码开发-2026秋</h2>
+<div class="meta">钉钉群文件消息 123 条 · 去重学生提交文件 23 份 · 班级归档 45 队</div>
+<div class="sum">课程期末作品汇总：<b>4 个教学班 · 45 支队伍 · 150+ 学生</b>（商务2401 14 / 商务2402 9 / 人力2501 10 / 人力2502 11）；按班级归档，作品名与成员取自低代码成果汇总表。</div>
+
+<div class="tingji-box">
+<h3>🎤 听记点评记录</h3>
+<div class="tingji-item">
+<span class="t-date">2026-12-18</span>
+<span class="t-title">商务2401 · 12组课堂汇报点评</span>
+<span class="t-dur">约90分钟</span>
+<a href="https://shanji.dingtalk.com/app/transcribes/76327569643538373030333136385f3231333339323633355f32" target="_blank">打开听记 ↗</a>
+</div>
+<div class="note">✅ 商务2401 14支队伍中12组有听记点评；第11组(Reh·赵洋)和第12组(云仓管家)无听记，以听记为准不关联。商务2402/人力2501/人力2502 无课堂汇报听记。</div>
+</div>
+
+<div class="sub-title">商务2401 · 14 支队伍</div>
+<div class="tw"><table class="wt"><thead><tr><th>组别</th><th>作品名称</th><th>成员</th><th>归档大小</th><th>听记点评</th></tr></thead><tbody>
+<tr><td class="n">第一组</td><td><b>无器械训练</b></td><td>陈治辉</td><td class="tag">52.9 MB</td><td><span class="status-pill done">已点评</span></td></tr>
+<tr><td class="n">第二组</td><td><b>呆猫补货台</b></td><td>张力煊、陈子溢、马骏</td><td class="tag">104.3 MB</td><td><span class="status-pill done">已点评</span></td></tr>
+<tr><td class="n">第三组</td><td><b>研途电商选品综合网站</b></td><td>边浩博、孙胤聪、郭涛涛</td><td class="tag">219.4 MB</td><td><span class="status-pill done">已点评</span></td></tr>
+<tr><td class="n">第四组</td><td><b>AdFlow · AI广告流</b></td><td>王娇、李少婷</td><td class="tag">36.2 MB</td><td><span class="status-pill done">已点评</span></td></tr>
+<tr><td class="n">第五组</td><td><b>多智能体协同跨境电商智能运营系统</b></td><td>夏维娜、郑寓心、李悦</td><td class="tag">144.3 MB</td><td><span class="status-pill done">已点评</span></td></tr>
+<tr><td class="n">第六组</td><td><b>书屿 BookIsle</b></td><td>万永洁、周欣怡</td><td class="tag">135.6 MB</td><td><span class="status-pill done">已点评</span></td></tr>
+<tr><td class="n">第七组</td><td><b>商品标题优化助手</b></td><td>高钰洁、陈慧佳、王子豪</td><td class="tag">49.8 MB</td><td><span class="status-pill done">已点评</span></td></tr>
+<tr><td class="n">第八组</td><td><b>电商违禁词扫雷数字员工</b></td><td>黄诗琪、何义华、黄心怡、程冬梅</td><td class="tag">15.3 MB</td><td><span class="status-pill done">已点评</span></td></tr>
+<tr><td class="n">第九组</td><td><b>咖啡角线上商城</b></td><td>陈欣瑜、陈钰菲、张婷</td><td class="tag">210.9 MB</td><td><span class="status-pill done">已点评</span></td></tr>
+<tr><td class="n">第十组</td><td><b>智出海AI</b></td><td>廖晟欢、鲜汇川、滕嘉俪、吕文演</td><td class="tag">284.2 MB</td><td><span class="status-pill done">已点评</span></td></tr>
+<tr><td class="n">第十一组</td><td><b>AI电商节日营销灵感助手</b></td><td>易韩</td><td class="tag">13.9 MB</td><td><span class="status-pill done">已点评</span></td></tr>
+<tr><td class="n">第十一组</td><td><b>Reh · Hearing Your Heart</b></td><td>赵洋（单人组）</td><td class="tag">27.2 MB</td><td><span class="status-pill none">无听记</span></td></tr>
+<tr><td class="n">第十二组</td><td><b>云仓管家</b></td><td>王鼎宁、徐文杰</td><td class="tag">13.2 MB</td><td><span class="status-pill none">无听记</span></td></tr>
+<tr><td class="n">Alison77</td><td><b>Alison77</b></td><td>盛雅琪、沈思诺、金舒约</td><td class="tag">35.8 MB</td><td><span class="status-pill done">已点评</span></td></tr>
+</tbody></table></div>
+
+<div class="sub-title">商务2402 · 9 支队伍</div>
+<div class="tw"><table class="wt"><thead><tr><th>组别</th><th>作品名称</th><th>归档大小</th><th>听记点评</th></tr></thead><tbody>
+<tr><td class="n">海底小纵队</td><td><b>心灵驿站</b></td><td class="tag">53.0 MB</td><td><span class="status-pill none">无听记</span></td></tr>
+<tr><td class="n">双线英备</td><td><b>双线英备</b></td><td class="tag">2.2 MB</td><td><span class="status-pill none">无听记</span></td></tr>
+<tr><td class="n">干啥都不对队</td><td><b>校途微行</b></td><td class="tag">13.8 MB</td><td><span class="status-pill none">无听记</span></td></tr>
+<tr><td class="n">对不队</td><td><b>校园智集</b></td><td class="tag"></td><td><span class="status-pill none">无听记</span></td></tr>
+<tr><td class="n">Book思议队</td><td><b>数字文旅遗产展厅</b></td><td class="tag">85.2 MB</td><td><span class="status-pill none">无听记</span></td></tr>
+<tr><td class="n">进组的诱惑</td><td><b>后勤调度</b></td><td class="tag"></td><td><span class="status-pill none">无听记</span></td></tr>
+<tr><td class="n">章鱼乐乐乐</td><td><b>塑韵新章 · 非遗面塑数字化传承平台</b></td><td class="tag"></td><td><span class="status-pill none">无听记</span></td></tr>
+<tr><td class="n">牛来队</td><td><b>食安闭环</b></td><td class="tag"></td><td><span class="status-pill none">无听记</span></td></tr>
+<tr><td class="n">喵喵喵喵队</td><td><b>商大窝</b></td><td class="tag">8.9 MB</td><td><span class="status-pill none">无听记</span></td></tr>
+</tbody></table></div>
+
+<div class="sub-title">人力2501 · 10 支队伍</div>
+<div class="tw"><table class="wt"><thead><tr><th>组别</th><th>作品名称</th><th>成员</th><th>归档大小</th><th>听记点评</th></tr></thead><tbody>
+<tr><td class="n">平方队</td><td><b>减脂系统</b></td><td></td><td class="tag"></td><td><span class="status-pill none">无听记</span></td></tr>
+<tr><td class="n">腹愁者联盟</td><td><b>轻减 · 减脂追踪系统</b></td><td></td><td class="tag"></td><td><span class="status-pill none">无听记</span></td></tr>
+<tr><td class="n">脆薯饼</td><td><b>食刻达</b></td><td>工商2503贺采、国商2501孙青</td><td class="tag">38.9 MB</td><td><span class="status-pill none">无听记</span></td></tr>
+<tr><td class="n">宇智波班</td><td><b>校园共享单车停放与异常反馈管控系统</b></td><td></td><td class="tag"></td><td><span class="status-pill none">无听记</span></td></tr>
+<tr><td class="n">人民当家做组</td><td><b>会议室预约系统</b></td><td></td><td class="tag"></td><td><span class="status-pill none">无听记</span></td></tr>
+<tr><td class="n">SU.N</td><td><b>留灯</b></td><td></td><td class="tag"></td><td><span class="status-pill none">无听记</span></td></tr>
+<tr><td class="n">Xman</td><td><b>费用报销系统</b></td><td></td><td class="tag"></td><td><span class="status-pill none">无听记</span></td></tr>
+<tr><td class="n">啊对对队</td><td><b>校园篮球联赛管理系统</b></td><td></td><td class="tag"></td><td><span class="status-pill none">无听记</span></td></tr>
+<tr><td class="n">什么都可以</td><td><b>志愿者项目调度管理平台</b></td><td></td><td class="tag"></td><td><span class="status-pill none">无听记</span></td></tr>
+<tr><td class="n">你不许和别人玩</td><td><b>校园流浪小动物救助守护平台</b></td><td></td><td class="tag"></td><td><span class="status-pill none">无听记</span></td></tr>
+</tbody></table></div>
+
+<div class="sub-title">人力2502 · 11 支队伍</div>
+<div class="tw"><table class="wt"><thead><tr><th>组别</th><th>作品名称</th><th>归档大小</th><th>听记点评</th></tr></thead><tbody>
+<tr><td class="n">滴滴在吗</td><td><b>校园外卖代拿系统</b></td><td class="tag"></td><td><span class="status-pill none">无听记</span></td></tr>
+<tr><td class="n">我说的都对</td><td><b>智碳云 · 企业碳资产管理系统</b></td><td class="tag"></td><td><span class="status-pill none">无听记</span></td></tr>
+<tr><td class="n">GOGOGO出发喽</td><td><b>学校图书角志愿招募及图书借还服务系统</b></td><td class="tag"></td><td><span class="status-pill none">无听记</span></td></tr>
+<tr><td class="n">外联部集团有限公司</td><td><b>会议室预约系统</b></td><td class="tag"></td><td><span class="status-pill none">无听记</span></td></tr>
+<tr><td class="n">求过求捞族</td><td><b>短片拍摄场记与镜头交付管理</b></td><td class="tag"></td><td><span class="status-pill none">无听记</span></td></tr>
+<tr><td class="n">魔芋爽</td><td><b>宿舍报修与维修进度追踪系统</b></td><td class="tag"></td><td><span class="status-pill none">无听记</span></td></tr>
+<tr><td class="n">三明治</td><td><b>家庭宿舍物资管理系统</b></td><td class="tag"></td><td><span class="status-pill none">无听记</span></td></tr>
+<tr><td class="n">都可以</td><td><b>流浪动物救助与领养系统</b></td><td class="tag"></td><td><span class="status-pill none">无听记</span></td></tr>
+<tr><td class="n">朱俊烨</td><td><b>校园心灵树洞管理系统</b></td><td class="tag"></td><td><span class="status-pill none">无听记</span></td></tr>
+<tr><td class="n">v我50</td><td><b>办公用品申领与库存管理系统</b></td><td class="tag">73.9 MB</td><td><span class="status-pill none">无听记</span></td></tr>
+<tr><td class="n">蛋蛋勇闯低代码</td><td><b>校园二手物品交易系统</b></td><td class="tag"></td><td><span class="status-pill none">无听记</span></td></tr>
+</tbody></table></div>
+<div class="note">数据来源：钉钉课程群文件（2026-11-01 ~ 2026-12-28）；听记点评以钉钉听记为准，有内容就关联，无听记不关联。</div>
+</div>
+
+<!-- ====== K2 微信小程序 ====== -->
+<div class="pane" id="k2">
+<h2>微信小程序-2026秋</h2>
+<div class="meta">钉钉群文件消息 64 条 · 去重学生提交文件 26 份 · 汇报作品 27 组</div>
+<div class="sum">期末汇报总结：<b>27 组作品</b>，建议分平均 <b>82.6 分</b>；优秀 2 组、良好 8 组、中等 10 组、及格 5 组、待改进 2 组。建议分依据钉钉听记教师点评倾向推算，待老师核定。</div>
+
+<div class="tingji-box">
+<h3>🎤 听记点评记录</h3>
+<div class="tingji-item">
+<span class="t-date">2026-12-28</span>
+<span class="t-title">微信小程序课程期末汇报点评</span>
+<span class="t-dur">约83分钟</span>
+<a href="https://shanji.dingtalk.com/app/transcribes/76327569643537373630353936365f3231333339323633355f32" target="_blank">打开听记 ↗</a>
+</div>
+<div class="note">✅ 27组全部有听记点评+建议分</div>
+</div>
+
+<div class="sub-title">作品一览与建议分（27 组）</div>
+<div class="tw"><table class="wt"><thead><tr><th>序号</th><th>作品名称</th><th>亮点摘要</th><th>建议分</th><th>等级</th></tr></thead><tbody>
+<tr><td class="n">1</td><td><b>英语学习闭环</b></td><td>9模块9页面、4.2万词+2.5万短语、761项断言</td><td class="n">92</td><td><span class="badge-lv excellent">优秀</span></td></tr>
+<tr><td class="n">2</td><td><b>折音轮回</b></td><td>文字冒险+时间轮回，10副本，老师称『最值钱』</td><td class="n">90</td><td><span class="badge-lv excellent">优秀</span></td></tr>
+<tr><td class="n">3</td><td><b>零工宝</b></td><td>19页面、发单→接单→AI初稿→结算七状态闭环</td><td class="n">88</td><td><span class="badge-lv good">良好</span></td></tr>
+<tr><td class="n">4</td><td><b>麻雀鸟</b></td><td>性格测试，256用户、2000+访问，已接广告</td><td class="n">88</td><td><span class="badge-lv good">良好</span></td></tr>
+<tr><td class="n">5</td><td><b>石头秤+治愈人格模</b></td><td>饮食记录+性格测试双小程序，约295用户</td><td class="n">88</td><td><span class="badge-lv good">良好</span></td></tr>
+<tr><td class="n">6</td><td><b>乡村文旅</b></td><td>与乡镇政府合作，手绘地图+云养认养，已获软著</td><td class="n">88</td><td><span class="badge-lv good">良好</span></td></tr>
+<tr><td class="n">7</td><td><b>奶个羊</b></td><td>南瓜/奶蛙主题，12%伪随机+求解器验关</td><td class="n">87</td><td><span class="badge-lv good">良好</span></td></tr>
+<tr><td class="n">8</td><td><b>校园时光</b></td><td>微信云开发三层架构，AI推荐说明理由</td><td class="n">87</td><td><span class="badge-lv good">良好</span></td></tr>
+<tr><td class="n">9</td><td><b>以物易物</b></td><td>校园地缘闲置互换，反向需求+AI匹配</td><td class="n">86</td><td><span class="badge-lv good">良好</span></td></tr>
+<tr><td class="n">10</td><td><b>校园美食2.0</b></td><td>按菜品组织数据、三榜单，已上线约500用户</td><td class="n">86</td><td><span class="badge-lv good">良好</span></td></tr>
+<tr><td class="n">11</td><td><b>指引</b></td><td>6行业31岗位32题，MBTI+霍兰德加权</td><td class="n">84</td><td><span class="badge-lv mid">中等</span></td></tr>
+<tr><td class="n">12</td><td><b>轻旅记</b></td><td>AI旅行规划，时间轴+地图+PlanB</td><td class="n">84</td><td><span class="badge-lv mid">中等</span></td></tr>
+<tr><td class="n">13</td><td><b>窝喜</b></td><td>朋友间口令交换好消息，AI情绪助手</td><td class="n">83</td><td><span class="badge-lv mid">中等</span></td></tr>
+<tr><td class="n">14</td><td><b>小院打卡</b></td><td>打卡绑定喂宠物，215KB零依赖</td><td class="n">83</td><td><span class="badge-lv mid">中等</span></td></tr>
+<tr><td class="n">15</td><td><b>今天一起出发</b></td><td>综艺人格测试12题，联机房间码</td><td class="n">82</td><td><span class="badge-lv mid">中等</span></td></tr>
+<tr><td class="n">16</td><td><b>清记记账</b></td><td>四模块记账，本地规则引擎</td><td class="n">82</td><td><span class="badge-lv mid">中等</span></td></tr>
+<tr><td class="n">17</td><td><b>校园流浪动物互助</b></td><td>动物圈+救助站+投喂站+领养站四模块</td><td class="n">81</td><td><span class="badge-lv mid">中等</span></td></tr>
+<tr><td class="n">18</td><td><b>旅行星图</b></td><td>蓝色地球打卡，6滤镜+贴纸</td><td class="n">80</td><td><span class="badge-lv mid">中等</span></td></tr>
+<tr><td class="n">19</td><td><b>AI错题本</b></td><td>收录→自测→统计闭环，三级标签</td><td class="n">80</td><td><span class="badge-lv mid">中等</span></td></tr>
+<tr><td class="n">20</td><td><b>纯工具型知识库</b></td><td>无注册无收费，遗忘曲线+二次元匹配</td><td class="n">80</td><td><span class="badge-lv mid">中等</span></td></tr>
+<tr><td class="n">21</td><td><b>TBL逃生</b></td><td>休闲解压小游戏，反应躲避+画线弹弹板</td><td class="n">78</td><td><span class="badge-lv pass">及格</span></td></tr>
+<tr><td class="n">22</td><td><b>观鸟图鉴</b></td><td>100种鸟类六大类，识图成功70%</td><td class="n">78</td><td><span class="badge-lv pass">及格</span></td></tr>
+<tr><td class="n">23</td><td><b>选记</b></td><td>无云端本地工具，待办+纪念+记账+抽签</td><td class="n">78</td><td><span class="badge-lv pass">及格</span></td></tr>
+<tr><td class="n">24</td><td><b>试管倒水小游戏</b></td><td>同色沙块归管、关卡递增</td><td class="n">77</td><td><span class="badge-lv pass">及格</span></td></tr>
+<tr><td class="n">25</td><td><b>商专小站</b></td><td>课程1190门+论坛+闲置+校园信息</td><td class="n">75</td><td><span class="badge-lv pass">及格</span></td></tr>
+<tr><td class="n">26</td><td><b>求职科普助手</b></td><td>认识职业+求职平台+避雷指南</td><td class="n">74</td><td><span class="badge-lv fail">待改进</span></td></tr>
+<tr><td class="n">27</td><td><b>今天去哪里</b></td><td>选择困难场景，心情转盘+偏好设置</td><td class="n">72</td><td><span class="badge-lv fail">待改进</span></td></tr>
+</tbody></table></div>
+</div>
+
+<!-- ====== K3 数字人文 ====== -->
+<div class="pane" id="k3">
+<h2>数字人文-2026秋</h2>
+<div class="meta">钉钉群文件消息 70 条 · 去重学生提交文件 22 份 · 汇报作品 26 组</div>
+<div class="sum">期末汇报总结：<b>26 组作品</b>，建议分平均 <b>84.0 分</b>；优秀 1 组、良好 11 组、中等 12 组、及格 1 组、待改进 1 组。</div>
+
+<div class="tingji-box">
+<h3>🎤 听记点评记录</h3>
+<div class="tingji-item">
+<span class="t-date">2026-11-26</span>
+<span class="t-title">数字人文课程期末汇报点评</span>
+<span class="t-dur">约75分钟</span>
+</div>
+<div class="note">✅ 26组全部有听记点评+建议分。9组现场汇报（情绪测量游戏、学习Agent、社区养老服务、反诈应用、AI剧本杀、游戏知识库等），17组提交作品。</div>
+</div>
+<div class="note">数据来源：钉钉课程群文件（2026-11-01 ~ 2026-12-28）；建议分依据听记教师点评倾向推算，待老师核定。</div>
+</div>
+
+<!-- ====== K4 DeepSeek科研 ====== -->
+<div class="pane" id="k4">
+<h2>DeepSeek在研究生学术研究的应用</h2>
+<div class="meta">钉钉群文件消息 77 条 · 去重学生提交文件 17 份 · 汇报作品 14 组</div>
+<div class="sum">期末汇报总结：<b>14 组作品</b>，建议分平均 <b>83.7 分</b>；优秀 1 组、良好 4 组、中等 8 组、及格 1 组。教师建议学生将作品封装为Workbody的技能或专家。</div>
+
+<div class="tingji-box">
+<h3>🎤 听记点评记录</h3>
+<div class="tingji-item">
+<span class="t-date">2026-12-03</span>
+<span class="t-title">DeepSeek课程期末汇报点评</span>
+<span class="t-dur">约65分钟</span>
+</div>
+<div class="note">✅ 14组全部有听记点评+建议分。涵盖宗族数字展厅、轻度合规助手、徐霞客文旅线、Data Beauty平台、货币形态演进等方向。</div>
+</div>
+<div class="note">数据来源：钉钉课程群文件（2026-11-01 ~ 2026-12-28）；建议分依据听记教师点评倾向推算，待老师核定。</div>
+</div>
+
+<!-- ====== K5 AI前沿技术 ====== -->
+<div class="pane" id="k5">
+<h2>人工智能前沿技术应用</h2>
+<div class="meta">钉钉群文件消息 45 条 · 去重学生提交文件 11 份</div>
+
+<div class="tingji-box">
+<h3>🎤 听记点评记录</h3>
+<div class="tingji-item">
+<span class="t-date">2026-12-15</span>
+<span class="t-title">AI智能体应用与课程实验安排</span>
+<span class="t-dur">约107分钟</span>
+<a href="https://shanji.dingtalk.com/app/transcribes/76327569643538303839373338305f3231333339323633355f32" target="_blank">打开听记 ↗</a>
+</div>
+<div class="note">听记内容为阿里云百炼平台9个实验安排与期末作品要求（封装为Skill），无分组汇报作品。以听记为准，有内容就关联。</div>
+</div>
+<div class="note">数据来源：钉钉课程群文件（2026-11-01 ~ 2026-12-28）；本课程无分组汇报，仅有实验报告与课程作业提交。</div>
+</div>
+
+<!-- ====== K6 高级网络通信 ====== -->
+<div class="pane" id="k6">
+<h2>高级网络通信原理2026</h2>
+<div class="meta">钉钉群文件消息 72 条 · 去重学生提交文件 35 份</div>
+
+<div class="tingji-box">
+<h3>🎤 听记点评记录</h3>
+<div class="tingji-item">
+<span class="t-date">2026-12-23</span>
+<span class="t-title">AI智能体实战：养虾驯马与作业安排</span>
+<span class="t-dur">约90分钟</span>
+</div>
+<div class="tingji-item">
+<span class="t-date">2026-12-10</span>
+<span class="t-title">协同育人座谈：教学反馈与AI变革</span>
+<span class="t-dur">约109分钟</span>
+<a href="https://shanji.dingtalk.com/app/transcribes/76327569643537333033353137305f3231333339323633355f32" target="_blank">打开听记 ↗</a>
+</div>
+<div class="note">听记内容为课程实验安排与师生座谈，无分组汇报作品。以听记为准，有内容就关联。</div>
+</div>
+<div class="note">数据来源：钉钉课程群文件（2026-11-01 ~ 2026-12-28）；35份去重文件含实验报告(VLAN/OSPF/PPP/ACL/SDN等)、课程作业、AI助手复现提交包。</div>
+</div>
+
+<!-- ====== K7 研究生前沿技术 ====== -->
+<div class="pane" id="k7">
+<h2>前沿技术</h2>
+<div class="meta">钉钉群文件消息 43 条 · 去重学生提交文件 12 份</div>
+
+<div class="tingji-box">
+<h3>🎤 听记点评记录</h3>
+<div class="tingji-item">
+<span class="t-date">2026-12-29</span>
+<span class="t-title">数字员工项目进展与教学创业部署</span>
+<span class="t-dur">约60分钟</span>
+</div>
+<div class="note">听记内容为研究生课程项目进展讨论，无分组汇报作品。以听记为准，有内容就关联。</div>
+</div>
+<div class="note">数据来源：钉钉课程群文件（2026-11-01 ~ 2026-12-28）；12份去重文件含实验报告、期末综合作业。</div>
+</div>
+
+
+<!-- ====== K8 低代码课程设计 ====== -->
+<div class="pane" id="k8">
+<h2>低代码开发课程设计-2026秋</h2>
+<div class="meta">第18周集中实训 · 1/14-16 · 信息楼207 · 商务2401(33人) · 1学分16节课</div>
+<div class="sum">课程设计全流程验证：<b>33 人 · 14 支队伍</b>（商务2401 32人 + 商务2402 1人）。两天半集中实训：14日上午作业一+五个实操、14日下午作业二养虾驯马环境搭建、15日上午作业三小龙虾网络任务实战、15日下午作业四算力资源调度论文、16日上午系统验收。形态：电商网页应用 → 封装 Skill → 升级为数字员工+多智能体协作。</div>
+
+<div class="tingji-box">
+<h3>🎤 听记点评记录（4 场）</h3>
+<div class="tingji-item">
+<span class="t-date">2026-11-24</span>
+<span class="t-title">学期日程总表与答辩安排</span>
+<span class="t-dur">约60分钟</span>
+<a href="https://shanji.dingtalk.com/app/transcribes/76327569643534353837353936315f3231333339323633355f32" target="_blank">打开听记 ↗</a>
+</div>
+<div class="tingji-item">
+<span class="t-date">2026-11-30</span>
+<span class="t-title">AI原生开发理念与智能体应用</span>
+<span class="t-dur">约75分钟</span>
+<a href="https://shanji.dingtalk.com/app/transcribes/76327569643535343438393130375f3231333339323633355f32" target="_blank">打开听记 ↗</a>
+</div>
+<div class="tingji-item">
+<span class="t-date">2026-12-09</span>
+<span class="t-title">AI原生智能终端理念指导与国创申请规划</span>
+<span class="t-dur">约45分钟</span>
+<a href="https://shanji.dingtalk.com/app/transcribes/76327569643537303935303839385f3231333339323633355f32" target="_blank">打开听记 ↗</a>
+</div>
+<div class="tingji-item">
+<span class="t-date">2026-12-14</span>
+<span class="t-title">期末作品要求与AI应用演示</span>
+<span class="t-dur">约83分钟</span>
+<a href="https://shanji.dingtalk.com/app/transcribes/76327569643537373630353936365f3231333339323633355f32" target="_blank">打开听记 ↗</a>
+</div>
+<div class="note">4场听记覆盖课程设计前导教学与期末作品部署。沿用原「低代码开发-2026秋」群（231人），不新建群。</div>
+</div>
+
+<div class="sub-title">🏢 课程设计区楼栋（k8 · 紧邻 k1 低代码开发楼左侧）</div>
+<div class="note" style="margin-bottom:12px">
+<b>位置</b>：x=12.0, z=17.1（k1 在 x=25.5, z=17.1）<br>
+<b>楼层</b>：1F · 1/14 作业一+养虾驯马环境 / 2F · 1/15 小龙虾实战+论文 / 3F · 1/16 系统验收<br>
+<b>助教席</b>：小虾（1F 7×24答疑督办）/ 小薇（2F 作品归集与评分留痕）/ qoder（3F 独立验收）/ 小马（终批）
+</div>
+
+<div class="sub-title">👥 33 人名单（商务2401 · 14 支队伍）</div>
+<div class="tw"><table class="wt"><thead><tr><th>序号</th><th>姓名</th><th>班级</th><th>队伍</th><th>状态</th></tr></thead><tbody>
+<tr><td class="n">1</td><td><b>陈治辉</b></td><td>商务2401</td><td>第一组</td><td><span class="status-pill done">已入座</span></td></tr>
+<tr><td class="n">2</td><td><b>张力煊</b></td><td>商务2401</td><td>第二组</td><td><span class="status-pill done">已入座</span></td></tr>
+<tr><td class="n">3</td><td><b>陈子溢</b></td><td>商务2401</td><td>第二组</td><td><span class="status-pill done">已入座</span></td></tr>
+<tr><td class="n">4</td><td><b>马骏</b></td><td>商务2401</td><td>第二组</td><td><span class="status-pill done">已入座</span></td></tr>
+<tr><td class="n">5</td><td><b>边浩博</b></td><td>商务2401</td><td>第三组</td><td><span class="status-pill done">已入座</span></td></tr>
+<tr><td class="n">6</td><td><b>孙胤聪</b></td><td>商务2401</td><td>第三组</td><td><span class="status-pill done">已入座</span></td></tr>
+<tr><td class="n">7</td><td><b>郭涛涛</b></td><td>商务2401</td><td>第三组</td><td><span class="status-pill done">已入座</span></td></tr>
+<tr><td class="n">8</td><td><b>王娇</b></td><td>商务2401</td><td>第四组</td><td><span class="status-pill done">已入座</span></td></tr>
+<tr><td class="n">9</td><td><b>李少婷</b></td><td>商务2401</td><td>第四组</td><td><span class="status-pill done">已入座</span></td></tr>
+<tr><td class="n">10</td><td><b>夏维娜</b></td><td>商务2401</td><td>第五组</td><td><span class="status-pill done">已入座</span></td></tr>
+<tr><td class="n">11</td><td><b>郑寓心</b></td><td>商务2401</td><td>第五组</td><td><span class="status-pill done">已入座</span></td></tr>
+<tr><td class="n">12</td><td><b>李悦</b></td><td>商务2401</td><td>第五组</td><td><span class="status-pill done">已入座</span></td></tr>
+<tr><td class="n">13</td><td><b>万永洁</b></td><td>商务2401</td><td>第六组</td><td><span class="status-pill done">已入座</span></td></tr>
+<tr><td class="n">14</td><td><b>周欣怡</b></td><td>商务2401</td><td>第六组</td><td><span class="status-pill done">已入座</span></td></tr>
+<tr><td class="n">15</td><td><b>高钰洁</b></td><td>商务2401</td><td>第七组</td><td><span class="status-pill done">已入座</span></td></tr>
+<tr><td class="n">16</td><td><b>陈慧佳</b></td><td>商务2401</td><td>第七组</td><td><span class="status-pill done">已入座</span></td></tr>
+<tr><td class="n">17</td><td><b>王子豪</b></td><td>商务2401</td><td>第七组</td><td><span class="status-pill done">已入座</span></td></tr>
+<tr><td class="n">18</td><td><b>黄诗琪</b></td><td>商务2401</td><td>第八组</td><td><span class="status-pill done">已入座</span></td></tr>
+<tr><td class="n">19</td><td><b>何义华</b></td><td>商务2401</td><td>第八组</td><td><span class="status-pill done">已入座</span></td></tr>
+<tr><td class="n">20</td><td><b>黄心怡</b></td><td>商务2401</td><td>第八组</td><td><span class="status-pill done">已入座</span></td></tr>
+<tr><td class="n">21</td><td><b>程冬梅</b></td><td>商务2401</td><td>第八组</td><td><span class="status-pill done">已入座</span></td></tr>
+<tr><td class="n">22</td><td><b>陈欣瑜</b></td><td>商务2401</td><td>第九组</td><td><span class="status-pill done">已入座</span></td></tr>
+<tr><td class="n">23</td><td><b>陈钰菲</b></td><td>商务2401</td><td>第九组</td><td><span class="status-pill done">已入座</span></td></tr>
+<tr><td class="n">24</td><td><b>张婷</b></td><td>商务2401</td><td>第九组</td><td><span class="status-pill done">已入座</span></td></tr>
+<tr><td class="n">25</td><td><b>廖晟欢</b></td><td>商务2401</td><td>第十组</td><td><span class="status-pill done">已入座</span></td></tr>
+<tr><td class="n">26</td><td><b>鲜汇川</b></td><td>商务2401</td><td>第十组</td><td><span class="status-pill done">已入座</span></td></tr>
+<tr><td class="n">27</td><td><b>滕嘉俪</b></td><td>商务2401</td><td>第十组</td><td><span class="status-pill done">已入座</span></td></tr>
+<tr><td class="n">28</td><td><b>吕文演</b></td><td>商务2401</td><td>第十组</td><td><span class="status-pill done">已入座</span></td></tr>
+<tr><td class="n">29</td><td><b>易韩</b></td><td>商务2401</td><td>第十一组</td><td><span class="status-pill done">已入座</span></td></tr>
+<tr><td class="n">30</td><td><b>赵洋</b></td><td>商务2401</td><td>第十一组（单人）</td><td><span class="status-pill done">已入座</span></td></tr>
+<tr><td class="n">31</td><td><b>王鼎宁</b></td><td>商务2401</td><td>第十二组</td><td><span class="status-pill done">已入座</span></td></tr>
+<tr><td class="n">32</td><td><b>徐文杰</b></td><td>商务2401</td><td>第十二组</td><td><span class="status-pill done">已入座</span></td></tr>
+<tr><td class="n">33</td><td><b>盛雅琪</b></td><td>商务2401</td><td>Alison77</td><td><span class="status-pill done">已入座</span></td></tr>
+</tbody></table></div>
+<div class="note">注：沈思诺、金舒约（Alison77 组）未单独列出，与盛雅琪同组。商务2402 的 1 人待确认具体姓名后补入。全流程验证：创建公司 → 编排地图 → 布置任务 → 作品登记 → 验收终批。</div>
+</div>
+
+<footer>
+V8.0 · 2026-12-31 · 信电与人工智能学院·无限蒸馏数据中心 · 小龙虾网络行政架构<br>
+数据来源：钉钉课程群文件（2026-11-01 ~ 2026-12-28）+ 钉钉听记（91条）<br>
+听记点评以实际听记为准，有内容就关联，无听记不关联
+</footer>
+</div>
+
+<script>
+(function(){
+var tabs=document.querySelectorAll('.tab'),panes=document.querySelectorAll('.pane');
+tabs.forEach(function(t){t.addEventListener('click',function(){
+  var k=this.getAttribute('data-k');
+  tabs.forEach(function(x){x.classList.remove('on')});
+  panes.forEach(function(x){x.classList.remove('on')});
+  this.classList.add('on');
+  document.getElementById(k).classList.add('on');
+});});
+})();
+</script>
+</body>
+</html>

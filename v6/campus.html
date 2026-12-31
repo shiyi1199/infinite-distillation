@@ -488,6 +488,54 @@ body.night .course-card .kpi span{background:rgba(111,211,255,.13);border-color:
   border:1px solid rgba(126,226,184,.3);
 }
 
+
+/* ===== V8 信息密度三级开关 ===== */
+/* 默认 body.info-full: 全部显示 */
+/* body.info-simple: 隐藏详情标签、图例、任务面板 */
+/* body.info-clean: 仅保留3D建筑体块，隐藏所有文字标签 */
+
+/* 信息密度控制按钮 */
+.info-toggle{position:fixed;z-index:999;right:14px;top:80px;display:flex;flex-direction:column;gap:4px;background:rgba(11,19,43,.85);border:1px solid rgba(126,226,184,.4);border-radius:12px;padding:6px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.info-toggle button{width:36px;height:36px;border-radius:8px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#bfd0f2;font-size:11px;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;line-height:1}
+.info-toggle button:hover{background:rgba(126,226,184,.15);border-color:rgba(126,226,184,.5);color:#fff}
+.info-toggle button.on{background:rgba(126,226,184,.25);border-color:#7ee2b8;color:#7ee2b8;font-weight:700}
+.info-toggle .lbl{font-size:9px;color:#8aa2d0;text-align:center;margin-top:2px;letter-spacing:.03em}
+
+/* === info-simple: 隐藏图例、详情面板、任务面板、提示 === */
+body.info-simple .legend,
+body.info-simple .detail,
+body.info-simple .hint,
+body.info-simple .task-panel,
+body.info-simple #expandPanel,
+body.info-simple .v4-task-card,
+body.info-simple .course-detail-card,
+body.info-simple .tingji-overlay{display:none !important}
+
+/* === info-clean: 额外隐藏所有3D文字标签(通过CSS隐藏#labels容器) === */
+body.info-clean .legend,
+body.info-clean .detail,
+body.info-clean .hint,
+body.info-clean .task-panel,
+body.info-clean #expandPanel,
+body.info-clean #labels,
+body.info-clean .v4-task-card,
+body.info-clean .course-detail-card,
+body.info-clean .tingji-overlay,
+body.info-clean .info-overlay,
+body.info-clean .badge-overlay{display:none !important;opacity:0 !important}
+
+/* 在 info-clean 模式下隐藏 Three.js 生成的 CSS2D 标签 */
+body.info-clean .css2d-label,
+body.info-clean [class*="label-"]{display:none !important}
+
+/* 过渡动画 */
+.legend,.detail,.hint,.task-panel,#expandPanel,#labels{transition:opacity .25s ease}
+
+@media(max-width:640px){
+  .info-toggle{right:8px;top:60px;padding:4px}
+  .info-toggle button{width:30px;height:30px;font-size:10px}
+}
+
 </style>
 </head>
 <body>
@@ -1906,9 +1954,7 @@ function buildOutdoorCrew(p){
     [3.55,15.35,4,"回南入口保安亭值守 · 门岗正常",-2.35]
   ]:(isInspect?[
     [1.8,17.6,5,"B1 机房前沿检修口巡检 · 扫描中",Math.PI],[6.5,16.8,0,"前往主楼—数据中心通道"],
-    [10.9,14.8,3,"主楼—数据中心通道巡检",-0.9],[10.9,8.6,0,"前往芯澜入口巡检点"],
-    [8.7,7.3,5,"芯澜入口巡检 · 扫描中",Math.PI],[10.9,8.6,0,"返回主楼—数据中心通道"],
-    [10.9,14.8,0,"返回 B1 机房检修口"],[6.5,16.8,0,"返回 B1 机房检修口"],
+    [10.9,14.8,3,"主楼—数据中心通道巡检",-0.9],[10.9,14.8,0,"返回 B1 机房检修口"],[6.5,16.8,0,"返回 B1 机房检修口"],
     [1.8,17.6,5,"B1 机房前沿检修口巡检 · 扫描中",Math.PI]
   ]:[ /* 罗修缮常驻机动维修驿站：驿站值守 + 南侧步道短环线推车修补，不远离驿站、不去国旗广场 */
     [-4.6,8.95,8,"机动维修驿站值守 · 检修工具车与备件",Math.PI],
@@ -2235,7 +2281,7 @@ var BOSS_ROUTE=[ /* [x,楼层,z,停留秒,说明] 沿走廊/观光梯/玻璃连�
  [6.35,4,-2.55,0,"进观光梯"],[6.35,3,-2.55,0,"下到 3F 管理风控层"],[5.2,3,-0.2,0,"绕过审查长桌"],
  [-0.1,3,1.5,4,"看严安检审片室与唐晓雯预审"],[5.2,3,-0.2,0,"回观光梯口"],[6.35,3,-2.55,0,"回观光梯"],[6.35,2,-2.55,0,"下到 2F 短视频产线"],
  [-0.2,2,0.4,3.5,"看方视频/运负责人产线进度"],[6.55,2,0.85,0,"走向连廊"],
- [8.45,2,-0.05,2,"走过玻璃连廊"],[10.35,2,-0.95,0,"进芯澜 PPT 研发工坊"],
+ [8.45,2,-0.05,2,"走过玻璃连廊"],
  [12.6,2,-1.6,4,"看叶叙事大纲与莫版式双屏"],[15.05,2,-4.3,0,"上楼梯"],[15.05,3,-4.3,0,"到智研大厦 3F"],
  [12.4,3,-1.2,4,"看苏产品把关与秦审稿/白审视双审舱"],[15.05,3,-4.3,0,"下楼梯"],[15.05,2,-4.3,0,"回 PPT 层"],
  [15.05,2,-4.3,0,"下楼梯"],[15.05,1,-4.3,0,"到智研大厦 1F"],
@@ -2243,8 +2289,7 @@ var BOSS_ROUTE=[ /* [x,楼层,z,停留秒,说明] 沿走廊/观光梯/玻璃连�
  [10.35,2,-0.95,0,"回连廊"],[8.45,2,-0.05,0,"走回主楼"],[6.55,2,0.85,0,"回主楼 2F"],
  [6.35,2,-2.55,0,"进观光梯"],[6.35,1,-2.55,0,"下到 1F 小说热点基座"],[6.45,1,3.55,0,"沿右侧走道到前廊"],
  [2.6,1,3.08,3,"基座前廊看林小说/陈数仓（卫巡逻园区巡逻、韩补位机房巡检）"],[2.2,1,6.4,0,"出主楼去园区"],[-6,1,11.5,0,"沿南步道去国旗广场"],
- [-11.9,1,12.1,3.5,"国旗广场前驻足"],[-12.4,1,6.5,0,"沿西步道去极玩楼"],[-12.6,1,0.9,0,"到极玩游戏楼门口"],
- [-15.8,1,-0.35,4,"看极玩 1F 三人研发工坊"],[-12.6,1,0.9,0,"出极玩楼"],
+ [-11.9,1,12.1,3.5,"国旗广场前驻足"],
  [-6,1,13.1,0,"沿南步道去乐享馆"],[6,1,13.1,0,"穿过园区南步道"],
  [14.3,1,13.3,0,"到乐享休闲馆门口"],[17.9,1,11.8,4,"乐享馆里看看微休轮换员工（限流 1–2 人）"],
  [14.3,1,13.3,0,"出乐享馆"],[2.2,1,6.4,0,"回主楼"],[6.45,1,3.55,0,"进 1F 前廊"],[6.45,1,-1.2,0,"沿右侧走道"],
@@ -6942,7 +6987,30 @@ document.addEventListener('DOMContentLoaded', function(){
     {id:'k7',short:'前沿技术',sign:'前沿技术',name:'前沿技术',dept:'研究生 · 前沿技术实战',
      x:119.5,z:17.1,floors:2,accent:0x14b8a6,css:'#0c8577',glow:0x8ff0e2,wall:0xb9d6d1,floor:0xa8ccc5,slab:0xd1e7e3,edge:0x0c8577,frame:0x1e4a44,
      floors_txt:['1F · 前沿课题实训','2F · 期末成果归档'],
-     kpi:['群文件 43 条','去重学生提交 12 份'],lines:['研究生课程群文件梳理 · 去重归并','建议分以听记推算，待老师核定'],metric:'43 条 · 12 份'}
+     kpi:['群文件 43 条','去重学生提交 12 份'],lines:['研究生课程群文件梳理 · 去重归并','建议分以听记推算，待老师核定'],metric:'43 条 · 12 份'},
+    {id:'k8',short:'低代码课程设计',sign:'低代码课程设计',name:'低代码开发课程设计-2026秋',dept:'商务2401(33人) · 第18周集中实训 · 1/14-16',
+     x:12.0,z:17.1,floors:3,accent:0xff6b35,css:'#d4511e',glow:0xffaa77,wall:0xd9c4b2,floor:0xd0b49a,slab:0xe8d5bf,edge:0xd4511e,frame:0x5c3a1e,
+     floors_txt:['1F · 1/14 作业一+养虾驯马环境','2F · 1/15 小龙虾实战+论文','3F · 1/16 系统验收'],
+     kpi:['33 人 · 14 支队伍','4 场听记 · 5 个作业'],lines:['商务2401 32人 + 商务2402 1人','信息楼207 · 集中实训 · 1学分16节课'],metric:'33人 · 4听记',
+     tingji:[
+       {date:'2026-11-24',title:'学期日程总表与答辩安排',dur:'约60分钟',url:'https://shanji.dingtalk.com/app/transcribes/76327569643534353837353936315f3231333339323633355f32'},
+       {date:'2026-11-30',title:'AI原生开发理念与智能体应用',dur:'约75分钟',url:'https://shanji.dingtalk.com/app/transcribes/76327569643535343438393130375f3231333339323633355f32'},
+       {date:'2026-12-09',title:'AI原生智能终端理念指导与国创申请规划',dur:'约45分钟',url:'https://shanji.dingtalk.com/app/transcribes/76327569643537303935303839385f3231333339323633355f32'},
+       {date:'2026-12-14',title:'期末作品要求与AI应用演示',dur:'约83分钟',url:'https://shanji.dingtalk.com/app/transcribes/76327569643537373630353936365f3231333339323633355f32'}
+     ],
+     staff:[
+       {name:'小虾',role:'1F 7×24答疑督办',color:'#ff6b35'},
+       {name:'小薇',role:'2F 作品归集与评分留痕',color:'#ff8c5a'},
+       {name:'qoder',role:'3F 独立验收',color:'#ffaa77'},
+       {name:'小马',role:'终批',color:'#ffd4aa'}
+     ],
+     students:[
+       '陈治辉','张力煊','陈子溢','马骏','边浩博','孙胤聪','郭涛涛','王娇','李少婷',
+       '夏维娜','郑寓心','李悦','万永洁','周欣怡','高钰洁','陈慧佳','王子豪','黄诗琪',
+       '何义华','黄心怡','程冬梅','陈欣瑜','陈钰菲','张婷','廖晟欢','鲜汇川','滕嘉俪',
+       '吕文演','易韩','赵洋','王鼎宁','徐文杰','盛雅琪'
+     ]}
+
   ];
   var BY_ID={}; COURSE_COMPANIES.forEach(function(c){BY_ID[c.id]=c;});
   window.COURSE_COMPANIES=COURSE_COMPANIES;
@@ -7331,5 +7399,90 @@ document.addEventListener('DOMContentLoaded', function(){
   V7.0 · 信电与人工智能学院 · 无限蒸馏数据中心
 </div>
 
+<script>
+/* ===== V8 信息密度三级开关 JS ===== */
+(function(){
+  if(window.__infoToggleInstalled) return;
+  window.__infoToggleInstalled = true;
+
+  var LEVELS = ['full','simple','clean'];
+  var LABELS = {full:'完整',simple:'精简',clean:'纯净'};
+  var ICONS = {full:'◉',simple:'◐',clean:'○'};
+  var current = localStorage.getItem('wx_info_density') || 'full';
+
+  function applyLevel(lv){
+    current = lv;
+    document.body.classList.remove('info-full','info-simple','info-clean');
+    document.body.classList.add('info-'+lv);
+    localStorage.setItem('wx_info_density', lv);
+    // Update button states
+    var btns = document.querySelectorAll('.info-toggle button[data-level]');
+    btns.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-level')===lv); });
+    // Update Three.js label visibility if scene exists
+    if(window.__setInfoDensity) window.__setInfoDensity(lv);
+  }
+
+  // Create toggle UI
+  var wrap = document.createElement('div');
+  wrap.className = 'info-toggle';
+  wrap.innerHTML = '<div class="lbl">信息密度</div>';
+  LEVELS.forEach(function(lv){
+    var btn = document.createElement('button');
+    btn.setAttribute('data-level', lv);
+    btn.textContent = ICONS[lv];
+    btn.title = LABELS[lv] + ' — ' + (lv==='full'?'所有标签和面板':lv==='simple'?'仅楼栋名和路标':'仅3D建筑体块');
+    btn.addEventListener('click', function(){ applyLevel(lv); });
+    wrap.appendChild(btn);
+  });
+  document.body.appendChild(wrap);
+
+  // Apply saved level
+  applyLevel(current);
+
+  // Hook into Three.js scene to control 3D text label visibility
+  window.__setInfoDensity = function(lv){
+    // Try to find the Three.js renderer and toggle sprite/label visibility
+    try {
+      var canvas = document.querySelector('#stage canvas');
+      if(!canvas) return;
+      // Access THREE scene through global references if available
+      var scene = window.__scene || window.scene;
+      if(!scene) return;
+      scene.traverse(function(obj){
+        if(!obj.userData) return;
+        var t = obj.userData.labelType || '';
+        if(lv === 'full'){
+          obj.visible = true;
+        } else if(lv === 'simple'){
+          // Hide employee cards, detail labels, approval flow
+          if(t === 'employee' || t === 'detail' || t === 'approval' || t === 'task') obj.visible = false;
+        } else if(lv === 'clean'){
+          // Hide ALL text sprites/labels
+          if(obj.isSprite || t === 'employee' || t === 'detail' || t === 'approval' || t === 'task' || t === 'sign' || t === 'plate') obj.visible = false;
+        }
+      });
+    } catch(e){}
+  };
+
+  // Tag existing textPlate sprites with labelType for filtering
+  // This runs after the scene is built
+  var origTextPlate = window.textPlate;
+  if(typeof origTextPlate === 'function' && !window.__textPlatePatched){
+    window.__textPlatePatched = true;
+    var _origTextPlate = window.textPlate;
+    window.textPlate = function(lines, w, h, opts){
+      var sprite = _origTextPlate(lines, w, h, opts);
+      if(sprite && lines && lines.length){
+        var txt = (lines[0].text || '').toLowerCase();
+        if(txt.indexOf('安保')>=0 || txt.indexOf('保安')>=0 || txt.indexOf('岗亭')>=0) sprite.userData.labelType = 'sign';
+        else if(txt.indexOf('skill')>=0 || txt.indexOf('游戏榜单')>=0) sprite.userData.labelType = 'detail';
+        else sprite.userData.labelType = 'building-name';
+      }
+      return sprite;
+    };
+  }
+})();
+
+</script>
 </body>
 </html>
